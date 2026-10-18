@@ -10,6 +10,11 @@ function resetProductDialog() {
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   previewUrl = '';
 }
+function openProductDialog() {
+  resetProductDialog();
+  if (!productDialog.open) productDialog.showModal();
+  document.getElementById('product-barcode').focus();
+}
 function closeProductDialog() {
   if (productDialog.open) productDialog.close();
   resetProductDialog();
@@ -17,16 +22,12 @@ function closeProductDialog() {
 
 document.getElementById('add-product').addEventListener('click', event => {
   event.preventDefault();
-  event.stopImmediatePropagation();
-  resetProductDialog();
-  productDialog.showModal();
-  document.getElementById('product-barcode').focus();
-}, true);
+  openProductDialog();
+});
 document.getElementById('cancel-product').addEventListener('click', event => {
   event.preventDefault();
-  event.stopImmediatePropagation();
   closeProductDialog();
-}, true);
+});
 document.getElementById('close-product').addEventListener('click', closeProductDialog);
 productDialog.addEventListener('click', event => {
   if (event.target === productDialog) closeProductDialog();
