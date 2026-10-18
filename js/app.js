@@ -10,7 +10,7 @@ const translations = {
 let language = localStorage.getItem('caisse-language') === 'ar' ? 'ar' : 'fr';
 let data = { shopName:'Ma Super Boutique',pin:'2002',products:[],history:[] };
 let cart = [];
-const t = key => translations[language][key] || translations.fr[key] || key;
+const t = key => translations[language][key] || window.productTranslations?.[language]?.[key] || translations.fr[key] || window.productTranslations?.fr?.[key] || key;
 const money = value => `${Number(value || 0).toFixed(2)} ${language === 'ar' ? 'دج' : 'DA'}`;
 const txt = (tag,value,className) => { const node=document.createElement(tag); node.textContent=String(value ?? ''); if(className) node.className=className; return node; };
 async function refreshData(){ data=await window.boutique.load(); }
