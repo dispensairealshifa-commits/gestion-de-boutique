@@ -1,107 +1,71 @@
-const $ = (id) => document.getElementById(id);
+const $ = id => document.getElementById(id);
 const translations = {
-  fr: { appName: 'Caisse Boutique', cashier: 'Caisse', history: 'Historique', settings: 'Paramètres', language: 'Langue', scanLabel: 'Scanner un code-barres ou rechercher', scanPlaceholder: 'Scannez puis appuyez sur Entrée', cart: 'Panier', total: 'Total', received: 'Montant reçu (DA)', change: 'Monnaie à rendre', payPrint: 'Valider et imprimer le ticket', salesHistory: 'Historique des ventes', clearHistory: 'Effacer l’historique', shopSettings: 'Paramètres de la boutique', shopName: 'Nom de la boutique', saveName: 'Enregistrer le nom', products: 'Produits', addProduct: 'Ajouter un produit', barcode: 'Code-barres', productName: 'Nom du produit', price: 'Prix (DA)', optionalImage: 'Image (facultative)', saveProduct: 'Enregistrer le produit', cancel: 'Annuler', localStorageNote: 'Les données sont enregistrées automatiquement dans la base locale SQLite.', secureAccess: 'Accès aux paramètres', password: 'Mot de passe', continue: 'Continuer', emptyCart: 'Le panier est vide. Scannez un article pour commencer.', emptySales: 'Aucune vente enregistrée.', unknownBarcode: 'Code-barres inconnu : ajoutez d’abord le produit dans les paramètres.', incorrectPassword: 'Mot de passe incorrect.', enterShopName: 'Saisissez un nom de boutique.', saved: 'Enregistré.', checkProduct: 'Vérifiez le code, le nom et le prix.', duplicateBarcode: 'Ce code-barres existe déjà.', imageTooLarge: 'Image trop volumineuse (maximum 1,5 Mo).', productSaved: 'Produit enregistré.', emptyCartError: 'Le panier est vide.', insufficient: 'Le montant reçu est insuffisant.', confirmClear: 'Effacer tout l’historique ?', delete: 'Supprimer', reprint: 'Réimprimer', thankYou: 'Merci de votre visite !', receiptTotal: 'TOTAL', receiptReceived: 'Reçu', receiptChange: 'Monnaie' },
-  ar: { appName: 'نظام صندوق المتجر', cashier: 'الصندوق', history: 'سجل المبيعات', settings: 'الإعدادات', language: 'اللغة', scanLabel: 'امسح الرمز الشريطي أو ابحث', scanPlaceholder: 'امسح المنتج ثم اضغط إدخال', cart: 'السلة', total: 'المجموع', received: 'المبلغ المستلم (دج)', change: 'الباقي', payPrint: 'تأكيد وطباعة الفاتورة', salesHistory: 'سجل المبيعات', clearHistory: 'مسح السجل', shopSettings: 'إعدادات المتجر', shopName: 'اسم المتجر', saveName: 'حفظ الاسم', products: 'المنتجات', addProduct: 'إضافة منتج', barcode: 'الرمز الشريطي', productName: 'اسم المنتج', price: 'السعر (دج)', optionalImage: 'صورة (اختيارية)', saveProduct: 'حفظ المنتج', cancel: 'إلغاء', localStorageNote: 'تُحفظ البيانات تلقائياً في قاعدة SQLite المحلية.', secureAccess: 'الدخول إلى الإعدادات', password: 'كلمة المرور', continue: 'متابعة', emptyCart: 'السلة فارغة. امسح منتجاً للبدء.', emptySales: 'لا توجد مبيعات مسجلة.', unknownBarcode: 'الرمز غير معروف. أضف المنتج أولاً من الإعدادات.', incorrectPassword: 'كلمة المرور غير صحيحة.', enterShopName: 'أدخل اسم المتجر.', saved: 'تم الحفظ.', checkProduct: 'تحقق من الرمز والاسم والسعر.', duplicateBarcode: 'هذا الرمز موجود بالفعل.', imageTooLarge: 'الصورة كبيرة جداً (الحد الأقصى 1.5 ميغابايت).', productSaved: 'تم حفظ المنتج.', emptyCartError: 'السلة فارغة.', insufficient: 'المبلغ المستلم غير كافٍ.', confirmClear: 'هل تريد مسح سجل المبيعات بالكامل؟', delete: 'حذف', reprint: 'إعادة الطباعة', thankYou: 'شكراً لزيارتكم!', receiptTotal: 'المجموع', receiptReceived: 'المبلغ المستلم', receiptChange: 'الباقي' }
+  fr: {
+    appName:'Caisse Boutique',pointOfSale:'Point de vente',cashier:'Caisse',history:'Historique',settings:'Paramètres',workspace:'ESPACE DE VENTE',todayTotal:'Total encaissé aujourd’hui',catalogEyebrow:'CATALOGUE',products:'Produits',checkoutEyebrow:'COMMANDE',cart:'Panier',totalDue:'Total à payer',amountReceived:'Montant reçu',amountPlaceholder:'Saisir le montant',changeDue:'Monnaie à rendre',completePrint:'Valider et imprimer le ticket',recordsEyebrow:'SUIVI',salesHistory:'Historique des ventes',historyHelp:'Consultez les ventes et réimprimez un ticket.',controlEyebrow:'ESPACE GÉRANT',shopSettings:'Paramètres de la boutique',settingsHelp:'Gérez votre boutique, vos produits et vos résultats.',shopDetails:'IDENTITÉ',shopName:'Nom de la boutique',shopNamePlaceholder:'Nom de la boutique',saveName:'Enregistrer',inventoryEyebrow:'INVENTAIRE',inventory:'Stock & produits',addProduct:'+ Ajouter un produit',barcode:'Code-barres',productName:'Nom du produit',price:'Prix (DA)',stockQuantity:'Quantité en stock',optionalImage:'Image (facultative)',saveProduct:'Enregistrer le produit',cancel:'Annuler',productLabel:'Produit',actions:'Actions',performanceEyebrow:'PERFORMANCE',salesReport:'Rapport des ventes',week:'7 jours',month:'30 jours',year:'12 mois',printReport:'Imprimer',periodRevenue:'Chiffre d’affaires de la période',managerAccess:'ACCÈS GÉRANT',secureAccess:'Accès aux paramètres',pinPrompt:'Entrez le code à 10 chiffres pour continuer.',pinCode:'Code PIN à 10 chiffres',pinPlaceholder:'••••••••••',continue:'Continuer',emptyCart:'Le panier est vide. Scannez un article pour commencer.',emptySales:'Aucune vente enregistrée.',unknownBarcode:'Aucun produit ne correspond à ce code.',incorrectPassword:'Code incorrect.',enterShopName:'Saisissez un nom de boutique.',saved:'Enregistré.',checkProduct:'Vérifiez le code, le nom, le prix et le stock.',duplicateBarcode:'Ce code-barres existe déjà.',imageTooLarge:'Image trop volumineuse (maximum 1,5 Mo).',productSaved:'Produit enregistré.',emptyCartError:'Le panier est vide.',insufficient:'Le montant reçu est insuffisant.',delete:'Supprimer',reprint:'Réimprimer',thankYou:'Merci de votre visite !',receiptTotal:'TOTAL',receiptReceived:'Reçu',receiptChange:'Monnaie',inStock:'En stock',outOfStock:'Rupture',remove:'Retirer',saveStock:'Enregistrer',stockSaved:'Stock mis à jour.',noProducts:'Aucun produit. Ajoutez-en dans les paramètres.',noMatches:'Aucun produit trouvé.',stockInsufficient:'Stock insuffisant.',printTitle:'Rapport des ventes',period:'Période',today:'Aujourd’hui',date:'Date',sale:'Vente',quantity:'Qté',emptyPeriod:'Aucune vente pour cette période.',receiptId:'Vente',checkoutFailure:'Impossible d’enregistrer la vente. Vérifiez le stock.'
+  },
+  ar: {
+    appName:'صندوق المتجر',pointOfSale:'نقطة البيع',cashier:'الصندوق',history:'سجل المبيعات',settings:'الإعدادات',workspace:'مساحة البيع',todayTotal:'إجمالي مبيعات اليوم',catalogEyebrow:'المنتجات',products:'المنتجات',checkoutEyebrow:'الطلب',cart:'السلة',totalDue:'المبلغ الإجمالي',amountReceived:'المبلغ المستلم',amountPlaceholder:'أدخل المبلغ',changeDue:'الباقي',completePrint:'تأكيد وطباعة الفاتورة',recordsEyebrow:'المتابعة',salesHistory:'سجل المبيعات',historyHelp:'راجع المبيعات وأعد طباعة الفاتورة.',controlEyebrow:'مساحة المدير',shopSettings:'إعدادات المتجر',settingsHelp:'إدارة المتجر والمنتجات والنتائج.',shopDetails:'الهوية',shopName:'اسم المتجر',shopNamePlaceholder:'اسم المتجر',saveName:'حفظ',inventoryEyebrow:'المخزون',inventory:'المخزون والمنتجات',addProduct:'+ إضافة منتج',barcode:'الرمز الشريطي',productName:'اسم المنتج',price:'السعر (دج)',stockQuantity:'الكمية في المخزون',optionalImage:'صورة (اختيارية)',saveProduct:'حفظ المنتج',cancel:'إلغاء',productLabel:'المنتج',actions:'الإجراءات',performanceEyebrow:'الأداء',salesReport:'تقرير المبيعات',week:'7 أيام',month:'30 يوماً',year:'12 شهراً',printReport:'طباعة',periodRevenue:'إيرادات الفترة',managerAccess:'دخول المدير',secureAccess:'الدخول إلى الإعدادات',pinPrompt:'أدخل الرمز المكوّن من 10 أرقام للمتابعة.',pinCode:'رمز PIN من 10 أرقام',pinPlaceholder:'••••••••••',continue:'متابعة',emptyCart:'السلة فارغة. امسح منتجاً للبدء.',emptySales:'لا توجد مبيعات مسجلة.',unknownBarcode:'لا يوجد منتج مطابق لهذا الرمز.',incorrectPassword:'الرمز غير صحيح.',enterShopName:'أدخل اسم المتجر.',saved:'تم الحفظ.',checkProduct:'تحقق من الرمز والاسم والسعر والكمية.',duplicateBarcode:'هذا الرمز موجود بالفعل.',imageTooLarge:'الصورة كبيرة جداً (الحد الأقصى 1.5 ميغابايت).',productSaved:'تم حفظ المنتج.',emptyCartError:'السلة فارغة.',insufficient:'المبلغ المستلم غير كافٍ.',delete:'حذف',reprint:'إعادة الطباعة',thankYou:'شكراً لزيارتكم!',receiptTotal:'المجموع',receiptReceived:'المبلغ المستلم',receiptChange:'الباقي',inStock:'متوفر',outOfStock:'نفد المخزون',remove:'إزالة',saveStock:'حفظ',stockSaved:'تم تحديث المخزون.',noProducts:'لا توجد منتجات. أضف منتجات من الإعدادات.',noMatches:'لم يتم العثور على منتجات.',stockInsufficient:'الكمية المتوفرة غير كافية.',printTitle:'تقرير المبيعات',period:'الفترة',today:'اليوم',date:'التاريخ',sale:'عملية بيع',quantity:'الكمية',emptyPeriod:'لا توجد مبيعات خلال هذه الفترة.',receiptId:'عملية البيع',checkoutFailure:'تعذر تسجيل البيع. تحقق من المخزون.'
+  }
 };
 let language = localStorage.getItem('caisse-language') === 'ar' ? 'ar' : 'fr';
-let data = { shopName: 'Ma Super Boutique', pin: '2002', products: [], history: [] };
+let data = { shopName:'Ma Super Boutique',pin:'2002',products:[],history:[] };
 let cart = [];
-const t = (key) => translations[language][key] || translations.fr[key] || key;
-const money = (n) => `${Number(n || 0).toFixed(2)} ${language === 'ar' ? 'دج' : 'DA'}`;
-const safe = (value) => String(value ?? '');
-async function refreshData() { data = await window.boutique.load(); }
-function notice(message) { const el = $('toast'); el.textContent = message; el.classList.add('show'); setTimeout(() => el.classList.remove('show'), 2200); }
-function text(tag, value, className) { const node = document.createElement(tag); node.textContent = safe(value); if (className) node.className = className; return node; }
-function applyLanguage() {
-  document.documentElement.lang = language;
-  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-  $('language').value = language;
-  document.querySelectorAll('[data-i18n]').forEach(node => { node.textContent = t(node.dataset.i18n); });
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(node => { node.placeholder = t(node.dataset.i18nPlaceholder); });
-  $('shop-title').textContent = data.shopName || t('appName');
-  renderProducts(); renderCart(); renderHistory();
+const t = key => translations[language][key] || translations.fr[key] || key;
+const money = value => `${Number(value || 0).toFixed(2)} ${language === 'ar' ? 'دج' : 'DA'}`;
+const txt = (tag,value,className) => { const node=document.createElement(tag); node.textContent=String(value ?? ''); if(className) node.className=className; return node; };
+async function refreshData(){ data=await window.boutique.load(); }
+function notice(message){ const toast=$('toast'); toast.textContent=message; toast.classList.add('show'); window.setTimeout(()=>toast.classList.remove('show'),2400); }
+function applyLanguage(){
+  document.documentElement.lang=language; document.documentElement.dir=language==='ar'?'rtl':'ltr'; $('language').value=language;
+  document.querySelectorAll('[data-i18n]').forEach(node=>node.textContent=t(node.dataset.i18n));
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(node=>node.placeholder=t(node.dataset.i18nPlaceholder));
+  $('shop-title').textContent=data.shopName; document.title=t('appName'); renderProducts();renderCart();renderHistory();renderTodayTotal();renderReport();
 }
-function activateTab(tab) {
-  document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === tab));
-  if (tab === 'pos') $('barcode').focus();
-}
-function renderProducts() {
-  const grid = $('products'); const list = $('product-list'); grid.replaceChildren(); list.replaceChildren();
-  for (const p of data.products) {
-    const card = document.createElement('button'); card.className = 'product-card'; card.type = 'button';
-    if (p.image) { const image = document.createElement('img'); image.src = p.image; image.alt = ''; card.append(image); }
-    card.append(text('strong', p.name), text('span', money(p.price), 'price'));
-    card.addEventListener('click', () => addToCart(p.barcode)); grid.append(card);
-    const row = document.createElement('div'); row.className = 'table-row'; row.append(text('span', `${p.barcode} — ${p.name} — ${money(p.price)}`));
-    const remove = text('button', t('delete'), 'danger'); remove.type = 'button'; remove.addEventListener('click', async () => { await window.boutique.deleteProduct(p.barcode); await refreshData(); cart = cart.filter(item => item.barcode !== p.barcode); renderProducts(); renderCart(); });
-    row.append(remove); list.append(row);
+function activateTab(id){document.querySelectorAll('.view').forEach(view=>view.classList.toggle('active',view.id===id));document.querySelectorAll('.nav-tab').forEach(button=>button.classList.toggle('active',button.dataset.tab===id));if(id==='pos')$('barcode').focus();}
+function filteredProducts(){const query=$('barcode').value.trim().toLocaleLowerCase();return data.products.filter(p=>!query||p.name.toLocaleLowerCase().includes(query)||p.barcode.toLocaleLowerCase().includes(query));}
+function renderProducts(){
+  const grid=$('products');grid.replaceChildren();const matches=filteredProducts();$('product-count').textContent=String(data.products.length);
+  if(!data.products.length){grid.append(txt('div',t('noProducts'),'empty-state'));renderSuggestions([]);return;}
+  if(!matches.length)grid.append(txt('div',t('noMatches'),'empty-state'));
+  for(const p of matches){const card=document.createElement('button');card.type='button';card.className='product-card';card.disabled=p.stock<=0;
+    const image=p.image?document.createElement('img'):txt('span','◇','product-placeholder');if(p.image){image.src=p.image;image.alt=p.name;}card.append(image);
+    const info=document.createElement('span');info.className='product-info';info.append(txt('strong',p.name),txt('small',p.barcode));card.append(info,txt('strong',money(p.price),'price'),txt('span',p.stock>0?`${t('inStock')} · ${p.stock}`:t('outOfStock'),p.stock>0?'stock-status':'stock-status out'));
+    card.addEventListener('click',()=>addToCart(p.barcode));grid.append(card);
   }
+  $('product-count').textContent=String(matches.length);renderSuggestions(matches);
 }
-function addToCart(barcode) {
-  const product = data.products.find(item => item.barcode === barcode);
-  if (!product) { notice(t('unknownBarcode')); $('barcode').focus(); return; }
-  const found = cart.find(item => item.barcode === barcode);
-  if (found) found.quantity += 1; else cart.push({ ...product, quantity: 1 });
-  renderCart(); $('barcode').focus();
+function renderSuggestions(matches){const list=$('suggestions');list.replaceChildren();const query=$('barcode').value.trim();if(!query){list.hidden=true;return;}for(const p of matches.slice(0,6)){const option=document.createElement('button');option.type='button';option.className='suggestion';option.append(txt('span',p.name),txt('small',`${p.barcode} · ${money(p.price)} · ${p.stock}`));option.disabled=p.stock<=0;option.addEventListener('click',()=>{addToCart(p.barcode);$('barcode').value='';renderProducts();list.hidden=true;});list.append(option);}list.hidden=matches.length===0;}
+function addToCart(barcode){const product=data.products.find(p=>p.barcode===barcode);if(!product){notice(t('unknownBarcode'));return;}const item=cart.find(p=>p.barcode===barcode);if(product.stock<=(item?.quantity||0)){notice(t('stockInsufficient'));return;}if(item)item.quantity++;else cart.push({...product,quantity:1});renderCart();$('barcode').focus();}
+function renderCart(){
+  const target=$('cart');target.replaceChildren();if(!cart.length)target.append(txt('p',t('emptyCart'),'empty-cart'));
+  for(const item of cart){const row=document.createElement('div');row.className='cart-row';const detail=document.createElement('div');detail.className='cart-item-detail';detail.append(txt('strong',item.name),txt('small',`${money(item.price)} × ${item.quantity}`));const qty=document.createElement('div');qty.className='quantity-control';const minus=txt('button','−','qty-button');minus.type='button';minus.setAttribute('aria-label','−');minus.addEventListener('click',()=>{item.quantity--;if(item.quantity<=0)cart=cart.filter(p=>p.barcode!==item.barcode);renderCart();});const count=txt('span',item.quantity);const plus=txt('button','+','qty-button');plus.type='button';plus.addEventListener('click',()=>addToCart(item.barcode));const remove=txt('button','×','remove-button');remove.type='button';remove.setAttribute('aria-label',t('remove'));remove.addEventListener('click',()=>{cart=cart.filter(p=>p.barcode!==item.barcode);renderCart();});qty.append(minus,count,plus,remove);row.append(detail,qty);target.append(row);}
+  const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);$('total').textContent=money(total);$('cart-count').textContent=String(cart.reduce((sum,item)=>sum+item.quantity,0));updateChange();
 }
-function renderCart() {
-  const container = $('cart'); container.className = 'cart-list'; container.replaceChildren();
-  if (!cart.length) container.append(text('p', t('emptyCart'), 'muted'));
-  for (const item of cart) {
-    const row = document.createElement('div'); row.className = 'cart-row'; row.append(text('span', `${item.name} · ${money(item.price)} × ${item.quantity}`));
-    const controls = document.createElement('div');
-    for (const [label, delta] of [['−', -1], ['+', 1]]) { const button = text('button', label, 'qty'); button.type = 'button'; button.addEventListener('click', () => { item.quantity += delta; if (item.quantity < 1) cart = cart.filter(value => value.barcode !== item.barcode); renderCart(); }); controls.append(button); }
-    row.append(controls); container.append(row);
-  }
-  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0); $('total').textContent = money(total); updateChange();
-}
-function updateChange() { const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0); $('change').textContent = money(Math.max(0, Number($('received').value) - total)); }
-function renderHistory() {
-  const target = $('sales'); target.replaceChildren();
-  if (!data.history.length) { target.append(text('p', t('emptySales'), 'muted')); return; }
-  for (const sale of data.history) {
-    const row = document.createElement('div'); row.className = 'table-row';
-    const summary = sale.items.map(item => `${item.name} × ${item.quantity}`).join(', '); row.append(text('span', `${sale.id} · ${sale.date} · ${summary} · ${money(sale.total)}`));
-    const print = text('button', t('reprint')); print.type = 'button'; print.addEventListener('click', () => printReceipt(sale)); row.append(print); target.append(row);
-  }
-}
-function fillReceipt(sale) {
-  let area = $('receipt-print-area'); if (!area) { area = document.createElement('div'); area.id = 'receipt-print-area'; document.body.append(area); }
-  area.replaceChildren(); area.append(text('h2', data.shopName, 'receipt-title'), text('p', sale.date, 'receipt-title'));
-  for (const item of sale.items) { const row = document.createElement('div'); row.className = 'receipt-line'; row.append(text('span', `${item.name} × ${item.quantity}`), text('span', money(item.price * item.quantity))); area.append(row); }
-  for (const [label, amount] of [[t('receiptTotal'), sale.total], [t('receiptReceived'), sale.received], [t('receiptChange'), sale.change]]) { const row = document.createElement('div'); row.className = 'receipt-line'; row.append(text('span', label), text('strong', money(amount))); area.append(row); }
-  area.append(text('p', t('thankYou'), 'receipt-title'));
-}
-async function printReceipt(sale) { fillReceipt(sale); await window.boutique.print(); }
+function updateChange(){const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0);$('change').textContent=money(Math.max(0,Number($('received').value)-total));}
+function saleDate(sale){const date=sale.timestamp?new Date(sale.timestamp):new Date(sale.date);return Number.isNaN(date.getTime())?sale.date:date.toLocaleString(language==='ar'?'ar-DZ':'fr-FR');}
+function renderHistory(){const target=$('sales');target.replaceChildren();if(!data.history.length){target.append(txt('p',t('emptySales'),'empty-state'));return;}for(const sale of data.history){const row=document.createElement('article');row.className='sale-record';const head=document.createElement('div');head.className='sale-record-heading';head.append(txt('strong',`${t('receiptId')} ${sale.id}`),txt('time',saleDate(sale)));const lines=document.createElement('div');lines.className='sale-items';for(const item of sale.items)lines.append(txt('span',`${item.name} × ${item.quantity} — ${money(item.price*item.quantity)}`));const totals=document.createElement('div');totals.className='sale-totals';totals.append(txt('span',`${t('totalDue')}: ${money(sale.total)}`),txt('span',`${t('amountReceived')}: ${money(sale.received)}`),txt('span',`${t('changeDue')}: ${money(sale.change)}`));const print=txt('button',t('reprint'));print.type='button';print.addEventListener('click',()=>printReceipt(sale));row.append(head,lines,totals,print);target.append(row);}}
+function localDayKey(date){return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;}
+function renderTodayTotal(){const key=localDayKey(new Date());const total=data.history.reduce((sum,sale)=>{const date=sale.timestamp?new Date(sale.timestamp):new Date(sale.date);return !Number.isNaN(date.getTime())&&localDayKey(date)===key?sum+Number(sale.total):sum;},0);$('today-total').textContent=money(total);}
+function reportBuckets(){const mode=$('report-range').value;const now=new Date();const buckets=[];if(mode==='year'){for(let i=11;i>=0;i--){const date=new Date(now.getFullYear(),now.getMonth()-i,1);buckets.push({key:`${date.getFullYear()}-${date.getMonth()}`,label:date.toLocaleDateString(language==='ar'?'ar-DZ':'fr-FR',{month:'short'}),total:0});}}else{const days=mode==='week'?7:30;for(let i=days-1;i>=0;i--){const date=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);buckets.push({key:localDayKey(date),label:date.toLocaleDateString(language==='ar'?'ar-DZ':'fr-FR',{day:'numeric',month:mode==='week'?'short':undefined}),total:0});}}for(const sale of data.history){const date=sale.timestamp?new Date(sale.timestamp):new Date(sale.date);if(Number.isNaN(date.getTime()))continue;const key=mode==='year'?`${date.getFullYear()}-${date.getMonth()}`:localDayKey(date);const bucket=buckets.find(item=>item.key===key);if(bucket)bucket.total+=Number(sale.total);}return buckets;}
+function renderReport(){const buckets=reportBuckets();const total=buckets.reduce((sum,b)=>sum+b.total,0);$('report-total').textContent=money(total);const container=$('report-chart');container.replaceChildren();const width=760,height=250,pad={top:16,right:18,bottom:36,left:48},max=Math.max(1,...buckets.map(b=>b.total)),plotW=width-pad.left-pad.right,plotH=height-pad.top-pad.bottom;const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox',`0 0 ${width} ${height}`);svg.setAttribute('role','img');svg.setAttribute('aria-label',t('salesReport'));const axis=document.createElementNS(svg.namespaceURI,'line');axis.setAttribute('x1',pad.left);axis.setAttribute('x2',width-pad.right);axis.setAttribute('y1',height-pad.bottom);axis.setAttribute('y2',height-pad.bottom);axis.setAttribute('stroke','#dbe3ef');svg.append(axis);const gap=6,barW=Math.max(3,(plotW-gap*(buckets.length-1))/buckets.length);buckets.forEach((bucket,i)=>{const barH=bucket.total/max*(plotH-8);const rect=document.createElementNS(svg.namespaceURI,'rect');rect.setAttribute('x',String(pad.left+i*(barW+gap)));rect.setAttribute('y',String(height-pad.bottom-barH));rect.setAttribute('width',String(barW));rect.setAttribute('height',String(Math.max(2,barH)));rect.setAttribute('rx','5');rect.setAttribute('class','chart-bar');const title=document.createElementNS(svg.namespaceURI,'title');title.textContent=`${bucket.label}: ${money(bucket.total)}`;rect.append(title);svg.append(rect);if(i%Math.ceil(buckets.length/7)===0||i===buckets.length-1){const label=document.createElementNS(svg.namespaceURI,'text');label.setAttribute('x',String(pad.left+i*(barW+gap)+barW/2));label.setAttribute('y',String(height-10));label.setAttribute('text-anchor','middle');label.setAttribute('class','chart-label');label.textContent=bucket.label;svg.append(label);}});container.append(svg);}
+function fillReceipt(sale){let area=$('receipt-print-area');if(!area){area=document.createElement('div');area.id='receipt-print-area';document.body.append(area);}area.replaceChildren();area.append(txt('h2',data.shopName,'receipt-title'),txt('p',saleDate(sale),'receipt-title'));for(const item of sale.items){const row=document.createElement('div');row.className='receipt-line';row.append(txt('span',`${item.name} × ${item.quantity}`),txt('span',money(item.price*item.quantity)));area.append(row);}for(const [label,amount] of [[t('receiptTotal'),sale.total],[t('receiptReceived'),sale.received],[t('receiptChange'),sale.change]]){const row=document.createElement('div');row.className='receipt-line';row.append(txt('span',label),txt('strong',money(amount)));area.append(row);}area.append(txt('p',t('thankYou'),'receipt-title'));}
+async function printReceipt(sale){fillReceipt(sale);await window.boutique.print();}
+function renderProductList(){const target=$('product-list');target.replaceChildren();for(const p of data.products){const row=document.createElement('div');row.className='inventory-row';const label=document.createElement('div');label.className='inventory-product';if(p.image){const image=document.createElement('img');image.src=p.image;image.alt='';label.append(image);}label.append(txt('span',`${p.name} · ${p.barcode}`),txt('small',money(p.price)));const stockInput=document.createElement('input');stockInput.type='number';stockInput.min='0';stockInput.step='1';stockInput.value=String(p.stock);stockInput.setAttribute('aria-label',t('stockQuantity'));const save=txt('button',t('saveStock'));save.type='button';save.addEventListener('click',async()=>{const stock=Number(stockInput.value);if(!Number.isInteger(stock)||stock<0)return notice(t('checkProduct'));await window.boutique.updateStock(p.barcode,stock);await refreshData();renderProductList();renderProducts();notice(t('stockSaved'));});row.append(label,stockInput,save);target.append(row);}}
 
-$('barcode').addEventListener('keydown', event => { if (event.key === 'Enter') { event.preventDefault(); const code = $('barcode').value.trim(); $('barcode').value = ''; if (code) addToCart(code); } });
-$('received').addEventListener('input', updateChange);
-document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => activateTab(button.dataset.tab)));
-$('settings-button').addEventListener('click', () => { $('pin-input').value = ''; $('pin-error').textContent = ''; $('pin-dialog').showModal(); });
-$('pin-form').addEventListener('submit', event => {
-  event.preventDefault();
-  if ($('pin-input').value === data.pin) { $('pin-dialog').close(); activateTab('settings'); $('shop-name').value = data.shopName; renderProducts(); }
-  else { $('pin-error').textContent = t('incorrectPassword'); $('pin-input').select(); }
-});
-$('language').addEventListener('change', () => { language = $('language').value; localStorage.setItem('caisse-language', language); applyLanguage(); });
-$('save-shop').addEventListener('click', async () => { const name = $('shop-name').value.trim(); if (!name) return notice(t('enterShopName')); await window.boutique.saveShopName(name); await refreshData(); applyLanguage(); notice(t('saved')); });
-$('add-product').addEventListener('click', () => { $('product-form').hidden = false; $('product-barcode').focus(); });
-$('cancel-product').addEventListener('click', () => { $('product-form').reset(); $('product-form').hidden = true; });
-$('product-form').addEventListener('submit', async event => {
-  event.preventDefault(); const barcode = $('product-barcode').value.trim(); const name = $('product-name').value.trim(); const price = Number($('product-price').value);
-  if (!barcode || !name || !Number.isFinite(price) || price <= 0) return notice(t('checkProduct'));
-  if (data.products.some(item => item.barcode === barcode)) return notice(t('duplicateBarcode'));
-  const file = $('product-image').files[0]; let image = '';
-  if (file) { if (file.size > 1500000) return notice(t('imageTooLarge')); image = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file); }); }
-  await window.boutique.saveProduct({ barcode, name, price, image }); await refreshData(); renderProducts(); $('product-form').reset(); $('product-form').hidden = true; notice(t('productSaved'));
-});
-$('pay').addEventListener('click', async () => {
-  if (!cart.length) return notice(t('emptyCartError'));
-  const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0); const received = Number($('received').value);
-  if (!Number.isFinite(received) || received < total) return notice(t('insufficient'));
-  const sale = { id: `V-${Date.now()}`, date: new Date().toLocaleString(language === 'ar' ? 'ar-DZ' : 'fr-FR'), items: cart.map(item => ({ ...item })), total, received, change: received - total };
-  await window.boutique.addSale(sale); await refreshData(); renderHistory(); cart = []; $('received').value = ''; renderCart(); await printReceipt(sale); $('barcode').focus();
-});
-$('clear-history').addEventListener('click', async () => { if (confirm(t('confirmClear'))) { await window.boutique.clearSales(); await refreshData(); renderHistory(); } });
-
-(async function init() { await refreshData(); applyLanguage(); $('shop-title').textContent = data.shopName; })();
+$('barcode').addEventListener('input',renderProducts);
+$('barcode').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();const query=$('barcode').value.trim().toLocaleLowerCase();const exact=data.products.find(p=>p.barcode.toLocaleLowerCase()===query);const matches=filteredProducts();if(exact){addToCart(exact.barcode);$('barcode').value='';renderProducts();}else if(matches.length){renderSuggestions(matches);}else{notice(t('unknownBarcode'));}}});
+document.addEventListener('click',event=>{if(!event.target.closest('.search-wrap'))$('suggestions').hidden=true;});
+$('received').addEventListener('input',updateChange);
+document.querySelectorAll('[data-tab]').forEach(button=>button.addEventListener('click',()=>activateTab(button.dataset.tab)));
+$('settings-button').addEventListener('click',()=>{$('pin-input').value='';$('pin-error').textContent='';$('pin-dialog').showModal();$('pin-input').focus();});
+$('pin-cancel').addEventListener('click',()=>$('pin-dialog').close());
+$('pin-form').addEventListener('submit',event=>{event.preventDefault();if($('pin-input').value===data.pin){$('pin-dialog').close();activateTab('settings');$('shop-name').value=data.shopName;renderProductList();renderReport();}else{$('pin-error').textContent=t('incorrectPassword');$('pin-input').select();}});
+$('language').addEventListener('change',()=>{language=$('language').value;localStorage.setItem('caisse-language',language);applyLanguage();});
+$('save-shop').addEventListener('click',async()=>{const name=$('shop-name').value.trim();if(!name)return notice(t('enterShopName'));await window.boutique.saveShopName(name);await refreshData();applyLanguage();notice(t('saved'));});
+$('add-product').addEventListener('click',()=>{$('product-form').hidden=false;$('product-barcode').focus();});
+$('cancel-product').addEventListener('click',()=>{$('product-form').reset();$('product-form').hidden=true;});
+$('product-form').addEventListener('submit',async event=>{event.preventDefault();const barcode=$('product-barcode').value.trim(),name=$('product-name').value.trim(),price=Number($('product-price').value),stock=Number($('product-stock').value);if(!barcode||!name||!Number.isFinite(price)||price<=0||!Number.isInteger(stock)||stock<0)return notice(t('checkProduct'));if(data.products.some(p=>p.barcode===barcode))return notice(t('duplicateBarcode'));const file=$('product-image').files[0];let image='';if(file){if(file.size>1500000)return notice(t('imageTooLarge'));image=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});}await window.boutique.saveProduct({barcode,name,price,stock,image});await refreshData();renderProductList();renderProducts();$('product-form').reset();$('product-form').hidden=true;notice(t('productSaved'));});
+$('pay').addEventListener('click',async()=>{if(!cart.length)return notice(t('emptyCartError'));const total=cart.reduce((sum,item)=>sum+item.price*item.quantity,0),received=Number($('received').value);if(!Number.isFinite(received)||received<total)return notice(t('insufficient'));const timestamp=new Date().toISOString();const sale={id:`V-${Date.now()}`,date:new Date(timestamp).toLocaleString(language==='ar'?'ar-DZ':'fr-FR'),timestamp,items:cart.map(item=>({...item})),total,received,change:received-total};try{await window.boutique.addSale(sale);}catch{return notice(t('checkoutFailure'));}await refreshData();renderHistory();renderProducts();renderTodayTotal();renderReport();cart=[];$('received').value='';renderCart();await printReceipt(sale);$('barcode').focus();});
+$('report-range').addEventListener('change',renderReport);
+$('print-report').addEventListener('click',()=>{document.body.classList.add('printing-report');window.boutique.print().finally(()=>document.body.classList.remove('printing-report'));});
+(async function init(){await refreshData();applyLanguage();renderProductList();$('shop-title').textContent=data.shopName;})();
