@@ -9,10 +9,18 @@
     "build": "electron-builder --dir",
     "dist:win": "electron-builder --win"
   },
+  "dependencies": {
+    "sql.js": "^1.13.0"
+  },
+  "devDependencies": {
+    "electron": "^44.9.0",
+    "electron-builder": "^26.15.3"
+  },
   "build": {
     "appId": "fr.boutique.caisse",
     "productName": "Caisse Boutique",
     "files": ["index.html", "css/**/*", "js/**/*", "electron/**/*", "package.json"],
+    "asarUnpack": ["node_modules/sql.js/dist/sql-wasm.wasm"],
     "win": { "target": "nsis" }
   }
 }
