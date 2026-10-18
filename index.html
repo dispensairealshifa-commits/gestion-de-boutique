@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Caisse Boutique</title><link rel="stylesheet" href="css/styles.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <header><h1 id="shop-title">Caisse Boutique</h1><nav><button data-tab="pos">Caisse</button><button data-tab="history">Historique</button><button id="settings-button">Paramètres</button></nav></header>
+  <main>
+    <section id="pos" class="view active"><div class="catalog"><label for="barcode">Scanner un code-barres ou rechercher</label><input id="barcode" autocomplete="off" placeholder="Scannez puis appuyez sur Entrée"><div id="products" class="products"></div></div>
+      <aside><h2>Panier</h2><div id="cart"></div><div class="checkout"><strong>Total : <span id="total">0,00 DA</span></strong><label for="received">Montant reçu (DA)</label><input id="received" type="number" min="0" step="0.01"><p>Monnaie à rendre : <strong id="change">0,00 DA</strong></p><button id="pay" class="primary">Valider et imprimer le ticket</button></div></aside>
+    </section>
+    <section id="history" class="view"><div class="section-head"><h2>Historique des ventes</h2><button id="clear-history" class="danger">Effacer l’historique</button></div><div id="sales"></div></section>
+    <section id="settings" class="view"><h2>Paramètres de la boutique</h2><div class="settings-card"><label>Nom de la boutique<input id="shop-name"></label><button id="save-shop" class="primary">Enregistrer le nom</button></div><div class="settings-card"><div class="section-head"><h3>Produits</h3><button id="add-product" class="primary">Ajouter un produit</button></div><form id="product-form" hidden><label>Code-barres<input id="product-barcode" required autocomplete="off"></label><label>Nom du produit<input id="product-name" required></label><label>Prix (DA)<input id="product-price" type="number" min="0.01" step="0.01" required></label><label>Image (facultative)<input id="product-image" type="file" accept="image/*"></label><div><button class="primary" type="submit">Enregistrer le produit</button><button type="button" id="cancel-product">Annuler</button></div></form><div id="product-list"></div></div><p class="muted">Les données sont enregistrées automatiquement dans un fichier local de l’application.</p></section>
+  </main>
+  <dialog id="pin-dialog"><form method="dialog" id="pin-form"><h2>Accès aux paramètres</h2><label>Mot de passe<input id="pin-input" type="password" inputmode="numeric" required autofocus></label><p id="pin-error" class="error"></p><div class="actions"><button value="cancel">Annuler</button><button class="primary" id="pin-submit" value="default">Continuer</button></div></form></dialog>
+  <div id="toast" role="status"></div>
+</body>
+</html>
