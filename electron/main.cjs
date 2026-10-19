@@ -290,10 +290,10 @@ ipcMain.handle('sale:add', async (_event, sale) => {
 ipcMain.handle('receipt:print', async () => { const win = BrowserWindow.getFocusedWindow(); if (win) await win.webContents.print({ printBackground: true }); });
 
 function createWindow() {
-  const preloadPath = path.join(app.getAppPath(), 'electron', 'preload.cjs');
+  const preloadPath = path.join(__dirname, 'preload.cjs');
   const win = new BrowserWindow({ width: 1280, height: 820, minWidth: 900, minHeight: 620, webPreferences: { preload: preloadPath, contextIsolation: true, nodeIntegration: false } });
   win.webContents.on('preload-error', (_event, scriptPath, error) => console.error(`Échec du préchargement Electron (${scriptPath}):`, error));
-  win.loadFile(path.join(app.getAppPath(), 'index.html'));
+  win.loadFile(path.join(__dirname, '..', 'index.html'));
 }
 app.whenReady().then(async () => {
   await initDatabase(); createWindow();
