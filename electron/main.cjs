@@ -2,7 +2,7 @@ const { app, BrowserWindow, ipcMain } = require('electron');
 const fs = require('node:fs/promises');
 const path = require('node:path');
 const { randomUUID } = require('node:crypto');
-const { pathToFileURL } = require('node:url');
+const { fileURLToPath, pathToFileURL } = require('node:url');
 const initSqlJs = require('sql.js');
 
 let db;
@@ -52,26 +52,42 @@ async function saveImageFile(dataUrl, limit = maximumImageBytes) {
   return { relativePath: path.join('product-images', fileName), absolutePath: finalPath };
 }
 async function migrateImagesToFiles() {
-  await fs.mkdir(path.join(path.dirname(databasePath), 'product-images'), { recursive: true });
-  for (const product of rows('SELECT barcode, image, image_path FROM products WHERE image != \'\' OR image_path IS NULL')) {
+  const dataDirectory = path.dirname(databasePath);
+  const imageDirectory = path.join(dataDirectory, 'product-images');
+  await fs.mkdir(imageDirectory, { recursive: true });
+  for (const product of rows('SELECT barcode, image, image_path FROM products WHERE image != \'\' OR image_path IS NULL OR image_path != \'\'')) {
     let imagePath = product.image_path || '';
     if (product.image.startsWith('data:image/')) {
-      try {
-        imagePath = (await saveImageFile(product.image, 20_000_000)).relativePath;
-      } catch {
-        imagePath = '';
-      }
+      try { imagePath = (await saveImageFile(product.image, 20_000_000)).relativePath; }
+      catch { imagePath = ''; }
     } else if (product.image && !imagePath) {
       imagePath = product.image;
     }
-    if (product.image || product.image_path === null) run('UPDATE products SET image = ?, image_path = ? WHERE barcode = ?', ['', imagePath, product.barcode]);
+    if (imagePath && !/^https?:\/\//i.test(imagePath)) {
+      try {
+        const source = /^file:/i.test(imagePath) ? fileURLToPath(imagePath) : path.resolve(dataDirectory, imagePath);
+        const relative = path.relative(dataDirectory, source);
+        if (relative.startsWith('..') || path.isAbsolute(relative)) {
+          const extension = path.extname(source).toLowerCase();
+          if (['.png', '.jpg', '.jpeg', '.webp', '.svg'].includes(extension)) {
+            const filename = `${randomUUID()}${extension}`;
+            await fs.copyFile(source, path.join(imageDirectory, filename));
+            imagePath = path.join('product-images', filename);
+          } else imagePath = '';
+        } else imagePath = relative;
+        await fs.access(path.resolve(dataDirectory, imagePath));
+      } catch { imagePath = ''; }
+    }
+    if (product.image || product.image_path !== imagePath) run('UPDATE products SET image = ?, image_path = ? WHERE barcode = ?', ['', imagePath, product.barcode]);
   }
 }
 function imageSource(imagePath) {
   if (!imagePath) return '';
   if (/^https?:\/\//i.test(imagePath)) return imagePath;
   const dataDirectory = path.dirname(databasePath);
-  const absolutePath = path.resolve(dataDirectory, imagePath);
+  let absolutePath;
+  try { absolutePath = /^file:/i.test(imagePath) ? fileURLToPath(imagePath) : path.resolve(dataDirectory, imagePath); }
+  catch { return ''; }
   const relativePath = path.relative(dataDirectory, absolutePath);
   if (relativePath.startsWith('..') || path.isAbsolute(relativePath)) return '';
   return pathToFileURL(absolutePath).href;
@@ -150,7 +166,14 @@ async function initDatabase() {
 function loadData() {
   const settings = Object.fromEntries(rows('SELECT key, value FROM settings').map(item => [item.key, item.value]));
   const products = rows('SELECT barcode, name, name_fr, name_ar, price, image_path, stock FROM products ORDER BY name COLLATE NOCASE').map(product => ({ ...product, image: imageSource(product.image_path) }));
-  const history = rows('SELECT id, date, items, total, received, change, timestamp FROM sales ORDER BY rowid DESC').map(sale => ({ ...sale, items: JSON.parse(sale.items) }));
+  const history = rows('SELECT id, date, items, total, received, change, timestamp FROM sales ORDER BY rowid DESC').map(sale => {
+    let timestamp = sale.timestamp;
+    if (!timestamp) {
+      const legacyDate = String(sale.date).match(/^(\d{1,2})[/.](\d{1,2})[/.](\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+      if (legacyDate) timestamp = new Date(Number(legacyDate[3]), Number(legacyDate[2]) - 1, Number(legacyDate[1]), Number(legacyDate[4] || 0), Number(legacyDate[5] || 0), Number(legacyDate[6] || 0)).toISOString();
+    }
+    return { ...sale, timestamp, items: JSON.parse(sale.items) };
+  });
   return { shopName: settings.shopName || initialData.shopName, pin: settings.pin || '2002', products, history };
 }
 
