@@ -76,6 +76,35 @@ function imageSource(imagePath) {
   if (relativePath.startsWith('..') || path.isAbsolute(relativePath)) return '';
   return pathToFileURL(absolutePath).href;
 }
+const starterProducts = [
+  { barcode: 'LOCAL-001', nameFr: 'Pain maison', nameAr: 'خبز منزلي', price: 25, stock: 40, icon: '🥖', color: '#f6d39a' },
+  { barcode: 'LOCAL-002', nameFr: 'Œufs frais (unité)', nameAr: 'بيض طازج (حبة)', price: 30, stock: 120, icon: '🥚', color: '#f6edcf' },
+  { barcode: 'LOCAL-003', nameFr: 'Poulet entier (kg)', nameAr: 'دجاج كامل (كغ)', price: 520, stock: 18, icon: '🍗', color: '#f5d9c8' },
+  { barcode: 'LOCAL-004', nameFr: 'Lait en sachet (L)', nameAr: 'حليب كيس (لتر)', price: 25, stock: 48, icon: '🥛', color: '#d9edfa' },
+  { barcode: 'LOCAL-005', nameFr: 'Pommes de terre (kg)', nameAr: 'بطاطا (كغ)', price: 90, stock: 35, icon: '🥔', color: '#eadac1' },
+  { barcode: 'LOCAL-006', nameFr: 'Tomates (kg)', nameAr: 'طماطم (كغ)', price: 140, stock: 22, icon: '🍅', color: '#f7d4cf' },
+  { barcode: 'LOCAL-007', nameFr: 'Oignons (kg)', nameAr: 'بصل (كغ)', price: 100, stock: 20, icon: '🧅', color: '#f0e1cf' },
+  { barcode: 'LOCAL-008', nameFr: 'Huile de table (L)', nameAr: 'زيت المائدة (لتر)', price: 145, stock: 26, icon: '🫒', color: '#e5ecd0' },
+  { barcode: 'LOCAL-009', nameFr: 'Sucre (kg)', nameAr: 'سكر (كغ)', price: 100, stock: 30, icon: '🍚', color: '#e8eaf0' },
+  { barcode: 'LOCAL-010', nameFr: 'Farine (kg)', nameAr: 'فرينة (كغ)', price: 80, stock: 28, icon: '🌾', color: '#f4e8c8' },
+  { barcode: 'LOCAL-011', nameFr: 'Riz (kg)', nameAr: 'أرز (كغ)', price: 180, stock: 24, icon: '🍚', color: '#eee7d9' },
+  { barcode: 'LOCAL-012', nameFr: 'Lentilles (kg)', nameAr: 'عدس (كغ)', price: 220, stock: 16, icon: '🫘', color: '#eddbca' },
+  { barcode: 'LOCAL-013', nameFr: 'Eau minérale (1,5 L)', nameAr: 'مياه معدنية (1.5 لتر)', price: 40, stock: 36, icon: '💧', color: '#d8eff7' },
+  { barcode: 'LOCAL-014', nameFr: 'Yaourt nature', nameAr: 'ياغورت طبيعي', price: 35, stock: 32, icon: '🥣', color: '#f3e8d8' },
+  { barcode: 'LOCAL-015', nameFr: 'Café moulu (250 g)', nameAr: 'قهوة مطحونة (250غ)', price: 420, stock: 14, icon: '☕', color: '#e8d8ca' }
+];
+async function ajouterProduitsDeDepart() {
+  const dossier = path.join(path.dirname(databasePath), 'product-images');
+  await fs.mkdir(dossier, { recursive: true });
+  for (const produit of starterProducts) {
+    const fichier = `local-${produit.barcode.slice(-3)}.svg`;
+    const cheminRelatif = path.join('product-images', fichier);
+    const cheminAbsolu = path.join(path.dirname(databasePath), cheminRelatif);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300"><rect width="480" height="300" rx="28" fill="${produit.color}"/><circle cx="240" cy="115" r="76" fill="#ffffff" fill-opacity=".55"/><text x="240" y="145" text-anchor="middle" font-size="94">${produit.icon}</text><text x="240" y="232" text-anchor="middle" font-family="sans-serif" font-size="23" font-weight="700" fill="#263149">${produit.nameFr.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</text><text x="240" y="270" text-anchor="middle" font-family="sans-serif" font-size="21" fill="#263149">${produit.nameAr.replaceAll('&', '&amp;').replaceAll('<', '&lt;')}</text></svg>`;
+    try { await fs.access(cheminAbsolu); } catch { await fs.writeFile(cheminAbsolu, svg, { flag: 'wx' }); }
+    run('INSERT OR IGNORE INTO products (barcode, name, name_fr, name_ar, price, image, image_path, stock) VALUES (?, ?, ?, ?, ?, ?, ?, ?)', [produit.barcode, produit.nameFr, produit.nameFr, produit.nameAr, produit.price, '', cheminRelatif, produit.stock]);
+  }
+}
 async function initDatabase() {
   databasePath = path.join(app.getPath('userData'), 'boutique.sqlite');
   const wasmPath = app.isPackaged
@@ -114,6 +143,7 @@ async function initDatabase() {
       run('COMMIT');
     } catch (error) { run('ROLLBACK'); throw error; }
   }
+  await ajouterProduitsDeDepart();
   await migrateImagesToFiles();
   await persistDatabase();
 }
