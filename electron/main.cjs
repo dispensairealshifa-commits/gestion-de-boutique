@@ -7,6 +7,7 @@ const initSqlJs = require('sql.js');
 
 let db;
 let databasePath;
+let adminSessionToken = '';
 const initialData = { shopName: 'Ma Super Boutique', pin: '2002', products: [], history: [] };
 const maximumImageBytes = 1_500_000;
 
@@ -133,6 +134,8 @@ async function initDatabase() {
   run("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)");
   run("CREATE TABLE IF NOT EXISTS products (barcode TEXT PRIMARY KEY, name TEXT NOT NULL, name_fr TEXT NOT NULL DEFAULT '', name_ar TEXT NOT NULL DEFAULT '', price REAL NOT NULL, image TEXT NOT NULL DEFAULT '', image_path TEXT NOT NULL DEFAULT '', stock INTEGER NOT NULL DEFAULT 0)");
   run('CREATE TABLE IF NOT EXISTS sales (id TEXT PRIMARY KEY, date TEXT NOT NULL, items TEXT NOT NULL, total REAL NOT NULL, received REAL NOT NULL, change REAL NOT NULL, timestamp TEXT)');
+  run("CREATE TABLE IF NOT EXISTS credit_clients (id INTEGER PRIMARY KEY AUTOINCREMENT, first_name TEXT NOT NULL, last_name TEXT NOT NULL, phone TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1)");
+  run('CREATE TABLE IF NOT EXISTS credit_debts (id TEXT PRIMARY KEY, sale_id TEXT NOT NULL UNIQUE REFERENCES sales(id), client_id INTEGER NOT NULL REFERENCES credit_clients(id), amount REAL NOT NULL, timestamp TEXT NOT NULL, items TEXT NOT NULL)');
   const productColumns = rows('PRAGMA table_info(products)').map(column => column.name);
   if (!productColumns.includes('stock')) run('ALTER TABLE products ADD COLUMN stock INTEGER NOT NULL DEFAULT 0');
   if (!productColumns.includes('name_fr')) run("ALTER TABLE products ADD COLUMN name_fr TEXT NOT NULL DEFAULT ''");
@@ -159,6 +162,7 @@ async function initDatabase() {
       run('COMMIT');
     } catch (error) { run('ROLLBACK'); throw error; }
   }
+  run("INSERT OR IGNORE INTO settings (key, value) VALUES ('debt_enabled', '0')");
   await ajouterProduitsDeDepart();
   await migrateImagesToFiles();
   await persistDatabase();
@@ -166,18 +170,59 @@ async function initDatabase() {
 function loadData() {
   const settings = Object.fromEntries(rows('SELECT key, value FROM settings').map(item => [item.key, item.value]));
   const products = rows('SELECT barcode, name, name_fr, name_ar, price, image_path, stock FROM products ORDER BY name COLLATE NOCASE').map(product => ({ ...product, image: imageSource(product.image_path) }));
-  const history = rows('SELECT id, date, items, total, received, change, timestamp FROM sales ORDER BY rowid DESC').map(sale => {
+  const history = rows('SELECT s.id, s.date, s.items, s.total, s.received, s.change, s.timestamp, d.client_id, c.first_name, c.last_name FROM sales s LEFT JOIN credit_debts d ON d.sale_id = s.id LEFT JOIN credit_clients c ON c.id = d.client_id ORDER BY s.rowid DESC').map(sale => {
     let timestamp = sale.timestamp;
     if (!timestamp) {
       const legacyDate = String(sale.date).match(/^(\d{1,2})[/.](\d{1,2})[/.](\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
       if (legacyDate) timestamp = new Date(Number(legacyDate[3]), Number(legacyDate[2]) - 1, Number(legacyDate[1]), Number(legacyDate[4] || 0), Number(legacyDate[5] || 0), Number(legacyDate[6] || 0)).toISOString();
     }
-    return { ...sale, timestamp, items: JSON.parse(sale.items) };
+    return { ...sale, timestamp, paymentMethod: sale.client_id ? 'debt' : 'cash', clientName: sale.client_id ? `${sale.first_name} ${sale.last_name}` : '', items: JSON.parse(sale.items) };
   });
-  return { shopName: settings.shopName || initialData.shopName, pin: settings.pin || '2002', products, history };
+  const debtEnabled = settings.debt_enabled === '1';
+  const approvedClients = debtEnabled ? rows('SELECT id, first_name, last_name, phone FROM credit_clients WHERE active = 1 ORDER BY last_name, first_name') : [];
+  return { shopName: settings.shopName || initialData.shopName, pin: settings.pin || '2002', products, history, debtEnabled, approvedClients };
 }
 
+function verifierAdministrateur(token) {
+  if (!token || token !== adminSessionToken) throw new Error('Accès administrateur requis.');
+}
+ipcMain.handle('admin:verify-pin', (_event, pin) => {
+  const savedPin = rows("SELECT value FROM settings WHERE key = 'pin'")[0]?.value || '2002';
+  if (typeof pin !== 'string' || pin !== savedPin) return '';
+  adminSessionToken = randomUUID();
+  return adminSessionToken;
+});
 ipcMain.handle('data:load', () => loadData());
+ipcMain.handle('settings:set-debt-enabled', async (_event, token, enabled) => {
+  verifierAdministrateur(token);
+  if (typeof enabled !== 'boolean') throw new Error('État du carnet invalide.');
+  run('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', ['debt_enabled', enabled ? '1' : '0']);
+  await persistDatabase();
+});
+ipcMain.handle('admin:credit-data', (_event, token) => {
+  verifierAdministrateur(token);
+  const clients = rows('SELECT c.id, c.first_name, c.last_name, c.phone, c.active, COALESCE(SUM(d.amount), 0) AS total_owed FROM credit_clients c LEFT JOIN credit_debts d ON d.client_id = c.id GROUP BY c.id ORDER BY c.last_name, c.first_name');
+  const debts = rows('SELECT d.id, d.sale_id, d.client_id, d.amount, d.timestamp, d.items, c.first_name, c.last_name, c.phone FROM credit_debts d JOIN credit_clients c ON c.id = d.client_id ORDER BY d.timestamp DESC').map(debt => ({ ...debt, items: JSON.parse(debt.items) }));
+  return { clients, debts };
+});
+ipcMain.handle('admin:credit-client-add', async (_event, token, client) => {
+  verifierAdministrateur(token);
+  if (!client || typeof client.firstName !== 'string' || !client.firstName.trim() || typeof client.lastName !== 'string' || !client.lastName.trim() || typeof client.phone !== 'string' || !client.phone.trim()) throw new Error('Informations client invalides.');
+  run('INSERT INTO credit_clients (first_name, last_name, phone, active) VALUES (?, ?, ?, 1)', [client.firstName.trim(), client.lastName.trim(), client.phone.trim()]);
+  await persistDatabase();
+});
+ipcMain.handle('admin:credit-client-update', async (_event, token, client) => {
+  verifierAdministrateur(token);
+  if (!client || !Number.isInteger(client.id) || typeof client.firstName !== 'string' || !client.firstName.trim() || typeof client.lastName !== 'string' || !client.lastName.trim() || typeof client.phone !== 'string' || !client.phone.trim()) throw new Error('Informations client invalides.');
+  run('UPDATE credit_clients SET first_name = ?, last_name = ?, phone = ? WHERE id = ?', [client.firstName.trim(), client.lastName.trim(), client.phone.trim(), client.id]);
+  await persistDatabase();
+});
+ipcMain.handle('admin:credit-client-toggle', async (_event, token, id, active) => {
+  verifierAdministrateur(token);
+  if (!Number.isInteger(id) || typeof active !== 'boolean') throw new Error('Client invalide.');
+  run('UPDATE credit_clients SET active = ? WHERE id = ?', [active ? 1 : 0, id]);
+  await persistDatabase();
+});
 ipcMain.handle('settings:save-shop', async (_event, name) => {
   if (typeof name !== 'string' || !name.trim()) throw new Error('Nom de boutique invalide');
   run('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', ['shopName', name.trim()]); await persistDatabase();
@@ -207,6 +252,27 @@ ipcMain.handle('product:update-stock', async (_event, barcode, stock) => {
   run('UPDATE products SET stock = ? WHERE barcode = ?', [stock, barcode]); await persistDatabase();
 });
 ipcMain.handle('product:delete', async (_event, barcode) => { run('DELETE FROM products WHERE barcode = ?', [barcode]); await persistDatabase(); });
+ipcMain.handle('credit:sale-add', async (_event, clientId, sale) => {
+  if (typeof clientId !== 'number' || !Number.isInteger(clientId) || !sale || typeof sale.id !== 'string' || !Array.isArray(sale.items) || !sale.items.length || typeof sale.timestamp !== 'string' || typeof sale.date !== 'string') throw new Error('Vente à crédit invalide.');
+  if (rows("SELECT value FROM settings WHERE key = 'debt_enabled'")[0]?.value !== '1') throw new Error('Le carnet de dettes est désactivé.');
+  const client = rows('SELECT id FROM credit_clients WHERE id = ? AND active = 1', [clientId])[0];
+  if (!client) throw new Error('Ce client n’est pas autorisé au crédit.');
+  const total = sale.items.reduce((sum, item) => sum + Number(item.price) * Number(item.quantity), 0);
+  if (!Number.isFinite(total) || total <= 0 || !Number.isFinite(sale.total) || Math.abs(total - sale.total) > 0.01) throw new Error('Montant de la vente invalide.');
+  run('BEGIN TRANSACTION');
+  try {
+    for (const item of sale.items) {
+      if (!item || typeof item.barcode !== 'string' || !Number.isInteger(item.quantity) || item.quantity <= 0 || !Number.isFinite(item.price) || item.price <= 0) throw new Error('Article de vente invalide.');
+      const product = rows('SELECT stock FROM products WHERE barcode = ?', [item.barcode])[0];
+      if (!product || product.stock < item.quantity) throw new Error('Stock insuffisant pour un ou plusieurs produits.');
+      run('UPDATE products SET stock = stock - ? WHERE barcode = ?', [item.quantity, item.barcode]);
+    }
+    run('INSERT INTO sales (id, date, items, total, received, change, timestamp) VALUES (?, ?, ?, ?, 0, 0, ?)', [sale.id, sale.date, JSON.stringify(sale.items), total, sale.timestamp]);
+    run('INSERT INTO credit_debts (id, sale_id, client_id, amount, timestamp, items) VALUES (?, ?, ?, ?, ?, ?)', [randomUUID(), sale.id, clientId, total, sale.timestamp, JSON.stringify(sale.items)]);
+    run('COMMIT');
+  } catch (error) { run('ROLLBACK'); throw error; }
+  await persistDatabase();
+});
 ipcMain.handle('sale:add', async (_event, sale) => {
   if (!sale || typeof sale.id !== 'string' || !Array.isArray(sale.items) || !Number.isFinite(sale.total) || !sale.timestamp) throw new Error('Vente invalide');
   run('BEGIN TRANSACTION');
