@@ -1,26 +1,898 @@
 <!doctype html>
-<html lang="fr" dir="ltr">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caisse Boutique</title><link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/fixed-layout.css"><link rel="stylesheet" href="css/stock-management.css"><link rel="stylesheet" href="css/final-layout.css"><link rel="stylesheet" href="css/repairs.css"><link rel="stylesheet" href="css/dettes.css"><script src="js/product-translations.js" defer></script><script src="js/app.js" defer></script><script src="js/dettes.js" defer></script><script src="js/product-dialog-ui.js" defer></script></head>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>صندوق المتجر</title>
+  <link rel="icon" type="image/png" href="build/icon.png">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/dettes.css">
+  <link rel="stylesheet" href="css/settings-tabs.css">
+  <script src="js/api-bridge.js"></script>
+  <script src="js/product-translations.js" defer></script>
+  <script src="js/app.js" defer></script>
+  <script src="js/dettes.js" defer></script>
+  <script src="js/product-dialog-ui.js" defer></script>
+</head>
 <body>
-  <header class="topbar"><a class="brand" href="#"><span class="brand-mark">✦</span><span><strong id="shop-title">Caisse Boutique</strong><small data-i18n="pointOfSale">Point de vente</small></span></a><nav class="main-nav"><button class="nav-tab active" data-tab="pos"><span class="nav-icon">▣</span><span data-i18n="cashier">Caisse</span></button><button class="nav-tab" data-tab="history"><span class="nav-icon">◷</span><span data-i18n="history">Historique</span></button><button class="nav-tab" id="settings-button"><span class="nav-icon">⚙</span><span data-i18n="settings">Paramètres</span></button></nav><label class="language-picker"><span>文</span><select id="language" aria-label="Language"><option value="fr">FR</option><option value="ar">عربي</option></select></label></header>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">✦</span><span><strong id="shop-title">صندوق المتجر</strong><small data-i18n="pointOfSale">نقطة البيع</small></span></a>
+    <nav class="main-nav">
+      <button class="nav-tab active" data-tab="pos"><span class="nav-icon">▣</span><span data-i18n="cashier">الصندوق</span></button>
+      <button class="nav-tab" data-tab="history"><span class="nav-icon">◷</span><span data-i18n="history">سجل المبيعات</span></button>
+      <button class="nav-tab" data-tab="bons"><span class="nav-icon">🧾</span><span data-i18n="bonsNav">الوصولات</span></button>
+      <button class="nav-tab" id="settings-button"><span class="nav-icon">⚙</span><span data-i18n="settings">الإعدادات</span></button>
+      <button class="nav-tab" data-tab="refund"><span class="nav-icon">↩</span><span data-i18n="refundNav">Remboursements</span></button>
+    </nav>
+    <div class="topbar-status-group">
+      <span class="topbar-pill" id="topbar-tickets-pill" data-i18n-title="todayTicketsLabel" title="Tickets aujourd'hui">
+        <span>🎫</span><strong id="topbar-tickets-count">0</strong>
+      </span>
+      <span class="topbar-pill topbar-timer-pill" id="topbar-timer-pill" hidden data-i18n-title="workTimerLabel" title="Temps de travail">
+        <span>⏱</span><strong id="topbar-work-timer">00:00:00</strong>
+      </span>
+      <button type="button" class="topbar-profile-btn" id="topbar-profile-btn" hidden>
+        <span class="profile-avatar">👤</span>
+        <span id="topbar-profile-name"></span>
+      </button>
+    </div>
+    <!-- Bouton cyclique de mise en page (icône) -->
+    <button type="button" id="pos-layout-toggle" class="pos-layout-toggle" data-i18n-title="posLayoutToggle" title="Changer la mise en page" aria-label="Changer la mise en page">
+      <span class="layout-toggle-icon">▦</span>
+    </button>
+    <label class="language-picker"><span>文</span><select id="language" aria-label="Langue / اللغة"><option value="ar" selected>عربي</option><option value="fr">FR</option></select></label>
+  </header>
+
   <main>
-    <section id="pos" class="view active"><div class="cashier-heading"><div><span class="eyebrow" data-i18n="workspace">ESPACE DE VENTE</span><h1 data-i18n="cashier">Caisse</h1></div><div class="today-card"><span data-i18n="todayTotal">Total encaissé aujourd’hui</span><strong id="today-total">0,00 DA</strong></div></div>
-      <div class="pos-layout"><section class="catalog panel"><div class="panel-heading"><div><span class="eyebrow" data-i18n="catalogEyebrow">CATALOGUE</span><h2 data-i18n="products">Produits</h2></div><span class="product-count" id="product-count">0</span></div><div class="search-wrap"><span class="search-icon">⌕</span><input id="barcode" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Rechercher par nom ou code-barres…"><kbd>↵</kbd><div id="suggestions" class="suggestions" hidden></div></div><div id="products" class="products"></div></section>
-        <aside class="cart-panel panel"><div class="panel-heading"><div><span class="eyebrow" data-i18n="checkoutEyebrow">COMMANDE</span><h2 data-i18n="cart">Panier</h2></div><span class="cart-count" id="cart-count">0</span></div><div id="cart" class="cart-list"></div><div class="checkout"><div class="total-line"><span data-i18n="totalDue">Total à payer</span><strong id="total">0,00 DA</strong></div><label for="received" data-i18n="amountReceived">Montant reçu</label><input id="received" type="number" min="0" step="0.01" data-i18n-placeholder="amountPlaceholder" placeholder="Saisir le montant"><div class="change-line"><span data-i18n="changeDue">Monnaie à rendre</span><strong id="change">0,00 DA</strong></div><button id="pay" class="primary pay-button"><span>✓</span><span data-i18n="completePrint">Valider et imprimer le ticket</span></button></div></aside>
+    <!-- ═══════════ VUE CAISSE ═══════════ -->
+    <section id="pos" class="view active">
+      <div class="cashier-heading">
+        <div><span class="eyebrow" data-i18n="workspace">ESPACE DE VENTE</span><h1 data-i18n="cashier">Caisse</h1></div>
+        <div class="cashier-heading-right">
+          <!-- Bouton Clôture de journée (Ticket Z) -->
+          <button type="button" id="open-z-report" class="z-report-btn">
+            <span class="z-btn-icon">📊</span>
+            <span data-i18n="closeDayBtn">Clôture de journée (Ticket Z)</span>
+          </button>
+          <!-- Bouton dette clients autorisés — icône personne professionnelle -->
+          <button type="button" id="open-debt" class="debt-open-button" hidden>
+            <svg class="debt-person-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/><line x1="19" y1="11" x2="19" y2="17"/><line x1="16" y1="14" x2="22" y2="14"/></svg>
+            <span data-i18n="debtCorsi">Dette ("Corsi")</span>
+          </button>
+          <!-- Bouton Remboursement -->
+          <button type="button" id="open-refund" class="refund-open-button" data-tab="refund">
+            <svg class="refund-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span data-i18n="refundBtnShort">Remboursement</span>
+          </button>
+          <button type="button" id="today-card-btn" class="today-card today-card-btn"><span data-i18n="todayTotal">Total encaissé aujourd'hui</span><strong id="today-total">0 DA</strong><small id="today-tickets-count" class="today-tickets-sub">0 ticket</small></button>
+        </div>
+      </div>
+      <div class="pos-layout">
+        <section class="catalog panel">
+          <div class="panel-heading">
+            <div><span class="eyebrow" data-i18n="catalogEyebrow">CATALOGUE</span><h2 data-i18n="products">Produits</h2></div>
+            <span class="product-count" id="product-count">0</span>
+          </div>
+          <div class="search-wrap">
+            <span class="search-icon">⌕</span>
+            <input id="barcode" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Rechercher par nom ou code-barres…">
+            <kbd>↵</kbd>
+            <div id="suggestions" class="suggestions" hidden></div>
+          </div>
+          <div id="products" class="products"></div>
+        </section>
+        <aside class="cart-panel panel">
+          <div class="panel-heading">
+            <div><span class="eyebrow" data-i18n="checkoutEyebrow">COMMANDE</span><h2 data-i18n="cart">Panier</h2></div>
+            <div class="cart-head-actions">
+              <button type="button" id="clear-cart" class="clear-cart-btn" data-i18n-title="clearCart" title="Vider le panier">🗑</button>
+              <span class="cart-count" id="cart-count">0</span>
+            </div>
+          </div>
+          <div id="cart" class="cart-list"></div>
+          <div class="checkout">
+            <div class="total-line"><span data-i18n="totalDue">Total à payer</span><strong id="total">0 DA</strong></div>
+            <div class="checkout-input-row">
+              <label for="received" data-i18n="amountReceived">Montant reçu</label>
+              <div class="quick-cash-row">
+                <button type="button" class="quick-cash-btn" data-quick="exact" data-i18n="quickExact">المبلغ المضبوط</button>
+                <button type="button" class="quick-cash-btn" data-quick="500">+500</button>
+                <button type="button" class="quick-cash-btn" data-quick="1000">+1000</button>
+                <button type="button" class="quick-cash-btn" data-quick="2000">+2000</button>
+              </div>
+            </div>
+            <input id="received" type="number" min="0" step="1" data-i18n-placeholder="amountPlaceholder" placeholder="Saisir le montant">
+            <div class="change-line"><span data-i18n="changeDue">Monnaie à rendre</span><strong id="change">0 DA</strong></div>
+            <button id="pay" class="primary pay-button"><span>✓</span><span data-i18n="completePrint">Valider et imprimer le ticket</span></button>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Bandeau de totaux hero utilisé par la variation "Grands montants" -->
+      <div class="pos-hero-summary" aria-live="polite">
+        <div><span data-i18n="posHeroTotal">Montant total</span><strong id="hero-total">0 DA</strong></div>
+        <div><span data-i18n="posHeroReceived">Montant reçu</span><strong id="hero-received">0 DA</strong></div>
+        <div><span id="hero-difference-label" data-i18n="posHeroChange">Montant à rendre</span><strong id="hero-difference">0 DA</strong></div>
       </div>
     </section>
-    <section id="history" class="view"><div class="page-heading"><div><span class="eyebrow" data-i18n="recordsEyebrow">SUIVI</span><h1 data-i18n="salesHistory">Historique des ventes</h1><p data-i18n="historyHelp">Consultez les ventes et réimprimez un ticket.</p></div></div><div id="sales" class="sales-list panel"></div></section>
-    <section id="settings" class="view"><div class="page-heading"><div><span class="eyebrow" data-i18n="controlEyebrow">ESPACE GÉRANT</span><h1 data-i18n="shopSettings">Paramètres de la boutique</h1><p data-i18n="settingsHelp">Gérez votre boutique, vos produits et vos résultats.</p></div></div>
-      <div class="inventory-title"><span class="eyebrow" data-i18n="stockOverview">VUE D’ENSEMBLE</span><h2 data-i18n="shopStock">Stock de la boutique</h2></div>
-      <div class="stock-metrics"><article class="metric-card"><span class="metric-icon violet">▦</span><div><small data-i18n="registeredProducts">Produits enregistrés</small><strong id="metric-products">0</strong></div></article><article class="metric-card"><span class="metric-icon mint">▤</span><div><small data-i18n="unitsInStock">Unités en stock</small><strong id="metric-units">0</strong></div></article><article class="metric-card"><span class="metric-icon amber">!</span><div><small data-i18n="lowStock">Stock faible</small><strong id="metric-low">0</strong></div></article></div>
-      <div class="settings-grid">
-        <section class="settings-card panel shop-details-card"><div class="panel-heading"><div><span class="eyebrow" data-i18n="shopDetails">IDENTITÉ</span><h2 data-i18n="shopName">Nom de la boutique</h2></div></div><div class="inline-form"><input id="shop-name" data-i18n-placeholder="shopNamePlaceholder"><button id="save-shop" class="primary" data-i18n="saveName">Enregistrer</button></div><div class="add-product-promo"><div class="promo-icon"><span>▤</span><i></i></div><span class="eyebrow" data-i18n="catalogManagement">CATALOGUE</span><h3 data-i18n="manageProducts">Gestion des produits</h3><p data-i18n="manageProductsHelp">Ajoutez un article en scannant son code-barres, puis renseignez son nom, son prix et son stock.</p><button id="add-product" class="primary" data-i18n="addProduct">+ Ajouter un produit</button></div></section>
-        <section class="settings-card panel stock-card"><div class="panel-heading"><div><span class="eyebrow" data-i18n="inventoryEyebrow">INVENTAIRE</span><h2 data-i18n="inventory">Produits en stock</h2></div></div><div class="inventory-header"><span data-i18n="productLabel">Produit</span><span data-i18n="stockQuantity">Stock</span><span data-i18n="actions">Actions</span></div><div id="product-list" class="product-list"></div></section>
-        <section class="settings-card panel analytics-card"><div class="panel-heading"><div><span class="eyebrow" data-i18n="performanceEyebrow">PERFORMANCE</span><h2 data-i18n="salesReport">Rapport des ventes</h2></div><div class="report-actions"><div class="report-periods" role="group"><button type="button" class="report-period active" data-period="day" data-i18n="day">Jour</button><button type="button" class="report-period" data-period="week" data-i18n="week">Semaine</button><button type="button" class="report-period" data-period="month" data-i18n="month">Mois</button><button type="button" class="report-period" data-period="year" data-i18n="year">Année</button></div><select id="report-range" hidden><option value="day">day</option><option value="week">week</option><option value="month">month</option><option value="year">year</option></select><button id="print-report" data-i18n="printReport">Imprimer</button></div></div><div class="report-summary"><span data-i18n="periodRevenue">Chiffre d’affaires de la période</span><strong id="report-total">0,00 DA</strong></div><div id="report-chart" class="chart" aria-label="Graphique des ventes"></div></section>
+
+    <!-- ═══════════ VUE HISTORIQUE REDESSINÉE ═══════════ -->
+    <section id="history" class="view">
+      <div class="page-heading">
+        <div><span class="eyebrow" data-i18n="recordsEyebrow">SUIVI</span><h1 data-i18n="salesHistory">Historique des ventes</h1><p data-i18n="historyHelp">Consultez les ventes et réimprimez un ticket.</p></div>
       </div>
+      <div class="history-toolbar">
+        <div class="history-search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="history-search" placeholder="Filtrer par ID, client, ou montant..." data-i18n-placeholder="historySearchPlaceholder">
+        </div>
+        <input id="history-date" type="date" aria-label="Date">
+        <select id="history-type-filter">
+          <option value="all" data-i18n="allSales">Toutes les ventes</option>
+          <option value="cash" data-i18n="cashOnly">Comptant uniquement</option>
+          <option value="debt" data-i18n="debtOnly">Dettes uniquement</option>
+        </select>
+      </div>
+      <div id="history-daily-summary" class="history-daily-summary"></div>
+      <div class="history-stats-bar">
+        <div class="history-stat"><small data-i18n="totalSales">Total ventes</small><strong id="history-stat-count">0</strong></div>
+        <div class="history-stat"><small data-i18n="totalRevenue">Chiffre d'affaires</small><strong id="history-stat-revenue">0 DA</strong></div>
+        <div class="history-stat cash-stat"><small data-i18n="cashTotal">Comptant</small><strong id="history-stat-cash">0 DA</strong></div>
+        <div class="history-stat debt-stat"><small data-i18n="debtTotal">Dettes</small><strong id="history-stat-debt">0 DA</strong></div>
+      </div>
+      <div id="sales" class="sales-list panel"></div>
+    </section>
+
+    <!-- ═══════════ VUE LES BONS (VOUCHERS / SLIPS) ═══════════ -->
+    <section id="bons" class="view">
+      <div class="page-heading">
+        <div>
+          <span class="eyebrow" data-i18n="bonsEyebrow">COMMANDES &amp; BONS</span>
+          <h1 data-i18n="bonsTitle">Les Bons</h1>
+          <p data-i18n="bonsHelp">Enregistrez rapidement vos bons de commande ou de livraison sans contrainte.</p>
+        </div>
+      </div>
+      <div class="bons-layout">
+        <section class="panel bons-form-panel">
+          <h2 id="bon-form-title" data-i18n="newBonTitle">Nouveau bon</h2>
+          <form id="bon-form" class="bons-form">
+            <input type="hidden" id="bon-edit-id">
+            <div class="bons-form-grid">
+              <label>
+                <span data-i18n="bonVoucherNumber">Numéro de bon</span>
+                <input id="bon-voucher-num" data-i18n-placeholder="bonVoucherPlaceholder" placeholder="Ex: B-001 (facultatif)">
+              </label>
+              <label>
+                <span data-i18n="bonOrderNumber">Numéro de commande</span>
+                <input id="bon-order-num" data-i18n-placeholder="bonOrderPlaceholder" placeholder="Ex: CMD-45">
+              </label>
+              <label>
+                <span data-i18n="bonAmount">Montant (DA)</span>
+                <input id="bon-amount" type="number" min="0" step="1" data-i18n-placeholder="bonAmountPlaceholder" placeholder="Ex: 4500">
+              </label>
+              <label>
+                <span data-i18n="bonDate">Date</span>
+                <input id="bon-date" type="date">
+              </label>
+            </div>
+            <label>
+              <span data-i18n="bonItemsList">Liste des articles commandés</span>
+              <textarea id="bon-items" rows="3" data-i18n-placeholder="bonItemsPlaceholder" placeholder="Ex: 2x Coca-Cola 1L, 1x Sucre 5kg..."></textarea>
+            </label>
+            <label>
+              <span data-i18n="bonNotes">Notes (facultatif)</span>
+              <input id="bon-notes" data-i18n-placeholder="bonNotesPlaceholder" placeholder="Fournisseur, remarque...">
+            </label>
+            <div class="bons-form-actions">
+              <button type="button" id="bon-reset-btn" data-i18n="cancel">Annuler</button>
+              <button type="submit" class="primary" id="bon-save-btn" data-i18n="saveBonBtn">Enregistrer le bon</button>
+            </div>
+          </form>
+        </section>
+        <section class="panel bons-list-panel">
+          <div class="bons-list-toolbar">
+            <input id="bons-search" data-i18n-placeholder="bonsSearchPlaceholder" placeholder="Rechercher par numéro, article, note...">
+          </div>
+          <div id="bons-list" class="bons-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- ═══════════ VUE PARAMÈTRES AVEC ONGLETS ═══════════ -->
+    <section id="settings" class="view">
+      <div class="settings-shell">
+        <!-- Barre latérale des onglets -->
+        <nav class="settings-sidebar">
+          <div class="settings-sidebar-header">
+            <span class="eyebrow" data-i18n="controlEyebrow">ESPACE GÉRANT</span>
+            <h2 data-i18n="shopSettings">Paramètres</h2>
+          </div>
+          <button class="stab active" data-stab="tab-boutique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span data-i18n="tabShop">Boutique</span></button>
+          <button class="stab" data-stab="tab-whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="tabWhatsApp">WhatsApp</span></button>
+          <button class="stab" data-stab="tab-produits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 7V5a4 4 0 0 0-8 0v2"/></svg><span data-i18n="tabProducts">Produits</span></button>
+          <button class="stab" data-stab="tab-rapport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span data-i18n="tabReport">Rapport</span></button>
+          <button class="stab" data-stab="tab-historique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="tabHistory">Archives</span></button>
+          <button class="stab" data-stab="tab-dettes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="tabDebts">Dettes</span></button>
+          <button class="stab" data-stab="tab-compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg><span data-i18n="tabAccounts">Compte</span></button>
+        </nav>
+
+        <!-- Contenu des onglets -->
+        <div class="settings-content">
+          <!-- Onglet Boutique -->
+          <div class="settings-tab-panel active" id="tab-boutique">
+            <div class="stab-header"><h2 data-i18n="shopIdentity">Identité de la boutique</h2><p data-i18n="settingsHelp">Gérez votre boutique, vos coordonnées imprimées sur le ticket et vos résultats.</p></div>
+            <div class="stab-body">
+              <div class="stab-card">
+                <form id="shop-identity-form" class="shop-details-form">
+                  <label>
+                    <span data-i18n="shopName">Nom de la boutique</span>
+                    <input id="shop-name" data-i18n-placeholder="shopNamePlaceholder" placeholder="Nom de la boutique...">
+                  </label>
+                  <label>
+                    <span data-i18n="shopPhone">Numéro de téléphone</span>
+                    <input id="shop-phone" type="tel" data-i18n-placeholder="shopPhonePlaceholder" placeholder="Ex: 0550 12 34 56">
+                  </label>
+                  <label>
+                    <span data-i18n="shopAddress">Adresse de la boutique</span>
+                    <input id="shop-address" data-i18n-placeholder="shopAddressPlaceholder" placeholder="Ex: Centre-ville, Alger">
+                  </label>
+                  <div style="margin-top: 10px;">
+                    <button type="submit" id="save-shop-info" class="primary" data-i18n="saveShopInfoBtn">Enregistrer les coordonnées</button>
+                  </div>
+                </form>
+              </div>
+              <div class="stab-card">
+                <h3 data-i18n="posOptionsTitle">Options de caisse &amp; Imprimante</h3>
+                <p class="stab-desc" data-i18n="posOptionsHelp">Configurez l'impression des tickets, le lecteur code-barres et la gestion du stock.</p>
+                <div class="pos-toggles-list">
+                  <label class="debt-toggle pos-option-row">
+                    <div>
+                      <span class="toggle-state-label" data-i18n="noPrinterLabel">Mode sans imprimante (vendre sans imprimer)</span>
+                      <small class="pos-option-sub" data-i18n="noPrinterSub">Enregistre la vente sans ouvrir la fenêtre d'impression.</small>
+                    </div>
+                    <input id="no-printer-mode" type="checkbox">
+                    <span class="debt-switch"></span>
+                  </label>
+                  <label class="debt-toggle pos-option-row">
+                    <div>
+                      <span class="toggle-state-label" data-i18n="allowZeroStockLabel">Autoriser la vente même si le stock atteint 0</span>
+                      <small class="pos-option-sub" data-i18n="allowZeroStockSub">Ne bloque jamais la caisse lors des scans répétés.</small>
+                    </div>
+                    <input id="allow-zero-stock" type="checkbox" checked>
+                    <span class="debt-switch"></span>
+                  </label>
+                  <label class="debt-toggle pos-option-row">
+                    <div>
+                      <span class="toggle-state-label" data-i18n="scanBeepLabel">Bip sonore au scan d'un produit</span>
+                      <small class="pos-option-sub" data-i18n="scanBeepSub">Émet un bip discret à chaque article scanné.</small>
+                    </div>
+                    <input id="scan-beep" type="checkbox" checked>
+                    <span class="debt-switch"></span>
+                  </label>
+                </div>
+              </div>
+              <div class="stab-card">
+                <h3 data-i18n="backupAndCatalogTitle">Sauvegarde &amp; Produits de base</h3>
+                <p class="stab-desc" data-i18n="backupAndCatalogHelp">Exportez vos données sur clé USB pour ne rien perdre, ou ajoutez les articles de base manquants.</p>
+                <div class="backup-actions-row">
+                  <button type="button" id="export-backup-btn" class="primary"><span>💾</span> <span data-i18n="exportBackupBtn">Exporter une sauvegarde</span></button>
+                  <button type="button" id="import-backup-btn" class="pin-change-btn"><span>📂</span> <span data-i18n="importBackupBtn">Restaurer une sauvegarde</span></button>
+                  <button type="button" id="open-json-merge-btn" class="pin-change-btn"><span>🔄</span> <span data-i18n="mergeJsonBtn">Importer / Fusionner JSON</span></button>
+                  <input id="import-backup-file" type="file" accept=".json,application/json" hidden>
+                  <button type="button" id="import-starters-btn" class="pin-change-btn"><span>📦</span> <span data-i18n="importStartersBtn">Ajouter produits de base manquants</span></button>
+                </div>
+                <div class="app-version-bar" id="app-version-bar">
+                  <span data-i18n="updateLabel">Mise à jour</span> · <strong id="app-version-text">v2.0.0</strong>
+                </div>
+              </div>
+              <div class="stab-card">
+                <h3 data-i18n="securityPin">Code PIN de sécurité</h3>
+                <p class="stab-desc" data-i18n="pinChangeHelp">Modifiez le code PIN d'accès aux paramètres.</p>
+                <button type="button" id="open-change-pin" class="pin-change-btn"><span>🔑</span><span data-i18n="changePin">Modifier le code PIN</span></button>
+              </div>
+              <div class="stab-card">
+                <h3 data-i18n="stockOverview">Vue d'ensemble du stock</h3>
+                <div class="stock-metrics">
+                  <article class="metric-card"><span class="metric-icon violet">▦</span><div><small data-i18n="registeredProducts">Produits enregistrés</small><strong id="metric-products">0</strong></div></article>
+                  <article class="metric-card"><span class="metric-icon mint">▤</span><div><small data-i18n="unitsInStock">Unités en stock</small><strong id="metric-units">0</strong></div></article>
+                  <article class="metric-card"><span class="metric-icon amber">!</span><div><small data-i18n="lowStock">Stock faible</small><strong id="metric-low">0</strong></div></article>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Onglet WhatsApp & Rapports Automatiques (Sécurisé par Code PIN) -->
+          <div class="settings-tab-panel" id="tab-whatsapp">
+            <div class="stab-header">
+              <h2 data-i18n="whatsappTitle">Intégration WhatsApp & Rapports</h2>
+              <p data-i18n="whatsappHelp">Recevez automatiquement le récapitulatif des ventes sur votre téléphone.</p>
+            </div>
+            <div class="stab-body">
+              <!-- Carte de Connexion Permanente (1 seul scan) -->
+              <div class="stab-card">
+                <div id="wa-connection-banner" style="padding: 12px 16px; border-radius: 12px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f8fafc; border: 1.5px solid #e2e8f0;">
+                  <div style="display: flex; align-items: center; gap: 10px;">
+                    <span id="wa-status-dot" style="width: 12px; height: 12px; border-radius: 50%; background: #f59e0b; display: inline-block;"></span>
+                    <div>
+                      <strong id="wa-status-title" style="font-size: 14px; color: #0f172a; display: block;">جاري فحص حالة واتساب...</strong>
+                      <small id="wa-status-desc" style="color: #64748b; font-size: 12px;">امسح الرمز لمرة واحدة فقط لربط الجهاز بصفة دائمة.</small>
+                    </div>
+                  </div>
+                  <button type="button" id="wa-logout-btn" class="cancel-btn" style="display: none; height: 34px; padding: 0 12px; font-size: 12px;">إلغاء الربط (Déconnecter)</button>
+                </div>
+
+                <!-- Zone QR Code Baileys (Visible si non connecté) -->
+                <div id="wa-qr-section" style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 14px; padding: 14px; background: #f0fdf4; border: 1px dashed #22c55e; border-radius: 14px;">
+                  <div id="wa-qr-box" class="wa-qr-box" style="background: #ffffff; padding: 10px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); text-align: center;">
+                    <img id="wa-qr-image" src="" alt="QR Code WhatsApp" style="width: 180px; height: 180px; display: block; object-fit: contain;">
+                    <small style="display: block; margin-top: 4px; font-size: 11px; color: #64748b;">يتحدث تلقائياً</small>
+                  </div>
+                  <div style="max-width: 420px;">
+                    <h4 style="margin: 0 0 8px; color: #166534; font-size: 15px;">📲 طريقة الربط الدائم لمرة واحدة :</h4>
+                    <ol style="margin: 0; padding-right: 20px; padding-left: 20px; font-size: 13px; color: #1e293b; line-height: 1.6;">
+                      <li>افتح تطبيق واتساب على هاتف صاحب المحل.</li>
+                      <li>اضغط على <strong>الإعدادات (Paramètres)</strong> ثم <strong>الأجهزة المرتبطة (Appareils connectés)</strong>.</li>
+                      <li>اضغط على <strong>«ربط جهاز» (Associer un appareil)</strong> ووجّه الكاميرا نحو هذا الرمز.</li>
+                      <li><strong>انتهى !</strong> لن تحتاج لمسح الرمز مجدداً وسيتم إرسال الحصيلة تلقائياً.</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Paramètres du destinataire et fréquence -->
+              <div class="stab-card">
+                <form id="whatsapp-settings-form" class="shop-details-form">
+                  <label>
+                    <span data-i18n="whatsappPhoneLabel">رقم واتساب المستلم للتقرير</span>
+                    <small style="color: #64748b; font-size: 11px;">أدخل رقم الهاتف الذي ستصل إليه الرسائل (مثال : 0550123456 أو 213550123456)</small>
+                    <input id="whatsapp-phone" type="tel" data-i18n-placeholder="whatsappPhonePlaceholder" placeholder="Ex: 0550123456">
+                  </label>
+                  <label>
+                    <span data-i18n="whatsappIntervalLabel">وتيرة إرسال التقرير التلقائي</span>
+                    <select id="whatsapp-interval">
+                      <option value="4" data-i18n="whatsappInterval4h">كل 4 ساعات</option>
+                      <option value="8" data-i18n="whatsappInterval8h">كل 8 ساعات</option>
+                      <option value="0" data-i18n="whatsappIntervalDaily">عند إغلاق اليوم فقط (21:00)</option>
+                    </select>
+                  </label>
+                  <label class="debt-toggle" style="margin: 10px 0;">
+                    <span class="toggle-state-label" data-i18n="whatsappAutoEnable">تفعيل الإرسال التلقائي دون تدخل يدوي</span>
+                    <input id="whatsapp-auto-send" type="checkbox" checked>
+                    <span class="debt-switch"></span>
+                  </label>
+                  <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
+                    <button type="submit" id="save-whatsapp-btn" class="primary" data-i18n="saveName">حفظ الإعدادات</button>
+                    <button type="button" id="test-whatsapp-btn" class="pin-change-btn" data-i18n="testWhatsAppBtn">إرسال تقرير تجريبي الآن عبر واتساب</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Onglet Produits (CRUD) -->
+          <div class="settings-tab-panel" id="tab-produits">
+            <div class="stab-header">
+              <h2 data-i18n="manageProducts">Gestion des produits</h2>
+              <p data-i18n="manageProductsHelp">Ajoutez un article en scannant son code-barres, puis renseignez son nom, son prix et son stock.</p>
+            </div>
+            <div class="stab-body">
+              <div class="stab-card">
+                <div class="products-toolbar">
+                  <div class="admin-product-search-wrap">
+                    <span class="search-icon">⌕</span>
+                    <input id="admin-product-search" autocomplete="off" data-i18n-placeholder="adminProductSearchPlaceholder" placeholder="Rechercher ou scanner un produit pour le modifier…">
+                  </div>
+                  <button id="add-product" class="primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> <span data-i18n="addProduct">Ajouter un produit</span></button>
+                </div>
+                <div class="inventory-header">
+                  <span data-i18n="productLabel">Produit</span>
+                  <span data-i18n="price">Prix</span>
+                  <span data-i18n="stockQuantity">Stock</span>
+                  <span data-i18n="actions">Actions</span>
+                </div>
+                <div id="product-list" class="product-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Onglet Rapport -->
+          <div class="settings-tab-panel" id="tab-rapport">
+            <div class="stab-header">
+              <h2 data-i18n="salesReport">Rapport des ventes & Crédits</h2>
+            </div>
+            <div class="stab-body">
+              <div class="stab-card">
+                <div class="report-actions">
+                  <div class="report-periods" role="group">
+                    <button type="button" class="report-period active" data-period="day" data-i18n="day">Jour</button>
+                    <button type="button" class="report-period" data-period="week" data-i18n="week">Semaine</button>
+                    <button type="button" class="report-period" data-period="month" data-i18n="month">Mois</button>
+                    <button type="button" class="report-period" data-period="year" data-i18n="year">Année</button>
+                  </div>
+                  <select id="report-range" hidden><option value="day">day</option><option value="week">week</option><option value="month">month</option><option value="year">year</option></select>
+                  <button id="print-report" data-i18n="printReport">Imprimer</button>
+                </div>
+                <div class="report-summary-combined">
+                  <div class="report-metric"><small data-i18n="reportPeriodTotal">Total de la période</small><strong id="report-total">0 DA</strong></div>
+                  <div class="report-metric cash"><small data-i18n="reportCashTotal">Encaissé (Comptant)</small><strong id="report-cash">0 DA</strong></div>
+                  <div class="report-metric debt"><small data-i18n="reportDebtTotal">À Crédit (Dettes)</small><strong id="report-debt">0 DA</strong></div>
+                </div>
+                <div class="chart-legend">
+                  <div class="legend-item"><span class="legend-dot cash"></span><span data-i18n="legendCash">Comptant</span></div>
+                  <div class="legend-item"><span class="legend-dot debt"></span><span data-i18n="legendDebt">Dette ("Corsi")</span></div>
+                </div>
+                <div id="report-chart" class="chart" aria-label="Graphique combiné des ventes et dettes"></div>
+                <!-- Analyse intelligente du marché et de l'activité commerciale -->
+                <div class="market-analysis-card" id="market-analysis-box">
+                  <div class="market-analysis-head">
+                    <span class="analysis-icon">📊</span>
+                    <h4 data-i18n="marketAnalysisTitle">Analyse intelligente de l'activité commerciale</h4>
+                  </div>
+                  <p id="market-analysis-text" class="market-analysis-text"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Onglet Archives/Historique Sécurisé -->
+          <div class="settings-tab-panel" id="tab-historique">
+            <div class="stab-header">
+              <h2 data-i18n="secureArchives">Archives sécurisées</h2>
+              <p data-i18n="archivesHelp">Consultez l'ensemble des ventes, filtrez par dates et imprimez en toute sécurité.</p>
+            </div>
+            <div class="stab-body">
+              <div class="stab-card">
+                <div class="audit-toolbar">
+                  <label><span data-i18n="fromDate">Du</span><input id="audit-from" type="date"></label>
+                  <label><span data-i18n="toDate">Au</span><input id="audit-to" type="date"></label>
+                  <button id="filter-audit" type="button" class="primary" data-i18n="filterBtn">Filtrer</button>
+                  <button id="print-audit" type="button" data-i18n="printHistory">Imprimer</button>
+                </div>
+                <div class="audit-summary">
+                  <span data-i18n="filteredTotal">Total des ventes filtrées</span>
+                  <strong id="audit-total">0 DA</strong>
+                </div>
+                <div id="audit-sales" class="audit-sales"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Onglet Dettes (géré dynamiquement par dettes.js) -->
+          <div class="settings-tab-panel" id="tab-dettes">
+            <div class="stab-header">
+              <h2 data-i18n="debtManagement">Gestion du crédit</h2>
+              <p data-i18n="debtManagementHelp">Autorisez les clients, inscrivez des remboursements et suivez les dettes.</p>
+            </div>
+            <div class="stab-body">
+              <div id="debt-admin-content" class="debt-admin-panel">
+                <div class="debt-admin-head">
+                  <div>
+                    <span class="eyebrow" data-i18n="creditEyebrow">SYSTÈME DE CRÉDIT</span>
+                    <h3 data-i18n="debtSwitchTitle">Autorisation des ventes à crédit ("Corsi")</h3>
+                    <p data-i18n="debtSwitchHelp">Active ou désactive le bouton carnet de crédit sur l'écran du caissier.</p>
+                  </div>
+                  <label class="debt-toggle">
+                    <span class="toggle-state-label" id="debt-status-text">Activé</span>
+                    <input id="debt-enabled-toggle" type="checkbox" aria-label="Activer le carnet de dettes" checked>
+                    <span class="debt-switch"></span>
+                  </label>
+                </div>
+                <div class="debt-admin-grid">
+                  <section class="debt-admin-box">
+                    <h3 data-i18n="addClientTitle">Ajouter un client autorisé</h3>
+                    <form id="credit-client-form" class="credit-client-form">
+                      <input name="firstName" placeholder="Prénom" required data-i18n-placeholder="firstNamePlaceholder">
+                      <input name="lastName" placeholder="Nom" required data-i18n-placeholder="lastNamePlaceholder">
+                      <input name="phone" type="tel" placeholder="Numéro de téléphone" required data-i18n-placeholder="phonePlaceholder">
+                      <button class="primary" type="submit" data-i18n="addClientBtn">Ajouter le client</button>
+                    </form>
+                    <h3 style="margin-top: 18px;" data-i18n="clientAccountsTitle">Comptes clients &amp; Règlements</h3>
+                    <div id="credit-client-list" class="credit-client-list"></div>
+                  </section>
+                  <section class="debt-admin-box">
+                    <h3 data-i18n="debtChartTitle">Évolution cumulée des dettes</h3>
+                    <div id="debt-evolution-chart" class="debt-evolution-chart"></div>
+                    <h3 style="margin-top: 18px;" data-i18n="debtHistoryTitle">Historique des achats à crédit</h3>
+                    <div id="credit-debt-list" class="credit-debt-list"></div>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Onglet Compte (Profils Caissiers & Historique des connexions) -->
+          <div class="settings-tab-panel" id="tab-compte">
+            <div class="stab-header">
+              <h2 data-i18n="accountsTitle">Comptes &amp; Profils</h2>
+              <p data-i18n="accountsHelp">Créez des profils caissiers, suivez le temps travaillé et l'historique des connexions/déconnexions.</p>
+            </div>
+            <div class="stab-body">
+              <div class="stab-card">
+                <h3 data-i18n="createAccountTitle">Créer un nouveau profil</h3>
+                <form id="create-account-form" class="account-create-form">
+                  <label>
+                    <span data-i18n="firstName">Prénom</span>
+                    <input id="acc-first-name" required autocomplete="off" data-i18n-placeholder="firstNamePlaceholder" placeholder="Prénom">
+                  </label>
+                  <label>
+                    <span data-i18n="lastName">Nom</span>
+                    <input id="acc-last-name" required autocomplete="off" data-i18n-placeholder="lastNamePlaceholder" placeholder="Nom">
+                  </label>
+                  <label>
+                    <span data-i18n="accountPassword">Code / Mot de passe</span>
+                    <input id="acc-pin" type="password" inputmode="numeric" minlength="4" required autocomplete="new-password" placeholder="••••">
+                  </label>
+                  <label>
+                    <span data-i18n="confirmPassword">Confirmer</span>
+                    <input id="acc-pin-confirm" type="password" inputmode="numeric" minlength="4" required autocomplete="new-password" placeholder="••••">
+                  </label>
+                  <div class="account-form-submit">
+                    <button type="submit" class="primary" data-i18n="createAccountBtn">Créer le compte</button>
+                  </div>
+                </form>
+                <p id="acc-form-error" class="error"></p>
+              </div>
+              <div class="stab-card">
+                <h3 data-i18n="accountsListTitle">Profils enregistrés &amp; Historique</h3>
+                <div id="accounts-admin-list" class="accounts-admin-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ VUE REMBOURSEMENTS ═══════════ -->
+    <section id="refund" class="view">
+      <div class="page-heading">
+        <div><span class="eyebrow" data-i18n="refundNav">APRÈS-VENTE</span><h1 data-i18n="refundTitle">Remboursements &amp; échanges</h1><p data-i18n="refundHelp">Recherchez une vente, scannez un article retourné ou remboursez une opération.</p></div>
+      </div>
+      <div class="refund-toolbar">
+        <input id="refund-search" autocomplete="off" data-i18n-placeholder="refundSearchPlaceholder" placeholder="Rechercher par ticket, produit, client ou montant…">
+        <input id="refund-barcode" autocomplete="off" data-i18n-placeholder="refundBarcodePlaceholder" placeholder="Scanner le code-barres du produit retourné…">
+      </div>
+      <div id="refund-sales" class="refund-sales-list panel"></div>
     </section>
   </main>
-  <dialog id="pin-dialog"><form method="dialog" id="pin-form"><span class="lock-icon">⌑</span><span class="eyebrow" data-i18n="managerAccess">ACCÈS GÉRANT</span><h2 data-i18n="secureAccess">Accès aux paramètres</h2><p data-i18n="pinPrompt">Entrez le code à 10 chiffres pour continuer.</p><label for="pin-input" data-i18n="pinCode">Code PIN à 10 chiffres</label><input id="pin-input" type="password" inputmode="numeric" autocomplete="off" data-i18n-placeholder="pinPlaceholder" placeholder="••••••••••" required><p id="pin-error" class="error"></p><div class="actions"><button type="button" id="pin-cancel" data-i18n="cancel">Annuler</button><button class="primary" id="pin-submit" data-i18n="continue">Continuer</button></div></form></dialog>
-  <dialog id="product-dialog"><form id="product-form"><div class="product-dialog-heading"><div><span class="eyebrow" data-i18n="newProductEyebrow">NOUVEAU CATALOGUE</span><h2 data-i18n="addProductTitle">Ajouter un produit</h2><p data-i18n="productFormHelp">Renseignez les informations du produit et son stock de départ.</p></div><button type="button" class="dialog-close" id="close-product" aria-label="Fermer">×</button></div><div class="scanner-guide"><span class="scanner-visual"><span class="barcode-symbol">▥</span><i class="scan-beam"></i></span><div><strong data-i18n="scannerTitle">Lecteur de code-barres prêt</strong><p data-i18n="scannerHelp">Branchez la douchette puis cliquez dans le champ code-barres : le code sera saisi automatiquement.</p></div><span class="scanner-status" data-i18n="scannerReady">PRÊT</span></div><div class="product-form-grid"><label><span data-i18n="barcode">Code-barres</span><small data-i18n="barcodeHelp">Scannez le code dans ce champ ou saisissez-le.</small><input id="product-barcode" required autocomplete="off"></label><label><span data-i18n="stockQuantity">Quantité en stock</span><small data-i18n="stockHelp">Stock actuellement disponible en boutique.</small><input id="product-stock" type="number" min="0" step="1" required></label><label class="bilingual-name"><span data-i18n="nameFr">Nom du produit — Français</span><small data-i18n="nameRequiredHint">Saisissez au moins un nom, en français ou en arabe.</small><input id="product-name-fr" autocomplete="off"></label><label class="bilingual-name" dir="rtl"><span data-i18n="nameAr">اسم المنتج — العربية</span><small data-i18n="nameOptionalHint">يمكن ترك هذا الحقل فارغاً.</small><input id="product-name-ar" dir="auto" autocomplete="off"></label><label><span data-i18n="price">Prix (DA)</span><small data-i18n="priceHelp">Prix de vente par unité.</small><input id="product-price" type="number" min="0.01" step="0.01" required></label><label class="image-upload"><span data-i18n="productImage">Image du produit</span><small data-i18n="imageHelp">Facultative — aide le caissier à reconnaître le produit.</small><span class="upload-zone"><span class="upload-icon">↑</span><strong data-i18n="chooseImage">Choisir une image</strong><small data-i18n="imageFormats">PNG, JPG ou WEBP — 1,5 Mo maximum</small><input id="product-image" type="file" accept="image/png,image/jpeg,image/webp"></span></label><div id="image-preview" class="image-preview" hidden></div></div><div class="form-actions"><button type="button" id="cancel-product" data-i18n="cancel">Annuler</button><button class="primary" type="submit"><span>✓</span><span data-i18n="saveProduct">Enregistrer le produit</span></button></div></form></dialog>
+
+  <!-- Dialog Code PIN d'accès -->
+  <dialog id="pin-dialog">
+    <form method="dialog" id="pin-form">
+      <span class="lock-icon">⌑</span>
+      <span class="eyebrow" data-i18n="managerAccess">ACCÈS GÉRANT</span>
+      <h2 data-i18n="secureAccess">Accès aux paramètres</h2>
+      <p data-i18n="pinPrompt">Entrez le code secret pour continuer.</p>
+      <label for="pin-input" data-i18n="pinCode">Code PIN</label>
+      <input id="pin-input" type="password" inputmode="numeric" autocomplete="off" data-i18n-placeholder="pinPlaceholder" placeholder="••••••••••" required>
+      <p id="pin-error" class="error"></p>
+      <div class="actions">
+        <button type="button" id="pin-cancel" data-i18n="cancel">Annuler</button>
+        <button class="primary" id="pin-submit" data-i18n="continue">Continuer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog Modification Code PIN -->
+  <dialog id="change-pin-dialog" class="custom-modal">
+    <form id="change-pin-form" class="confirm-box" style="text-align: left; align-items: stretch;">
+      <h3 style="margin-bottom: 4px;" data-i18n="changePin">Modifier le code PIN</h3>
+      <p style="margin-bottom: 14px; font-size: 13px; color: #64748b;" data-i18n="pinChangeInstructions">Saisissez l'ancien code puis le nouveau code secret.</p>
+      <label style="font-size: 12px; font-weight: 700; color: #334155;" data-i18n="oldPin">Ancien code PIN</label>
+      <input id="old-pin-input" type="password" inputmode="numeric" required style="height: 42px; border: 1px solid #e2e8f0; border-radius: 9px; padding: 0 10px; margin: 5px 0 12px; background: #fff;">
+      <label style="font-size: 12px; font-weight: 700; color: #334155;" data-i18n="newPin">Nouveau code PIN</label>
+      <input id="new-pin-input" type="password" inputmode="numeric" required minlength="4" style="height: 42px; border: 1px solid #e2e8f0; border-radius: 9px; padding: 0 10px; margin: 5px 0 12px; background: #fff;">
+      <p id="change-pin-error" class="error" style="min-height: 18px; font-size: 12px; margin: 0 0 10px; color: #dc2626;"></p>
+      <div class="confirm-actions">
+        <button type="button" id="cancel-change-pin" data-i18n="cancel">Annuler</button>
+        <button type="submit" class="primary" data-i18n="updateBtn">Mettre à jour</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog Confirmation Personnalisée -->
+  <dialog id="confirm-modal" class="custom-modal">
+    <div class="confirm-box">
+      <span class="confirm-icon">⚠</span>
+      <h3 id="confirm-title">Confirmation</h3>
+      <p id="confirm-message">Êtes-vous certain de vouloir effectuer cette action ?</p>
+      <div class="confirm-actions">
+        <button type="button" id="confirm-cancel" class="cancel-btn" data-i18n="cancel">Annuler</button>
+        <button type="button" id="confirm-ok" class="primary danger-btn" data-i18n="confirmBtn">Confirmer</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog Ajout/Édition Produit -->
+  <dialog id="product-dialog">
+    <form id="product-form">
+      <div class="product-dialog-heading">
+        <div>
+          <span class="eyebrow" data-i18n="newProductEyebrow">NOUVEAU CATALOGUE</span>
+          <h2 id="product-dialog-title" data-i18n="addProductTitle">Ajouter un produit</h2>
+          <p data-i18n="productFormHelp">Renseignez les informations du produit et son stock de départ.</p>
+        </div>
+        <button type="button" class="dialog-close" id="close-product" aria-label="Fermer">×</button>
+      </div>
+      <div class="scanner-guide">
+        <span class="scanner-visual">
+          <span class="barcode-symbol">▥</span>
+          <i class="scan-beam"></i>
+        </span>
+        <div>
+          <strong data-i18n="scannerTitle">Lecteur de code-barres prêt</strong>
+          <p data-i18n="scannerHelp">Branchez la douchette puis cliquez dans le champ code-barres : le code sera saisi automatiquement.</p>
+        </div>
+        <span class="scanner-status" data-i18n="scannerReady">PRÊT</span>
+      </div>
+      <div class="product-form-grid">
+        <label>
+          <span data-i18n="barcode">Code-barres</span>
+          <small data-i18n="barcodeHelp">Scannez le code dans ce champ ou saisissez-le.</small>
+          <input id="product-barcode" required autocomplete="off">
+        </label>
+        <label>
+          <span data-i18n="stockQuantity">Quantité en stock</span>
+          <small data-i18n="stockHelp">Stock actuellement disponible en boutique.</small>
+          <input id="product-stock" type="number" min="0" step="1" required>
+        </label>
+        <label class="bilingual-name">
+          <span data-i18n="nameFr">Nom du produit — Français</span>
+          <small data-i18n="nameRequiredHint">Saisissez au moins un nom, en français ou en arabe.</small>
+          <input id="product-name-fr" autocomplete="off">
+        </label>
+        <label class="bilingual-name" dir="rtl">
+          <span data-i18n="nameAr">اسم المنتج — العربية</span>
+          <small data-i18n="nameOptionalHint">يمكن ترك هذا الحقل فارغاً.</small>
+          <input id="product-name-ar" dir="auto" autocomplete="off">
+        </label>
+        <label>
+          <span data-i18n="price">Prix (DA)</span>
+          <small data-i18n="priceHelp">Prix de vente par unité.</small>
+          <input id="product-price" type="number" min="0.01" step="0.01" required>
+        </label>
+        <label class="image-upload">
+          <span data-i18n="productImage">Image du produit</span>
+          <small data-i18n="imageHelp">Facultative — aide le caissier à reconnaître le produit.</small>
+          <span class="upload-zone">
+            <span class="upload-icon">↑</span>
+            <strong data-i18n="chooseImage">Choisir une image</strong>
+            <small data-i18n="imageFormats">PNG, JPG ou WEBP — 2 Mo maximum</small>
+            <input id="product-image" type="file" accept="image/png,image/jpeg,image/webp">
+          </span>
+        </label>
+        <label>
+          <span>Codes-barres supplémentaires</span>
+          <small>Séparez plusieurs codes par des espaces ou des virgules.</small>
+          <input id="product-barcode-aliases" autocomplete="off" placeholder="Ex. 5901234123457, 1234567890123">
+          <div id="product-barcode-match" class="barcode-match-alert" hidden></div>
+        </label>
+      </div>
+      <div class="form-actions">
+        <button type="button" id="cancel-product" data-i18n="cancel">Annuler</button>
+        <button class="primary" type="submit"><span>✓</span><span id="product-submit-text" data-i18n="saveProduct">Enregistrer le produit</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog Versement Règlement de Dette -->
+  <dialog id="repay-dialog" class="custom-modal">
+    <form id="repay-form" class="confirm-box" style="text-align: start; align-items: stretch;">
+      <h3 style="margin-bottom: 4px;" data-i18n="collectPayment">تسجيل دفعة سداد دين</h3>
+      <p id="repay-client-info" style="margin-bottom: 14px; font-size: 13px; color: #64748b;"></p>
+      <label style="font-size: 12px; font-weight: 700; color: #334155;" data-i18n="paymentAmount">Montant du versement (DA)</label>
+      <input id="repay-amount" type="number" step="0.01" min="1" required style="height: 42px; border: 1px solid #e2e8f0; border-radius: 9px; padding: 0 10px; margin: 5px 0 12px; background: #fff;">
+      <label style="font-size: 12px; font-weight: 700; color: #334155;" data-i18n="paymentNote">Note ou observation (facultatif)</label>
+      <input id="repay-note" placeholder="Ex: Versement partiel en espèces" data-i18n-placeholder="paymentNotePlaceholder" style="height: 42px; border: 1px solid #e2e8f0; border-radius: 9px; padding: 0 10px; margin: 5px 0 14px; background: #fff;">
+      <div class="confirm-actions">
+        <button type="button" id="cancel-repay" data-i18n="cancel">Annuler</button>
+        <button type="submit" class="primary" style="background: linear-gradient(135deg, #10b981, #059669); color: white; border: none;" data-i18n="savePayment">Enregistrer le versement</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog Caissier - Carnet de dettes -->
+  <dialog id="credit-cashier-dialog" class="debt-dialog custom-modal">
+    <div class="debt-dialog-head">
+      <div>
+        <span class="eyebrow" data-i18n="debtNotebook">CARNET CLIENT ("CORSI")</span>
+        <h2 data-i18n="registerDebtPurchase">Enregistrer un achat à crédit</h2>
+      </div>
+      <button type="button" id="close-credit-dialog" class="close-dialog-btn" data-i18n="close">Fermer</button>
+    </div>
+    <div class="debt-workflow">
+      <section>
+        <h3 data-i18n="selectClient">1. Sélectionner le client autorisé</h3>
+        <input id="credit-client-search" data-i18n-placeholder="filterClientPlaceholder" placeholder="Filtrer par nom ou tél..." class="credit-search-input">
+        <div id="credit-clients" class="credit-clients"></div>
+      </section>
+      <section>
+        <h3 data-i18n="saleCart">2. Panier de la vente</h3>
+        <div id="credit-cart-items" class="credit-cart-items"></div>
+        <div class="credit-total">
+          <span data-i18n="totalOnNotebook">Total inscrit au carnet</span>
+          <strong id="credit-cart-total">0 DA</strong>
+        </div>
+        <button type="button" id="confirm-credit-sale" class="primary" style="width: 100%; height: 46px; font-weight: 800;" disabled data-i18n="confirmDebt">Confirmer et enregistrer la dette</button>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Dialog Modification Client Crédit -->
+  <dialog id="edit-credit-client-dialog" class="debt-dialog client-edit-dialog custom-modal">
+    <form id="edit-credit-client-form" class="confirm-box" style="text-align: start; align-items: stretch;">
+      <h3 style="margin: 0 0 10px;" data-i18n="editClientInfo">تعديل بيانات العميل</h3>
+      <input name="id" type="hidden">
+      <label style="font-size: 12px; font-weight: 700; display: block; text-align: start;"><span data-i18n="firstName">الاسم</span><input name="firstName" required style="width: 100%; height: 38px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0 8px; margin: 4px 0 10px;"></label>
+      <label style="font-size: 12px; font-weight: 700; display: block; text-align: start;"><span data-i18n="lastName">اللقب</span><input name="lastName" required style="width: 100%; height: 38px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0 8px; margin: 4px 0 10px;"></label>
+      <label style="font-size: 12px; font-weight: 700; display: block; text-align: start;"><span data-i18n="phone">رقم الهاتف</span><input name="phone" type="tel" required style="width: 100%; height: 38px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0 8px; margin: 4px 0 14px;"></label>
+      <div class="debt-dialog-actions" style="display: flex; gap: 8px; justify-content: flex-end;">
+        <button type="button" id="cancel-credit-client" class="close-dialog-btn" data-i18n="cancel">إلغاء</button>
+        <button class="primary" type="submit" style="padding: 8px 16px; border-radius: 8px;" data-i18n="saveClientBtn">حفظ العميل</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog Fiche Technique Journalière (Clôture / Shift) & Envoi WhatsApp -->
+  <dialog id="z-report-dialog" class="custom-modal z-modal">
+    <div class="confirm-box z-box" style="text-align: start; max-width: 680px; width: 95%;">
+      <div class="z-dialog-head" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 14px; gap: 12px;">
+        <div>
+          <span class="eyebrow" data-i18n="ficheTechniqueTitle">FICHE TECHNIQUE JOURNALIÈRE</span>
+          <h2 style="margin: 2px 0 0; font-size: 18px; color: #0f172a;" id="z-dialog-title" data-i18n="ficheTechniqueSubtitle">Rapport technique de caisse &amp; équipe</h2>
+          <small id="z-dialog-date" style="color: #64748b; font-weight: 600;"></small>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <select id="fiche-cashier-filter" aria-label="Caissier" style="height: 36px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0 10px; font-size: 13px; background: #fff;"></select>
+          <button type="button" id="z-close-head" class="close-dialog-btn" style="border: none; background: #f1f5f9; width: 34px; height: 34px; border-radius: 50%; cursor: pointer;">✕</button>
+        </div>
+      </div>
+
+      <div class="fiche-meta-row">
+        <div><small data-i18n="cashierNameLabel">Nom du caissier</small><strong id="z-stat-cashier">-</strong></div>
+        <div><small data-i18n="workedTimeLabel">Temps travaillé</small><strong id="z-stat-worked">00:00:00</strong></div>
+      </div>
+
+      <div class="z-metrics-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px;">
+        <div class="z-metric-card" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px;">
+          <small style="color: #64748b; display: block; font-size: 11px;" data-i18n="todayReceipts">Tickets émis</small>
+          <strong id="z-stat-count" style="font-size: 19px; color: #0f172a;">0</strong>
+        </div>
+        <div class="z-metric-card" style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px 12px;">
+          <small style="color: #2563eb; display: block; font-size: 11px;" data-i18n="todayRevenue">Total des ventes</small>
+          <strong id="z-stat-revenue" style="font-size: 19px; color: #1d4ed8;">0 DA</strong>
+        </div>
+        <div class="z-metric-card" style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 10px 12px;">
+          <small style="color: #059669; display: block; font-size: 11px;" data-i18n="todayCash">Encaissé espèces</small>
+          <strong id="z-stat-cash" style="font-size: 19px; color: #047857;">0 DA</strong>
+        </div>
+        <div class="z-metric-card" style="background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 10px; padding: 10px 12px;">
+          <small style="color: #7c3aed; display: block; font-size: 11px;" data-i18n="debtsGrantedToday">Dettes accordées aujourd'hui</small>
+          <strong id="z-stat-debt" style="font-size: 19px; color: #6d28d9;">0 DA</strong>
+        </div>
+        <div class="z-metric-card" style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 10px 12px;">
+          <small style="color: #b45309; display: block; font-size: 11px;" data-i18n="todayRepayments">Remboursements reçus</small>
+          <strong id="z-stat-repayments" style="font-size: 19px; color: #92400e;">0 DA</strong>
+        </div>
+        <div class="z-metric-card" style="background: linear-gradient(135deg, #1e293b, #0f172a); color: white; border-radius: 10px; padding: 10px 12px;">
+          <small style="color: #94a3b8; display: block; font-size: 11px;" data-i18n="todayDrawer">Solde en caisse</small>
+          <strong id="z-stat-drawer" style="font-size: 19px; color: #34d399;">0 DA</strong>
+        </div>
+      </div>
+
+      <div class="z-top-product" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
+        <span style="font-size: 22px;">🏆</span>
+        <div>
+          <small style="color: #64748b; font-size: 11px; display: block;" data-i18n="topProductLabel">Produit le plus vendu</small>
+          <strong id="z-stat-top-product" style="color: #0f172a; font-size: 14px;">-</strong>
+        </div>
+      </div>
+
+      <div id="fiche-sessions-box" class="fiche-sessions-box"></div>
+
+      <div class="z-actions" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; margin-top: 14px;">
+        <button type="button" id="z-print-btn" class="primary" style="background: #2563eb; display: inline-flex; align-items: center; gap: 6px;">
+          <span>🖨</span><span data-i18n="printFicheBtn">Imprimer la Fiche Technique</span>
+        </button>
+        <button type="button" id="z-whatsapp-btn" class="primary" style="background: #10b981; display: inline-flex; align-items: center; gap: 6px;">
+          <span>📲</span><span data-i18n="sendWhatsAppBtn">Envoyer sur WhatsApp</span>
+        </button>
+        <button type="button" id="z-close-btn" class="cancel-btn" data-i18n="close">فراغ</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog Connexion Profil Caissier (au démarrage ou changement de compte) -->
+  <dialog id="profile-login-dialog" class="custom-modal profile-gate-modal">
+    <div class="confirm-box profile-gate-box" style="text-align: start; align-items: stretch;">
+      <span class="eyebrow" data-i18n="profileGateEyebrow">SESSION CAISSIER</span>
+      <h2 style="margin: 4px 0 4px;" data-i18n="selectProfileTitle">Choisissez votre profil</h2>
+      <p style="margin: 0 0 14px; font-size: 13px; color: #64748b;" data-i18n="selectProfileHelp">Sélectionnez votre compte et entrez votre code pour démarrer le compteur de travail.</p>
+      <div id="profile-gate-list" class="profile-gate-list"></div>
+      <form id="profile-gate-form" class="profile-gate-form">
+        <label style="font-size: 12px; font-weight: 700; color: #334155;">
+          <span data-i18n="accountPassword">Code / Mot de passe</span>
+          <input id="profile-gate-pin" type="password" inputmode="numeric" required placeholder="••••" autocomplete="off">
+        </label>
+        <p id="profile-gate-error" class="error"></p>
+        <button type="submit" class="primary" id="profile-gate-submit" style="width: 100%; height: 44px;" data-i18n="loginBtn">Se connecter</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Dialog Menu Profil Actif (Statistiques, Changer Code, Fiche Technique, Déconnexion) -->
+  <dialog id="profile-menu-dialog" class="custom-modal">
+    <div class="confirm-box" style="text-align: start; align-items: stretch; max-width: 520px; width: 95%;">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 12px;">
+        <div>
+          <span class="eyebrow" data-i18n="activeProfileEyebrow">PROFIL ACTIF</span>
+          <h2 id="profile-menu-name" style="margin: 2px 0 0; font-size: 18px;"></h2>
+        </div>
+        <button type="button" id="profile-menu-close" class="close-dialog-btn">✕</button>
+      </div>
+      <div class="profile-stats-grid">
+        <div class="profile-stat-card"><small data-i18n="workedTimeLabel">Temps travaillé</small><strong id="pm-worked">00:00:00</strong></div>
+        <div class="profile-stat-card"><small data-i18n="todayReceipts">Tickets</small><strong id="pm-tickets">0</strong></div>
+        <div class="profile-stat-card"><small data-i18n="todayRevenue">Ventes</small><strong id="pm-sales">0 DA</strong></div>
+        <div class="profile-stat-card"><small data-i18n="debtsGrantedToday">Dettes accordées</small><strong id="pm-debts">0 DA</strong></div>
+      </div>
+      <div id="pm-sessions-list" class="pm-sessions-list"></div>
+      <details class="pm-change-pin-details">
+        <summary data-i18n="changeOwnPinTitle">Modifier mon code / mot de passe</summary>
+        <form id="pm-change-pin-form" class="pm-change-pin-form">
+          <input id="pm-old-pin" type="password" inputmode="numeric" required data-i18n-placeholder="oldPin" placeholder="Ancien code">
+          <input id="pm-new-pin" type="password" inputmode="numeric" minlength="4" required data-i18n-placeholder="newPin" placeholder="Nouveau code">
+          <input id="pm-confirm-pin" type="password" inputmode="numeric" minlength="4" required data-i18n-placeholder="confirmPassword" placeholder="Confirmer">
+          <p id="pm-pin-error" class="error"></p>
+          <button type="submit" class="primary" data-i18n="updateBtn">Mettre à jour</button>
+        </form>
+      </details>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 14px;">
+        <button type="button" id="pm-print-fiche-btn" class="primary" style="background: #2563eb;" data-i18n="printFicheBtn">🖨 Imprimer Fiche Technique</button>
+        <button type="button" id="pm-logout-btn" class="danger-btn" data-i18n="logoutBtn">Se déconnecter</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog Import / Fusion JSON -->
+  <dialog id="json-merge-dialog" class="custom-modal">
+    <div class="confirm-box" style="text-align: start; align-items: stretch; max-width: 560px; width: 95%;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+        <div>
+          <span class="eyebrow" data-i18n="syncEyebrow">SYNCHRONISATION JSON</span>
+          <h3 style="margin: 2px 0 0;" data-i18n="mergeJsonTitle">Importer / Fusionner une base JSON</h3>
+        </div>
+        <button type="button" id="close-json-merge" class="close-dialog-btn">✕</button>
+      </div>
+      <p style="font-size: 13px; color: #64748b; margin-bottom: 12px;" data-i18n="mergeJsonHelp">Chargez un fichier JSON ou collez son contenu ci-dessous : les produits, clients et ventes seront fusionnés sans supprimer vos données existantes.</p>
+      <div style="margin-bottom: 10px;">
+        <input id="json-merge-file" type="file" accept=".json,application/json">
+      </div>
+      <textarea id="json-merge-text" rows="7" style="width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; font-family: monospace; font-size: 12px;" placeholder='{"products": [...]}'></textarea>
+      <p id="json-merge-error" class="error"></p>
+      <div class="confirm-actions" style="margin-top: 12px;">
+        <button type="button" id="cancel-json-merge" data-i18n="cancel">Annuler</button>
+        <button type="button" id="confirm-json-merge" class="primary" data-i18n="mergeJsonConfirm">Fusionner les données</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog Notification Mise à jour (FR + AR) -->
+  <dialog id="update-notice-dialog" class="custom-modal">
+    <div class="confirm-box" style="max-width: 460px;">
+      <span class="confirm-icon" style="background: #eef2ff; color: #4f46e5;">✨</span>
+      <h3 id="update-notice-title">Mise à jour · تحديث البرنامج</h3>
+      <p id="update-notice-message" style="font-size: 13.5px; line-height: 1.6;"></p>
+      <div class="confirm-actions">
+        <button type="button" id="update-notice-ok" class="primary" data-i18n="continue">Continuer</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Zones d'impression haute fidélité -->
+  <div id="receipt-print-area" hidden></div>
+  <div id="report-print-area" hidden></div>
+  <div id="z-print-area" hidden></div>
+  <div id="bon-print-area" hidden></div>
   <div id="toast" role="status"></div>
-</body></html>
+</body>
+</html>

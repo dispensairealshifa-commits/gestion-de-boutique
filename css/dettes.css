@@ -1,1 +1,264 @@
-.debt-open-button{display:flex;align-items:center;gap:7px;padding:8px 11px;background:#fff3e8;color:#a95114;border:1px solid #ffe0c6;font-size:11px}.debt-open-button[hidden]{display:none!important}.debt-open-button>span:first-child{font-size:18px}.debt-dialog{width:min(760px,calc(100vw - 32px));max-height:85vh;overflow:auto;padding:24px;border:1px solid #e8ebf2;border-radius:20px;background:#fff;color:#182338;box-shadow:0 28px 90px #1b23463d}.debt-dialog::backdrop{background:#17213a88;backdrop-filter:blur(5px)}.debt-dialog-head,.debt-admin-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px}.debt-dialog-head h2,.debt-admin-head h2{margin:0}.debt-workflow{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:18px;margin-top:18px}.debt-workflow>section,.debt-admin-box{min-width:0;padding:16px;border:1px solid #e9edf4;border-radius:15px;background:#fff}.debt-workflow h3,.debt-admin-box h3{margin:0 0 12px;font-size:15px}.credit-clients{display:grid;gap:8px;max-height:45vh;overflow:auto}.credit-client-choice{display:grid;gap:4px;text-align:start;background:#f8f9fc;border:1px solid #e9edf4}.credit-client-choice.selected{border-color:#5145e5;background:#f3f2ff;color:#453bd1}.credit-client-choice small{color:#7b879b}.credit-cart-items{max-height:30vh;overflow:auto}.credit-cart-items p{margin:7px 0;padding-bottom:7px;border-bottom:1px solid #eef0f5;font-size:13px}.credit-total{display:flex;justify-content:space-between;align-items:center;padding:13px 0;font-size:13px}.credit-total strong{font-size:19px;color:#453bd1}.debt-admin-panel{grid-column:1/-1!important;grid-row:auto!important;position:static!important;margin-top:16px}.debt-admin-panel[hidden]{display:none!important}.debt-admin-head p{margin:7px 0 0;color:#778399;font-size:13px}.debt-toggle{display:flex;align-items:center;gap:9px;color:#c84b47;font-size:12px;font-weight:700;cursor:pointer}.debt-toggle:has(input:checked){color:#078660}.debt-toggle input{position:absolute;opacity:0;width:1px;height:1px}.debt-switch{position:relative;width:48px;height:26px;border-radius:20px;background:#e25b5b;transition:background .18s}.debt-switch::after{content:'';position:absolute;width:20px;height:20px;top:3px;left:3px;border-radius:50%;background:white;box-shadow:0 2px 5px #0002;transition:transform .18s}.debt-toggle input:checked+.debt-switch{background:#12a879}.debt-toggle input:checked+.debt-switch::after{transform:translateX(22px)}.debt-admin-panel.is-enabled{border-color:#b9ead7}.debt-admin-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:16px;margin-top:18px}.debt-admin-box{background:#fafbfe}.credit-client-form{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.credit-client-form input,.client-edit-dialog input{min-width:0;height:40px;border:1px solid #e1e5ed;border-radius:9px;padding:0 10px;background:white}.credit-client-form input[type=tel]{grid-column:1}.credit-client-form button{grid-column:2;grid-row:2}.credit-client-list,.credit-debt-list{display:grid;gap:8px;max-height:330px;overflow:auto}.credit-admin-client{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:10px;background:white;border:1px solid #e9edf4;border-radius:11px}.credit-admin-client.inactive{opacity:.65}.credit-admin-client-info{display:grid;gap:3px;min-width:0}.credit-admin-client-info small{color:#7b879b;overflow-wrap:anywhere}.credit-admin-client button{padding:8px 10px;font-size:11px}.credit-debt-record{padding:11px 0;border-bottom:1px solid #e8ebf2}.credit-debt-record time{display:block;margin-top:4px;color:#7b879b;font-size:11px}.credit-debt-record p{margin:6px 0 0;color:#59657a;font-size:12px}.debt-evolution-chart{width:100%;height:220px;margin-bottom:15px;border-radius:12px;background:linear-gradient(180deg,#f6f5ff,#fff);overflow:hidden}.debt-evolution-chart svg{width:100%;height:100%}.debt-evolution-chart text{fill:#7b879b;font:9px sans-serif}.client-edit-dialog{width:min(400px,calc(100vw - 32px))}.client-edit-dialog form{display:grid;gap:12px}.client-edit-dialog h2{margin:0 0 5px}.client-edit-dialog label{display:grid;gap:6px;font-size:12px;font-weight:700}.debt-dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}@media(max-width:700px){.debt-workflow,.debt-admin-grid{grid-template-columns:1fr}.debt-admin-head{flex-direction:column}.credit-client-form{grid-template-columns:1fr}.credit-client-form input[type=tel],.credit-client-form button{grid-column:1;grid-row:auto}.credit-admin-client{grid-template-columns:minmax(0,1fr) auto}.credit-admin-client>button:last-child{grid-column:2}.credit-admin-client>button:first-of-type{grid-column:2;grid-row:1}.debt-open-button{padding:7px 8px}.debt-open-button>span:last-child{display:none}}@media print{.debt-admin-panel,.debt-dialog{display:none!important}}
+/* ═══════════ DETTES / CRÉDIT — DESIGN MODERNE ═══════════ */
+
+/* Bouton dette caisse */
+.debt-open-button {
+  display: flex; align-items: center; gap: 7px;
+  padding: 9px 14px;
+  background: #fff5ed;
+  color: #b45309;
+  border: 1.5px solid #fed7aa;
+  font-size: 12px; font-weight: 700;
+  border-radius: var(--r);
+  transition: all var(--dur) var(--ease);
+}
+.debt-open-button:hover:not(:disabled) {
+  background: #ffedd5;
+  box-shadow: 0 4px 14px rgba(180,83,9,.18);
+  transform: translateY(-2px);
+}
+.debt-open-button[hidden] { display: none !important; }
+
+/* Dialog Corsi/dette centré */
+.debt-dialog {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+  width: min(780px, calc(100vw - 32px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: 0;
+  border: 1.5px solid var(--line);
+  border-radius: var(--r-2xl);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 25px 65px rgba(15, 23, 42, 0.45);
+  z-index: 9999;
+}
+.debt-dialog::backdrop {
+  background: rgba(12, 16, 42, 0.65) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.debt-dialog-head, .debt-admin-head {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 20px;
+  padding: 22px 26px 18px;
+  border-bottom: 1px solid var(--line-light);
+  background: linear-gradient(135deg, #fafbff, #f5f6fc);
+}
+.debt-dialog-head h2, .debt-admin-head h2 {
+  margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -.03em;
+}
+.debt-admin-head p { margin: 5px 0 0; color: var(--ink-muted); font-size: 12.5px; }
+
+.close-dialog-btn {
+  padding: 8px 14px;
+  background: var(--surface-3);
+  border-radius: var(--r-sm);
+  font-size: 12.5px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.close-dialog-btn:hover { background: var(--red-bg); color: var(--red); }
+
+/* Workflow dialog */
+.debt-workflow {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 0;
+  padding: 20px;
+  gap: 16px;
+}
+.debt-workflow > section, .debt-admin-box {
+  min-width: 0;
+  padding: 16px;
+  border: 1.5px solid var(--line-light);
+  border-radius: var(--r-lg);
+  background: var(--surface);
+}
+.debt-workflow h3, .debt-admin-box h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Clients list in caisse dialog */
+.credit-search-input {
+  width: 100%; height: 40px;
+  border: 1.5px solid var(--line); border-radius: var(--r);
+  padding: 0 12px; background: var(--surface-2); outline: none;
+  font-size: 13px; margin-bottom: 10px;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.credit-search-input:focus { border-color: #9f98ff; box-shadow: 0 0 0 3px rgba(81,69,229,.1); background: var(--surface); }
+
+.credit-clients { display: grid; gap: 7px; max-height: 42vh; overflow: auto; }
+
+.credit-client-choice {
+  display: grid; gap: 3px; text-align: start;
+  padding: 11px 13px;
+  background: var(--surface-2); border: 1.5px solid var(--line-light);
+  border-radius: var(--r); font-size: 13px;
+  transition: all var(--dur) var(--ease);
+  cursor: pointer;
+}
+.credit-client-choice:hover:not(:disabled) {
+  background: var(--indigo-light); border-color: #c5bfff;
+  transform: translateY(-1px); box-shadow: var(--shadow-sm);
+}
+.credit-client-choice.selected {
+  border-color: var(--indigo); background: var(--indigo-light); color: var(--indigo-dark);
+  box-shadow: 0 0 0 2px rgba(81,69,229,.2);
+}
+.credit-client-choice strong { font-weight: 700; font-size: 13.5px; }
+.credit-client-choice small { color: var(--ink-muted); font-size: 11px; }
+
+/* Cart debt */
+.credit-cart-items { max-height: 28vh; overflow: auto; margin-bottom: 10px; }
+.credit-cart-items p {
+  margin: 6px 0; padding-bottom: 7px;
+  border-bottom: 1px solid var(--line-light);
+  font-size: 12.5px; color: var(--ink);
+}
+.credit-total {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 12px 0; font-size: 13px; font-weight: 600;
+  border-top: 1px solid var(--line-light);
+}
+.credit-total strong { font-size: 18px; font-weight: 900; color: var(--indigo); letter-spacing: -.03em; }
+
+/* ─── Admin panel ─── */
+.debt-admin-panel { margin-top: 0; }
+.debt-admin-panel[hidden] { display: none !important; }
+
+.debt-admin-head {
+  padding: 0;
+  border-bottom: none;
+  background: transparent;
+  margin-bottom: 14px;
+}
+
+/* Toggle switch */
+.debt-toggle {
+  display: flex; align-items: center; gap: 9px;
+  color: var(--red); font-size: 12.5px; font-weight: 700;
+  cursor: pointer; margin-bottom: 0;
+}
+.debt-toggle:has(input:checked) { color: var(--green); }
+.toggle-state-label { min-width: 52px; font-size: 12.5px; font-weight: 700; }
+.debt-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+
+.debt-switch {
+  position: relative; width: 48px; height: 26px;
+  border-radius: 20px; background: #e25b5b;
+  transition: background var(--dur) var(--ease);
+  flex-shrink: 0;
+}
+.debt-switch::after {
+  content: ''; position: absolute;
+  width: 20px; height: 20px; top: 3px; left: 3px;
+  border-radius: 50%; background: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,.2);
+  transition: transform var(--dur) var(--ease-spring);
+}
+.debt-toggle input:checked + .debt-switch { background: #12a879; }
+.debt-toggle input:checked + .debt-switch::after { transform: translateX(22px); }
+
+.debt-admin-panel.is-enabled { border-color: #b9ead7; }
+
+/* Admin grid */
+.debt-admin-grid {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.25fr);
+  gap: 16px; margin-top: 16px;
+}
+.debt-admin-box { background: var(--surface-2); }
+
+/* Client form */
+.credit-client-form {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px;
+}
+.credit-client-form input, .client-edit-dialog input {
+  min-width: 0; height: 42px;
+  border: 1.5px solid var(--line); border-radius: var(--r);
+  padding: 0 11px; background: var(--surface); outline: none; font-size: 13px;
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+.credit-client-form input:focus, .client-edit-dialog input:focus {
+  border-color: #9f98ff; box-shadow: 0 0 0 3px rgba(81,69,229,.1);
+}
+.credit-client-form input[type=tel] { grid-column: 1; }
+.credit-client-form button { grid-column: 2; grid-row: 2; }
+
+/* Client & debt lists */
+.credit-client-list, .credit-debt-list {
+  display: grid; gap: 8px; max-height: 330px; overflow: auto; padding-right: 2px;
+}
+
+/* Admin client row */
+.credit-admin-client {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto auto auto auto;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 14px;
+  background: var(--surface); border: 1.5px solid var(--line-light); border-radius: var(--r-lg);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease-spring);
+  animation: fade-up .2s var(--ease) both;
+}
+.credit-admin-client:hover {
+  border-color: #c5bfff; box-shadow: var(--shadow-sm); transform: translateY(-1px);
+}
+.credit-admin-client.inactive { opacity: .6; filter: grayscale(.4); }
+
+.credit-admin-client-info { display: grid; gap: 3px; min-width: 0; }
+.credit-admin-client-info strong { font-size: 13.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.credit-admin-client-info small { color: var(--ink-muted); font-size: 11px; overflow-wrap: anywhere; }
+
+.credit-admin-client button { padding: 7px 10px; font-size: 11.5px; border-radius: var(--r-sm); }
+
+.repay-btn { background: var(--green-bg); color: var(--green); border: 1px solid #a7f3d0; }
+.repay-btn:hover { background: #d1fae5; transform: translateY(-2px); box-shadow: 0 3px 10px rgba(5,150,105,.15); }
+
+/* Debt records */
+.credit-debt-record {
+  padding: 12px 0; border-bottom: 1px solid var(--line-light);
+}
+.credit-debt-record:last-child { border-bottom: none; }
+.credit-debt-record strong { font-size: 13px; font-weight: 700; display: block; }
+.credit-debt-record time { display: block; margin: 3px 0; color: var(--ink-muted); font-size: 11px; }
+.credit-debt-record p { margin: 5px 0 0; color: #59657a; font-size: 12px; }
+
+/* Debt evolution chart */
+.debt-evolution-chart {
+  width: 100%; height: 200px; margin-bottom: 14px;
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, #f6f5ff, #fafbff);
+  border: 1px solid var(--line-light);
+  overflow: hidden;
+}
+.debt-evolution-chart svg { width: 100%; height: 100%; }
+.debt-evolution-chart text { fill: var(--ink-muted); font: 9px sans-serif; }
+
+/* Edit dialog */
+.client-edit-dialog { width: min(400px, calc(100vw - 28px)); }
+.client-edit-dialog form { display: grid; gap: 12px; }
+.client-edit-dialog h3 { margin: 0 0 6px; font-size: 17px; font-weight: 800; }
+.client-edit-dialog label { display: grid; gap: 5px; font-size: 12px; font-weight: 700; color: var(--ink-muted); }
+
+.debt-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+
+/* ─── Responsive ─── */
+@media (max-width: 700px) {
+  .debt-workflow, .debt-admin-grid { grid-template-columns: 1fr; }
+  .debt-dialog-head { flex-direction: column; }
+  .credit-client-form { grid-template-columns: 1fr; }
+  .credit-client-form input[type=tel], .credit-client-form button { grid-column: 1; grid-row: auto; }
+  .credit-admin-client { grid-template-columns: minmax(0,1fr) auto auto; flex-wrap: wrap; }
+  .credit-admin-client > button:nth-child(4),
+  .credit-admin-client > button:nth-child(5) { grid-column: span 1; }
+  .debt-open-button { padding: 7px 10px; }
+}
+
+@media print {
+  .debt-admin-panel, .debt-dialog { display: none !important; }
+}

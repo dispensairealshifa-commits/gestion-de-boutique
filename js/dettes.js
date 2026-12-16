@@ -1,69 +1,107 @@
 (() => {
   const el = id => document.getElementById(id);
-  const argent = valeur => `${Number(valeur || 0).toFixed(2)} ${document.documentElement.lang === 'ar' ? 'دج' : 'DA'}`;
+  const trad = key => (window.t ? window.t(key) : key);
+  const argent = valeur => `${Math.round(Number(valeur || 0)).toLocaleString('fr-FR')} ${document.documentElement.lang === 'ar' ? 'دج' : 'DA'}`;
   let clientsAutorises = [];
   let clientChoisi = null;
-  let fenetreCaisse;
-  let panneauAdmin;
-  let fenetreAdmin;
+  let clientRepayChoisi = null;
 
-  function creerInterface() {
-    const actionsCatalogue = document.querySelector('.catalog .panel-heading');
-    const boutonDette = document.createElement('button');
-    boutonDette.id = 'open-debt';
-    boutonDette.className = 'debt-open-button';
-    boutonDette.type = 'button';
-    boutonDette.hidden = true;
-    boutonDette.innerHTML = '<span aria-hidden="true">♙＋</span><span>Carnet de dette</span>';
-    boutonDette.addEventListener('click', ouvrirCarnet);
-    actionsCatalogue.insertBefore(boutonDette, el('product-count'));
+  function initElements() {
+    const fenetreCaisse = el('credit-cashier-dialog');
+    const fenetreAdmin = el('edit-credit-client-dialog');
+    const boutonDette = el('open-debt');
 
-    fenetreCaisse = document.createElement('dialog');
-    fenetreCaisse.id = 'credit-cashier-dialog';
-    fenetreCaisse.className = 'debt-dialog';
-    fenetreCaisse.innerHTML = '<div class="debt-dialog-head"><div><span class="eyebrow">CARNET CLIENT</span><h2>Enregistrer une dette</h2></div><button type="button" id="close-credit-dialog">Fermer</button></div><div class="debt-workflow"><section><h3>Client autorisé</h3><div id="credit-clients" class="credit-clients"></div></section><section><h3>Panier actuel</h3><div id="credit-cart-items" class="credit-cart-items"></div><div class="credit-total"><span>Total à crédit</span><strong id="credit-cart-total">0,00 DA</strong></div><button type="button" id="confirm-credit-sale" class="primary" disabled>Confirmer la dette</button></section></div>';
-    document.body.append(fenetreCaisse);
-    el('close-credit-dialog').addEventListener('click', () => fenetreCaisse.close());
-    el('confirm-credit-sale').addEventListener('click', confirmerDette);
+    if (boutonDette) {
+      boutonDette.onclick = ouvrirCarnet;
+    }
 
-    panneauAdmin = document.createElement('section');
-    panneauAdmin.id = 'debt-admin-panel';
-    panneauAdmin.className = 'settings-card panel debt-admin-panel';
-    panneauAdmin.hidden = true;
-    panneauAdmin.innerHTML = '<div class="debt-admin-head"><div><span class="eyebrow">GESTION DES DETTES</span><h2>Comptes clients et évolution</h2><p>Seul l’administrateur peut gérer les clients autorisés.</p></div><label class="debt-toggle"><span>Désactiver</span><input id="debt-enabled-toggle" type="checkbox" aria-label="Activer le carnet de dettes"><span class="debt-switch"></span><span>Activer</span></label></div><div class="debt-admin-grid"><section class="debt-admin-box"><h3>Clients autorisés</h3><form id="credit-client-form" class="credit-client-form"><input name="firstName" placeholder="Prénom" required><input name="lastName" placeholder="Nom" required><input name="phone" type="tel" placeholder="Téléphone" required><button class="primary" type="submit">Ajouter le client</button></form><div id="credit-client-list" class="credit-client-list"></div></section><section class="debt-admin-box"><h3>Évolution des dettes</h3><div id="debt-evolution-chart" class="debt-evolution-chart"></div><h3>Achats à crédit</h3><div id="credit-debt-list" class="credit-debt-list"></div></section></div>';
-    const historique = document.querySelector('.history-report-card');
-    historique.after(panneauAdmin);
-    panneauAdmin.hidden = true;
+    const closeCreditDialogBtn = el('close-credit-dialog');
+    if (closeCreditDialogBtn && fenetreCaisse) {
+      closeCreditDialogBtn.onclick = () => fenetreCaisse.close();
+    }
 
-    fenetreAdmin = document.createElement('dialog');
-    fenetreAdmin.id = 'edit-credit-client-dialog';
-    fenetreAdmin.className = 'debt-dialog client-edit-dialog';
-    fenetreAdmin.innerHTML = '<form id="edit-credit-client-form"><h2>Modifier le client</h2><input name="id" type="hidden"><label>Prénom<input name="firstName" required></label><label>Nom<input name="lastName" required></label><label>Téléphone<input name="phone" type="tel" required></label><div class="debt-dialog-actions"><button type="button" id="cancel-credit-client">Annuler</button><button class="primary" type="submit">Enregistrer</button></div></form>';
-    document.body.append(fenetreAdmin);
-    el('cancel-credit-client').addEventListener('click', () => fenetreAdmin.close());
-    el('credit-client-form').addEventListener('submit', ajouterClient);
-    el('edit-credit-client-form').addEventListener('submit', modifierClient);
-    el('debt-enabled-toggle').addEventListener('change', basculerDettes);
+    const confirmCreditSaleBtn = el('confirm-credit-sale');
+    if (confirmCreditSaleBtn) {
+      confirmCreditSaleBtn.onclick = confirmerDette;
+    }
 
-    document.querySelectorAll('[data-tab]').forEach(bouton => bouton.addEventListener('click', () => {
-      if (bouton.dataset.tab === 'settings') return;
-      el('debt-admin-panel').hidden = true;
-      document.querySelector('.history-report-card').hidden = true;
-      adminSession = '';
-    }));
-    document.addEventListener('admin-access', afficherAdministration);
+    const creditSearchInput = el('credit-client-search');
+    if (creditSearchInput) {
+      creditSearchInput.oninput = dessinerClientsCaisse;
+    }
+
+    const cancelCreditClientBtn = el('cancel-credit-client');
+    if (cancelCreditClientBtn && fenetreAdmin) {
+      cancelCreditClientBtn.onclick = () => fenetreAdmin.close();
+    }
+
+    const formAjoutClient = el('credit-client-form');
+    if (formAjoutClient) {
+      formAjoutClient.onsubmit = ajouterClient;
+    }
+
+    const formEditClient = el('edit-credit-client-form');
+    if (formEditClient) {
+      formEditClient.onsubmit = modifierClient;
+    }
+
+    const toggleDettes = el('debt-enabled-toggle');
+    if (toggleDettes) {
+      toggleDettes.onchange = basculerDettes;
+    }
+
+    // Règlement de dette (Versement)
+    const repayForm = el('repay-form');
+    if (repayForm) {
+      repayForm.onsubmit = async event => {
+        event.preventDefault();
+        const amount = Number(el('repay-amount').value);
+        const note = el('repay-note').value.trim();
+        if (!amount || amount <= 0) return notice(trad('invalidRepayAmount'));
+        try {
+          await window.boutique.addCreditPayment(adminSession, clientRepayChoisi, amount, note);
+          el('repay-dialog').close();
+          await refreshData();
+          appliquerEtatCaisse();
+          await chargerAdministration();
+          notice(trad('paymentRecordedSuccess'));
+        } catch (err) {
+          notice(err.message || trad('repayError'));
+        }
+      };
+    }
+
+    const cancelRepayBtn = el('cancel-repay');
+    if (cancelRepayBtn && el('repay-dialog')) {
+      cancelRepayBtn.onclick = () => el('repay-dialog').close();
+    }
   }
 
   function appliquerEtatCaisse() {
-    el('open-debt').hidden = !data.debtEnabled;
+    const btn = el('open-debt');
+    if (btn) btn.hidden = !data.debtEnabled;
     clientsAutorises = data.approvedClients || [];
+    const toggle = el('debt-enabled-toggle');
+    if (toggle) toggle.checked = Boolean(data.debtEnabled);
+    const statusText = el('debt-status-text');
+    if (statusText) {
+      statusText.textContent = data.debtEnabled ? trad('statusActive') : trad('statusDisabled');
+      statusText.style.color = data.debtEnabled ? '#059669' : '#dc2626';
+    }
+    const adminPanel = el('debt-admin-content');
+    if (adminPanel) adminPanel.classList.toggle('is-enabled', Boolean(data.debtEnabled));
   }
 
   function afficherPanierDette() {
     const zone = el('credit-cart-items');
+    if (!zone) return;
     zone.replaceChildren();
-    if (!cart.length) zone.append(txt('p', 'Le panier est vide.', 'empty-state'));
-    for (const article of cart) zone.append(txt('p', `${article.name} × ${article.quantity} — ${argent(article.price * article.quantity)}`));
+    if (!cart.length) {
+      zone.append(txt('p', trad('emptyCart'), 'empty-state'));
+    }
+    for (const article of cart) {
+      zone.append(txt('p', `${article.name} × ${article.quantity} — ${argent(article.price * article.quantity)}`));
+    }
     el('credit-cart-total').textContent = argent(cart.reduce((total, article) => total + article.price * article.quantity, 0));
     el('confirm-credit-sale').disabled = !clientChoisi || !cart.length;
   }
@@ -77,20 +115,36 @@
 
   function ouvrirCarnet() {
     if (!data.debtEnabled) return;
+    if (!cart.length) {
+      notice(trad('emptyCartDebtNotice'));
+      return;
+    }
     clientChoisi = null;
+    if (el('credit-client-search')) el('credit-client-search').value = '';
     afficherPanierDette();
     dessinerClientsCaisse();
-    fenetreCaisse.showModal();
+    const fenetreCaisse = el('credit-cashier-dialog');
+    if (fenetreCaisse) fenetreCaisse.showModal();
   }
 
   function dessinerClientsCaisse() {
     const zone = el('credit-clients');
+    if (!zone) return;
     zone.replaceChildren();
-    if (!clientsAutorises.length) {
-      zone.append(txt('p', 'Aucun client autorisé. Contactez l’administrateur.', 'empty-state'));
+    const query = el('credit-client-search') ? el('credit-client-search').value.trim().toLowerCase() : '';
+
+    const filtres = clientsAutorises.filter(c =>
+      !query ||
+      `${c.first_name} ${c.last_name}`.toLowerCase().includes(query) ||
+      c.phone.toLowerCase().includes(query)
+    );
+
+    if (!filtres.length) {
+      zone.append(txt('p', clientsAutorises.length ? trad('noClientMatches') : trad('noApprovedClients'), 'empty-state'));
       return;
     }
-    for (const client of clientsAutorises) {
+
+    for (const client of filtres) {
       const choix = document.createElement('button');
       choix.type = 'button';
       choix.className = `credit-client-choice${clientChoisi === client.id ? ' selected' : ''}`;
@@ -108,9 +162,18 @@
     if (!clientChoisi || !cart.length || !data.debtEnabled) return;
     const total = cart.reduce((sum, article) => sum + article.price * article.quantity, 0);
     const date = new Date();
-    const vente = { id: `V-${Date.now()}`, date: date.toLocaleString(document.documentElement.lang === 'ar' ? 'ar-DZ' : 'fr-FR'), timestamp: date.toISOString(), items: cart.map(article => ({ ...article })), total };
+    const vente = {
+      id: `V-${Date.now()}`,
+      date: date.toLocaleString(document.documentElement.lang === 'ar' ? 'ar-DZ' : 'fr-FR'),
+      timestamp: date.toISOString(),
+      items: cart.map(article => ({ ...article })),
+      total,
+      cashierId: window.activeCashierAccount ? window.activeCashierAccount.id : null,
+      cashierName: window.activeCashierAccount ? `${window.activeCashierAccount.firstName} ${window.activeCashierAccount.lastName}`.trim() : ''
+    };
     const bouton = el('confirm-credit-sale');
     bouton.disabled = true;
+
     try {
       await window.boutique.addCreditSale(clientChoisi, vente);
       await refreshData();
@@ -120,46 +183,78 @@
       renderReport();
       cart = [];
       renderCart();
-      fenetreCaisse.close();
-      fillReceipt({ ...vente, received: 0, change: 0 });
-      const zoneTicket = el('receipt-print-area');
-      const client = clientsAutorises.find(personne => personne.id === clientChoisi);
-      if (client) zoneTicket.append(txt('p', `Client : ${client.first_name} ${client.last_name} · ${client.phone}`, 'receipt-title'));
-      zoneTicket.append(txt('p', 'Achat inscrit au carnet de dette.', 'receipt-title'));
-      await window.boutique.print();
-      notice('Dette enregistrée pour le client.');
+      const fenetreCaisse = el('credit-cashier-dialog');
+      if (fenetreCaisse) fenetreCaisse.close();
+      const client = clientsAutorises.find(p => p.id === clientChoisi);
+      fillReceipt({
+        ...vente,
+        paymentMethod: 'debt',
+        clientName: client ? `${client.first_name} ${client.last_name}` : '',
+        clientPhone: client ? client.phone : '',
+        received: 0,
+        change: 0
+      });
+      if (!data.noPrinterMode) {
+        await window.boutique.print();
+      }
+      notice(trad('debtRecordedSuccess'));
+      document.getElementById('barcode')?.focus();
     } catch (erreur) {
-      notice(erreur.message || 'Impossible d’enregistrer la dette.');
+      notice(erreur.message || trad('debtRecordFailure'));
       bouton.disabled = false;
     }
   }
 
-  async function afficherAdministration() {
-    panneauAdmin.hidden = false;
-    await chargerAdministration();
-  }
-
   async function chargerAdministration() {
     if (!adminSession) return;
-    const resultat = await window.boutique.loadCreditData(adminSession);
-    dessinerClientsAdmin(resultat.clients);
-    dessinerDettes(resultat.debts);
-    dessinerEvolution(resultat.debts);
-    el('debt-enabled-toggle').checked = data.debtEnabled;
-    el('debt-admin-panel').classList.toggle('is-enabled', data.debtEnabled);
+    try {
+      const resultat = await window.boutique.loadCreditData(adminSession);
+      dessinerClientsAdmin(resultat.clients || []);
+      dessinerDettes(resultat.debts || []);
+      dessinerEvolution(resultat.debts || []);
+      appliquerEtatCaisse();
+    } catch (err) {
+      console.error('Erreur chargement crédit:', err);
+    }
   }
 
   function dessinerClientsAdmin(clients) {
     const zone = el('credit-client-list');
+    if (!zone) return;
     zone.replaceChildren();
-    if (!clients.length) zone.append(txt('p', 'Aucun client inscrit.', 'empty-state'));
+    if (!clients.length) {
+      zone.append(txt('p', trad('noClientsRegistered'), 'empty-state'));
+      return;
+    }
+
     for (const client of clients) {
       const ligne = document.createElement('article');
       ligne.className = `credit-admin-client${client.active ? '' : ' inactive'}`;
+
       const informations = document.createElement('div');
       informations.className = 'credit-admin-client-info';
-      informations.append(txt('strong', `${client.first_name} ${client.last_name}`), txt('small', client.phone), txt('small', `Solde dû : ${argent(client.total_owed)}`));
-      const modifier = txt('button', 'Modifier');
+      const soldeText = txt('small', `${trad('debtRemaining')} ${argent(client.total_owed)}`);
+      soldeText.style.fontWeight = '700';
+      soldeText.style.color = client.total_owed > 0 ? '#dc2626' : '#059669';
+
+      informations.append(
+        txt('strong', `${client.first_name} ${client.last_name}`),
+        txt('small', client.phone),
+        soldeText
+      );
+
+      // Bouton Versement
+      const verser = txt('button', trad('recordRepaymentBtn'), 'repay-btn');
+      verser.type = 'button';
+      verser.addEventListener('click', () => {
+        clientRepayChoisi = client.id;
+        el('repay-client-info').textContent = `${trad('client')} : ${client.first_name} ${client.last_name} (${client.phone}) — ${trad('debtRemaining')} ${argent(client.total_owed)}`;
+        el('repay-amount').value = client.total_owed > 0 ? client.total_owed : '';
+        el('repay-note').value = '';
+        el('repay-dialog').showModal();
+      });
+
+      const modifier = txt('button', trad('editClientBtn'));
       modifier.type = 'button';
       modifier.addEventListener('click', () => {
         const formulaire = el('edit-credit-client-form');
@@ -167,9 +262,42 @@
         formulaire.elements.firstName.value = client.first_name;
         formulaire.elements.lastName.value = client.last_name;
         formulaire.elements.phone.value = client.phone;
-        fenetreAdmin.showModal();
+        el('edit-credit-client-dialog').showModal();
       });
-      const statut = txt('button', client.active ? 'Désactiver' : 'Réactiver');
+
+      // Bouton Supprimer
+      const supprimer = txt('button', `🗑 ${trad('deleteClientBtn')}`, 'btn-delete-client');
+      supprimer.type = 'button';
+      supprimer.style.cssText = 'background:#fef2f2;color:#dc2626;border:1px solid #fecaca;font-size:11px;padding:6px 10px;border-radius:8px;';
+      supprimer.addEventListener('click', async () => {
+        if (Number(client.total_owed) > 0) {
+          window.customConfirm && await window.customConfirm(
+            trad('cannotDeleteTitle'),
+            `${trad('cannotDeleteDebt')}\n(${client.first_name} ${client.last_name} : ${argent(client.total_owed)})`,
+            '⚠'
+          );
+          return;
+        }
+        const messageSuppr = document.documentElement.lang === 'ar'
+          ? `هل أنت متأكد من حذف العميل ${client.first_name} ${client.last_name} نهائياً ؟`
+          : `Voulez-vous vraiment supprimer le client ${client.first_name} ${client.last_name} définitivement ?`;
+        const ok = window.customConfirm
+          ? await window.customConfirm(trad('deleteClientBtn'), messageSuppr, '🗑')
+          : confirm(messageSuppr);
+        if (!ok) return;
+        try {
+          await window.boutique.deleteCreditClient(adminSession, client.id);
+          await refreshData();
+          appliquerEtatCaisse();
+          await chargerAdministration();
+          notice(trad('clientDeletedSuccess'));
+        } catch (err) {
+          notice(err.message || trad('cannotDeleteTitle'));
+        }
+      });
+
+      // Bouton statut: Active montre 'معلق' / 'Suspendre' pour désactiver, Inactive montre 'مفعل' / 'Activer'
+      const statut = txt('button', client.active ? trad('toggleDeactivate') : trad('toggleActivate'));
       statut.type = 'button';
       statut.addEventListener('click', async () => {
         await window.boutique.toggleCreditClient(adminSession, client.id, !Boolean(client.active));
@@ -177,29 +305,42 @@
         appliquerEtatCaisse();
         await chargerAdministration();
       });
-      ligne.append(informations, modifier, statut);
+
+      ligne.append(informations, verser, modifier, supprimer, statut);
       zone.append(ligne);
     }
   }
 
   function dessinerDettes(dettes) {
     const zone = el('credit-debt-list');
+    if (!zone) return;
     zone.replaceChildren();
-    if (!dettes.length) zone.append(txt('p', 'Aucun achat à crédit.', 'empty-state'));
+    if (!dettes.length) {
+      zone.append(txt('p', trad('noCreditPurchases'), 'empty-state'));
+      return;
+    }
     for (const dette of dettes) {
       const carte = document.createElement('article');
       carte.className = 'credit-debt-record';
-      carte.append(txt('strong', `${dette.first_name} ${dette.last_name} · ${argent(dette.amount)}`), txt('time', new Date(dette.timestamp).toLocaleString(document.documentElement.lang === 'ar' ? 'ar-DZ' : 'fr-FR')));
-      for (const article of dette.items) carte.append(txt('p', `${article.name} × ${article.quantity} — ${argent(article.price * article.quantity)}`));
+      carte.append(
+        txt('strong', `${dette.first_name} ${dette.last_name} · ${argent(dette.amount)}`),
+        txt('time', new Date(dette.timestamp).toLocaleString(document.documentElement.lang === 'ar' ? 'ar-DZ' : 'fr-FR'))
+      );
+      if (Array.isArray(dette.items)) {
+        for (const article of dette.items) {
+          carte.append(txt('p', `${article.name} × ${article.quantity} — ${argent(article.price * article.quantity)}`));
+        }
+      }
       zone.append(carte);
     }
   }
 
   function dessinerEvolution(dettes) {
     const zone = el('debt-evolution-chart');
+    if (!zone) return;
     zone.replaceChildren();
     if (!dettes.length) {
-      zone.append(txt('p', 'Aucune dette à représenter.', 'empty-state'));
+      zone.append(txt('p', trad('noDebtsToGraph'), 'empty-state'));
       return;
     }
     const jours = new Map();
@@ -210,61 +351,90 @@
     let cumul = 0;
     const points = [...jours.entries()].map(([jour, montant], index) => {
       cumul += montant;
-      return { jour, cumul, x: 44 + index * (680 / Math.max(1, jours.size - 1)) };
+      const x = jours.size <= 1 ? 380 : 44 + index * (680 / Math.max(1, jours.size - 1));
+      return { jour, cumul, x };
     });
-    const maximum = Math.max(1, ...points.map(point => point.cumul));
+    const maximum = Math.max(1, ...points.map(p => p.cumul));
+
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     svg.setAttribute('viewBox', '0 0 760 240');
     svg.setAttribute('role', 'img');
-    svg.setAttribute('aria-label', 'Évolution cumulée des dettes');
-    const polyline = document.createElementNS(svg.namespaceURI, 'polyline');
-    polyline.setAttribute('points', points.map(point => `${point.x},${210 - point.cumul / maximum * 175}`).join(' '));
-    polyline.setAttribute('fill', 'none');
-    polyline.setAttribute('stroke', '#5145e5');
-    polyline.setAttribute('stroke-width', '4');
-    polyline.setAttribute('stroke-linecap', 'round');
-    polyline.setAttribute('stroke-linejoin', 'round');
-    svg.append(polyline);
+    svg.setAttribute('aria-label', trad('debtEvolutionLabel'));
+
+    if (points.length > 1) {
+      const polyline = document.createElementNS(svg.namespaceURI, 'polyline');
+      polyline.setAttribute('points', points.map(p => `${p.x},${200 - (p.cumul / maximum) * 160}`).join(' '));
+      polyline.setAttribute('fill', 'none');
+      polyline.setAttribute('stroke', '#6366f1');
+      polyline.setAttribute('stroke-width', '4');
+      polyline.setAttribute('stroke-linecap', 'round');
+      polyline.setAttribute('stroke-linejoin', 'round');
+      svg.append(polyline);
+    }
+
     points.forEach(point => {
+      const y = 200 - (point.cumul / maximum) * 160;
       const cercle = document.createElementNS(svg.namespaceURI, 'circle');
       cercle.setAttribute('cx', String(point.x));
-      cercle.setAttribute('cy', String(210 - point.cumul / maximum * 175));
-      cercle.setAttribute('r', '5');
-      cercle.setAttribute('fill', '#10a77b');
+      cercle.setAttribute('cy', String(y));
+      cercle.setAttribute('r', '6');
+      cercle.setAttribute('fill', '#10b981');
+      cercle.setAttribute('stroke', '#ffffff');
+      cercle.setAttribute('stroke-width', '2');
       const titre = document.createElementNS(svg.namespaceURI, 'title');
-      titre.textContent = `${point.jour} · ${argent(point.cumul)}`;
+      titre.textContent = `${point.jour} · ${trad('debtCumulative')} ${argent(point.cumul)}`;
       cercle.append(titre);
       svg.append(cercle);
+
       const libelle = document.createElementNS(svg.namespaceURI, 'text');
       libelle.setAttribute('x', String(point.x));
-      libelle.setAttribute('y', '232');
+      libelle.setAttribute('y', '226');
       libelle.setAttribute('text-anchor', 'middle');
+      libelle.setAttribute('fill', '#64748b');
+      libelle.setAttribute('font-size', '10px');
+      libelle.setAttribute('font-weight', '600');
       libelle.textContent = point.jour;
       svg.append(libelle);
     });
+
     zone.append(svg);
   }
 
   async function ajouterClient(event) {
     event.preventDefault();
     const form = event.currentTarget;
-    const client = { firstName: form.elements.firstName.value, lastName: form.elements.lastName.value, phone: form.elements.phone.value };
+    const client = {
+      firstName: form.elements.firstName.value.trim(),
+      lastName: form.elements.lastName.value.trim(),
+      phone: form.elements.phone.value.trim()
+    };
+    if (!client.firstName || !client.lastName || !client.phone) {
+      notice(trad('fillAllClientFields'));
+      return;
+    }
     await window.boutique.addCreditClient(adminSession, client);
     form.reset();
     await refreshData();
     appliquerEtatCaisse();
     await chargerAdministration();
+    notice(trad('clientAddedSuccess'));
   }
 
   async function modifierClient(event) {
     event.preventDefault();
     const form = event.currentTarget;
-    const client = { id: Number(form.elements.id.value), firstName: form.elements.firstName.value, lastName: form.elements.lastName.value, phone: form.elements.phone.value };
+    const client = {
+      id: Number(form.elements.id.value),
+      firstName: form.elements.firstName.value.trim(),
+      lastName: form.elements.lastName.value.trim(),
+      phone: form.elements.phone.value.trim()
+    };
     await window.boutique.updateCreditClient(adminSession, client);
-    fenetreAdmin.close();
+    el('edit-credit-client-dialog').close();
     await refreshData();
     appliquerEtatCaisse();
     await chargerAdministration();
+    notice(trad('clientUpdatedSuccess'));
   }
 
   async function basculerDettes(event) {
@@ -273,20 +443,26 @@
       await window.boutique.setDebtEnabled(adminSession, actif);
       await refreshData();
       appliquerEtatCaisse();
-      panneauAdmin.classList.toggle('is-enabled', actif);
+      notice(actif ? trad('debtSystemEnabled') : trad('debtSystemDisabled'));
     } catch (erreur) {
       event.currentTarget.checked = !actif;
-      notice(erreur.message || 'Impossible de modifier le carnet de dettes.');
+      notice(erreur.message || trad('debtToggleError'));
     }
   }
 
+  window.chargerAdministrationDettes = chargerAdministration;
+  window.appliquerEtatCaisseDettes = appliquerEtatCaisse;
+
   window.addEventListener('boutique-ready', () => {
-    creerInterface();
+    initElements();
     appliquerEtatCaisse();
   }, { once: true });
+
   if (window.boutiqueReady) {
-    creerInterface();
+    initElements();
     appliquerEtatCaisse();
   }
+
+  document.addEventListener('admin-access', chargerAdministration);
   window.addEventListener('credit-settings-updated', appliquerEtatCaisse);
 })();

@@ -1,3 +1,6 @@
 .dyad/
 node_modules/
 dist/
+dist-installer/
+data/
+.trae-html-share-packages/
