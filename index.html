@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>صندوق المتجر</title>
+  <title>Caisse Boutique — صندوق المتجر</title>
+  <meta name="description" content="Application locale de caisse ultra-légère pour boutique">
+  <meta property="og:title" content="Caisse Boutique">
+  <meta property="og:description" content="Application locale de caisse ultra-légère pour boutique">
   <link rel="icon" type="image/png" href="build/icon.png">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/dettes.css">
@@ -16,31 +19,110 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">✦</span><span><strong id="shop-title">صندوق المتجر</strong><small data-i18n="pointOfSale">نقطة البيع</small></span></a>
+    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.5 5 5h14l1.5 4.5a2.25 2.25 0 0 1-4.5 0 2.25 2.25 0 0 1-4 0 2.25 2.25 0 0 1-4 0 2.25 2.25 0 0 1-4.5 0Z" fill="rgba(255,255,255,0.16)"/><path d="M5 11.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7.5"/><path d="M9.5 20.5V15a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5.5"/><circle cx="18.5" cy="4.5" r="1.4" fill="#34d399" stroke="none"/></svg></span><span><strong id="shop-title">صندوق المتجر</strong><small data-i18n="pointOfSale">نقطة البيع</small></span></a>
     <nav class="main-nav">
-      <button class="nav-tab active" data-tab="pos"><span class="nav-icon">▣</span><span data-i18n="cashier">الصندوق</span></button>
-      <button class="nav-tab" data-tab="history"><span class="nav-icon">◷</span><span data-i18n="history">سجل المبيعات</span></button>
-      <button class="nav-tab" data-tab="bons"><span class="nav-icon">🧾</span><span data-i18n="bonsNav">الوصولات</span></button>
-      <button class="nav-tab" id="settings-button"><span class="nav-icon">⚙</span><span data-i18n="settings">الإعدادات</span></button>
-      <button class="nav-tab" data-tab="refund"><span class="nav-icon">↩</span><span data-i18n="refundNav">Remboursements</span></button>
-    </nav>
-    <div class="topbar-status-group">
-      <span class="topbar-pill" id="topbar-tickets-pill" data-i18n-title="todayTicketsLabel" title="Tickets aujourd'hui">
-        <span>🎫</span><strong id="topbar-tickets-count">0</strong>
-      </span>
-      <span class="topbar-pill topbar-timer-pill" id="topbar-timer-pill" hidden data-i18n-title="workTimerLabel" title="Temps de travail">
-        <span>⏱</span><strong id="topbar-work-timer">00:00:00</strong>
-      </span>
-      <button type="button" class="topbar-profile-btn" id="topbar-profile-btn" hidden>
-        <span class="profile-avatar">👤</span>
-        <span id="topbar-profile-name"></span>
+      <button class="nav-tab active" data-tab="pos">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/><line x1="8" y1="16" x2="8" y2="20"/><line x1="16" y1="16" x2="16" y2="20"/></svg></span>
+        <span data-i18n="cashier">الصندوق</span>
       </button>
+      <button class="nav-tab" data-tab="history">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M9 14l-2 2 2 2"/><path d="M15 16H7"/></svg></span>
+        <span data-i18n="historyNav">Journal des ventes</span>
+      </button>
+      <button class="nav-tab" data-tab="bons">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+        <span data-i18n="bonsNav">الوصولات</span>
+      </button>
+      <button class="nav-tab" id="settings-button">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+        <span data-i18n="settings">الإعدادات</span>
+      </button>
+    </nav>
+    <div class="topbar-utility-group">
+      <div class="topbar-status-group">
+        <span class="topbar-pill" id="topbar-tickets-pill" data-i18n-title="todayTicketsLabel" title="Tickets aujourd'hui">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18l-2.5-1.5L15 21l-3-1.5L9 21l-2.5-1.5L4 21V3z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="13" y2="12"/></svg>
+          <strong id="topbar-tickets-count">0</strong>
+        </span>
+        <span class="topbar-pill topbar-timer-pill" id="topbar-timer-pill" hidden data-i18n-title="workTimerLabel" title="Temps de travail">
+          <span class="topbar-live-dot" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 14"/></svg>
+          <strong id="topbar-work-timer">00:00:00</strong>
+        </span>
+        <button type="button" class="topbar-profile-btn" id="topbar-profile-btn" hidden>
+          <span class="profile-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg></span>
+          <span id="topbar-profile-name"></span>
+        </button>
+      </div>
+      <!-- Bouton sélecteur d'interface de caisse -->
+      <button type="button" id="pos-layout-toggle" class="pos-layout-toggle" data-i18n-title="posLayoutToggle" title="Changer d'interface de caisse" aria-label="Changer d'interface de caisse" aria-haspopup="true" aria-expanded="false">
+        <span class="layout-toggle-circle" aria-hidden="true">
+          <svg class="layout-toggle-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+        </span>
+        <span class="layout-toggle-text" data-i18n="posLayoutBtnLabel">Changer</span>
+        <span class="layout-toggle-sep" aria-hidden="true">·</span>
+        <span class="layout-toggle-mode" id="pos-layout-active-name">Défaut</span>
+        <svg class="layout-toggle-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div id="pos-layout-menu" class="pos-layout-menu" role="menu" hidden>
+        <div class="pos-layout-menu-head">
+          <div>
+            <span class="pos-layout-menu-eyebrow" data-i18n="posLayoutMenuEyebrow">CAISSE &amp; PANIER</span>
+            <strong data-i18n="posLayoutTitle">Interfaces de caisse</strong>
+          </div>
+          <button type="button" id="pos-layout-next-btn" class="pos-layout-next-btn">
+            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+            <span data-i18n="posLayoutCycleBtn">Suivant</span>
+          </button>
+        </div>
+        <div class="pos-layout-menu-grid">
+          <button type="button" class="pos-layout-card" data-layout="layout2" role="menuitemradio" aria-checked="false">
+            <span class="pos-layout-preview preview-default" aria-hidden="true">
+              <svg viewBox="0 0 56 36" width="56" height="36" fill="none"><rect x="1" y="1" width="54" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1"/><rect x="5" y="5" width="29" height="26" rx="3" fill="#ffffff" stroke="#e2e8f0"/><rect x="8" y="8" width="10" height="8" rx="1.5" fill="#e2e8f0"/><rect x="20" y="8" width="10" height="8" rx="1.5" fill="#e2e8f0"/><rect x="8" y="19" width="10" height="8" rx="1.5" fill="#e2e8f0"/><rect x="20" y="19" width="10" height="8" rx="1.5" fill="#e2e8f0"/><rect x="37" y="5" width="14" height="26" rx="3" fill="#eef2ff" stroke="#818cf8"/><rect x="39" y="24" width="10" height="4" rx="1.5" fill="#10b981"/></svg>
+            </span>
+            <span class="pos-layout-card-info">
+              <strong data-i18n="layout2Name">Classique (Par défaut)</strong>
+              <small data-i18n="layout2Desc">Catalogue à gauche et panier standard à droite.</small>
+            </span>
+            <span class="pos-layout-check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="pos-layout-card" data-layout="layout1" role="menuitemradio" aria-checked="false">
+            <span class="pos-layout-preview preview-split" aria-hidden="true">
+              <svg viewBox="0 0 56 36" width="56" height="36" fill="none"><rect x="1" y="1" width="54" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1"/><rect x="5" y="4" width="46" height="7" rx="2" fill="#0f172a"/><rect x="8" y="6.5" width="10" height="2" rx="1" fill="#34d399"/><rect x="23" y="6.5" width="10" height="2" rx="1" fill="#94a3b8"/><rect x="38" y="6.5" width="10" height="2" rx="1" fill="#34d399"/><rect x="5" y="13" width="17" height="18" rx="3" fill="#eef2ff" stroke="#6366f1"/><rect x="7" y="25" width="13" height="4" rx="1.5" fill="#10b981"/><rect x="25" y="13" width="26" height="18" rx="3" fill="#ffffff" stroke="#cbd5e1"/><rect x="28" y="16" width="9" height="5" rx="1" fill="#e2e8f0"/><rect x="39" y="16" width="9" height="5" rx="1" fill="#e2e8f0"/><rect x="28" y="23" width="9" height="5" rx="1" fill="#e2e8f0"/><rect x="39" y="23" width="9" height="5" rx="1" fill="#e2e8f0"/></svg>
+            </span>
+            <span class="pos-layout-card-info">
+              <strong data-i18n="layout1Name">Comptoir Panoramique</strong>
+              <small data-i18n="layout1Desc">Totaux XXL en haut et panier ergonomique à gauche.</small>
+            </span>
+            <span class="pos-layout-check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="pos-layout-card" data-layout="layout3" role="menuitemradio" aria-checked="false">
+            <span class="pos-layout-preview preview-dark" aria-hidden="true">
+              <svg viewBox="0 0 56 36" width="56" height="36" fill="none"><rect x="1" y="1" width="54" height="34" rx="5" fill="#0b1120" stroke="#1e293b"/><rect x="5" y="5" width="28" height="26" rx="3" fill="#111827" stroke="#1f2937"/><rect x="8" y="8" width="10" height="8" rx="1.5" fill="#1e293b"/><rect x="20" y="8" width="10" height="8" rx="1.5" fill="#1e293b"/><rect x="8" y="19" width="10" height="8" rx="1.5" fill="#1e293b"/><rect x="20" y="19" width="10" height="8" rx="1.5" fill="#1e293b"/><rect x="36" y="5" width="15" height="26" rx="3" fill="#0f172a" stroke="#334155"/><rect x="38" y="24" width="11" height="4" rx="1.5" fill="#10b981"/></svg>
+            </span>
+            <span class="pos-layout-card-info">
+              <strong data-i18n="layout3Name">Terminal Nocturne</strong>
+              <small data-i18n="layout3Desc">Espace sombre intégral haute lisibilité.</small>
+            </span>
+            <span class="pos-layout-check" aria-hidden="true">✓</span>
+          </button>
+          <button type="button" class="pos-layout-card" data-layout="layout4" role="menuitemradio" aria-checked="false">
+            <span class="pos-layout-preview preview-express" aria-hidden="true">
+              <svg viewBox="0 0 56 36" width="56" height="36" fill="none"><rect x="1" y="1" width="54" height="34" rx="5" fill="#f8fafc" stroke="#cbd5e1"/><rect x="5" y="5" width="27" height="26" rx="3" fill="#ffffff" stroke="#e2e8f0"/><rect x="7" y="8" width="23" height="4" rx="1" fill="#e2e8f0"/><rect x="7" y="14" width="23" height="4" rx="1" fill="#e2e8f0"/><rect x="7" y="20" width="23" height="4" rx="1" fill="#e2e8f0"/><rect x="35" y="5" width="16" height="26" rx="3" fill="#ffffff" stroke="#0f172a"/><rect x="37" y="7" width="12" height="6" rx="1.5" fill="#0f172a"/><rect x="37" y="25" width="12" height="4" rx="1.5" fill="#059669"/></svg>
+            </span>
+            <span class="pos-layout-card-info">
+              <strong data-i18n="layout4Name">Express Liste</strong>
+              <small data-i18n="layout4Desc">Catalogue en lignes compactes et encaissement rapide.</small>
+            </span>
+            <span class="pos-layout-check" aria-hidden="true">✓</span>
+          </button>
+        </div>
+      </div>
+      <label class="language-picker">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <select id="language" aria-label="Langue / اللغة"><option value="ar" selected>عربي</option><option value="fr">FR</option></select>
+      </label>
     </div>
-    <!-- Bouton cyclique de mise en page (icône) -->
-    <button type="button" id="pos-layout-toggle" class="pos-layout-toggle" data-i18n-title="posLayoutToggle" title="Changer la mise en page" aria-label="Changer la mise en page">
-      <span class="layout-toggle-icon">▦</span>
-    </button>
-    <label class="language-picker"><span>文</span><select id="language" aria-label="Langue / اللغة"><option value="ar" selected>عربي</option><option value="fr">FR</option></select></label>
   </header>
 
   <main>
@@ -51,20 +133,18 @@
         <div class="cashier-heading-right">
           <!-- Bouton Clôture de journée (Ticket Z) -->
           <button type="button" id="open-z-report" class="z-report-btn">
-            <span class="z-btn-icon">📊</span>
+            <span class="z-btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/><path d="m15 17 1.5 1.5L19 16"/></svg>
+            </span>
             <span data-i18n="closeDayBtn">Clôture de journée (Ticket Z)</span>
           </button>
-          <!-- Bouton dette clients autorisés — icône personne professionnelle -->
+          <!-- Bouton dette clients autorisés — icône carnet de crédit professionnelle -->
           <button type="button" id="open-debt" class="debt-open-button" hidden>
-            <svg class="debt-person-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><circle cx="12" cy="7" r="4"/><path d="M5.5 21a6.5 6.5 0 0 1 13 0"/><line x1="19" y1="11" x2="19" y2="17"/><line x1="16" y1="14" x2="22" y2="14"/></svg>
+            <span class="debt-btn-icon-wrap" aria-hidden="true">
+              <svg class="debt-person-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="12" cy="8.5" r="2.2"/><path d="M8.5 14a3.5 3.5 0 0 1 7 0"/></svg>
+            </span>
             <span data-i18n="debtCorsi">Dette ("Corsi")</span>
           </button>
-          <!-- Bouton Remboursement -->
-          <button type="button" id="open-refund" class="refund-open-button" data-tab="refund">
-            <svg class="refund-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-            <span data-i18n="refundBtnShort">Remboursement</span>
-          </button>
-          <button type="button" id="today-card-btn" class="today-card today-card-btn"><span data-i18n="todayTotal">Total encaissé aujourd'hui</span><strong id="today-total">0 DA</strong><small id="today-tickets-count" class="today-tickets-sub">0 ticket</small></button>
         </div>
       </div>
       <div class="pos-layout">
@@ -116,84 +196,252 @@
       </div>
     </section>
 
-    <!-- ═══════════ VUE HISTORIQUE REDESSINÉE ═══════════ -->
+    <!-- ═══════════ VUE UNIFIÉE : HISTORIQUE DES VENTES & REMBOURSEMENTS ═══════════ -->
     <section id="history" class="view">
-      <div class="page-heading">
-        <div><span class="eyebrow" data-i18n="recordsEyebrow">SUIVI</span><h1 data-i18n="salesHistory">Historique des ventes</h1><p data-i18n="historyHelp">Consultez les ventes et réimprimez un ticket.</p></div>
+      <div class="page-heading history-page-heading">
+        <div>
+          <span class="eyebrow" data-i18n="historyRefundEyebrow">CAISSE &amp; RETOURS</span>
+          <h1 data-i18n="historyRefundTitle">Historique des ventes &amp; Remboursements</h1>
+          <p data-i18n="historyRefundHelp">Consultez les ventes du caissier connecté, scannez un article retourné pour le rembourser et suivez votre solde net.</p>
+        </div>
+        <div class="history-scope-switch" id="history-scope-switch">
+          <button type="button" class="history-scope-btn active" data-scope="mine" id="scope-mine-btn">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+            <span id="scope-mine-label" data-i18n="scopeMySales">Mes ventes</span>
+          </button>
+          <button type="button" class="history-scope-btn" data-scope="all" id="scope-all-btn">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span data-i18n="scopeAllSales">Toute la boutique</span>
+          </button>
+        </div>
       </div>
-      <div class="history-toolbar">
+
+      <!-- Tableau de bord Solde & Indicateurs Clés -->
+      <div class="history-balance-grid">
+        <div class="history-solde-hero">
+          <div class="history-solde-top">
+            <span class="history-solde-label" data-i18n="cashierNetBalanceLabel">Solde net en caisse</span>
+            <span class="history-solde-cashier-pill" id="history-cashier-badge"></span>
+          </div>
+          <strong class="history-solde-amount" id="history-solde-net">0 DA</strong>
+          <div class="history-solde-sub">
+            <span><small data-i18n="cashTotal">Comptant</small> : <b id="history-stat-cash">0 DA</b></span>
+            <span><small data-i18n="refundedAmountLabel">Déduit (remboursé)</small> : <b id="history-stat-refunded-amt" class="is-neg">0 DA</b></span>
+          </div>
+        </div>
+        <div class="history-stats-bar">
+          <div class="history-stat"><small data-i18n="totalSales">Tickets actifs</small><strong id="history-stat-count">0</strong></div>
+          <div class="history-stat"><small data-i18n="itemsSoldLabel">Articles vendus</small><strong id="history-stat-items">0</strong></div>
+          <div class="history-stat cash-stat"><small data-i18n="totalRevenue">Chiffre d'affaires net</small><strong id="history-stat-revenue">0 DA</strong></div>
+          <div class="history-stat debt-stat"><small data-i18n="debtTotal">Dettes ("Corsi")</small><strong id="history-stat-debt">0 DA</strong></div>
+        </div>
+      </div>
+
+      <!-- Barre de Scan & Filtres -->
+      <div class="history-toolbar history-unified-toolbar">
+        <div class="refund-input-wrap refund-barcode-wrap">
+          <svg class="refund-input-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg>
+          <input id="history-barcode" autocomplete="off" data-i18n-placeholder="refundBarcodePlaceholder" placeholder="Scanner le code-barres du produit vendu / retourné…">
+          <button type="button" id="history-barcode-clear" class="refund-clear-btn" hidden aria-label="Effacer">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
         <div class="history-search-box">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="history-search" placeholder="Filtrer par ID, client, ou montant..." data-i18n-placeholder="historySearchPlaceholder">
+          <input id="history-search" placeholder="Filtrer par ticket, article, client ou montant..." data-i18n-placeholder="historySearchPlaceholder">
         </div>
         <input id="history-date" type="date" aria-label="Date">
         <select id="history-type-filter">
           <option value="all" data-i18n="allSales">Toutes les ventes</option>
           <option value="cash" data-i18n="cashOnly">Comptant uniquement</option>
           <option value="debt" data-i18n="debtOnly">Dettes uniquement</option>
+          <option value="refunded" data-i18n="refundsOnly">Avec remboursements</option>
         </select>
       </div>
+
       <div id="history-daily-summary" class="history-daily-summary"></div>
-      <div class="history-stats-bar">
-        <div class="history-stat"><small data-i18n="totalSales">Total ventes</small><strong id="history-stat-count">0</strong></div>
-        <div class="history-stat"><small data-i18n="totalRevenue">Chiffre d'affaires</small><strong id="history-stat-revenue">0 DA</strong></div>
-        <div class="history-stat cash-stat"><small data-i18n="cashTotal">Comptant</small><strong id="history-stat-cash">0 DA</strong></div>
-        <div class="history-stat debt-stat"><small data-i18n="debtTotal">Dettes</small><strong id="history-stat-debt">0 DA</strong></div>
+
+      <!-- Sélecteur Ventes & Remboursements vs Liste des produits remboursés -->
+      <div class="history-subtabs" id="history-subtabs">
+        <button type="button" class="history-subtab active" data-hview="sales">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3h16v18l-2.5-1.5L15 21l-3-1.5L9 21l-2.5-1.5L4 21V3z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="13" y2="12"/></svg>
+          <span data-i18n="salesListTab">Ventes &amp; retours</span>
+          <span class="history-subtab-badge" id="history-count-sales">0</span>
+        </button>
+        <button type="button" class="history-subtab" data-hview="refunded">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span data-i18n="refundedListTab">Produits remboursés</span>
+          <span class="history-subtab-badge is-refund" id="history-count-refunded">0</span>
+        </button>
       </div>
+
       <div id="sales" class="sales-list panel"></div>
+      <div id="refunded-products-list" class="sales-list panel" hidden></div>
     </section>
 
-    <!-- ═══════════ VUE LES BONS (VOUCHERS / SLIPS) ═══════════ -->
+    <!-- ═══════════ VUE LES BONS (GESTIONNAIRE DE BONS & COMMANDES) ═══════════ -->
     <section id="bons" class="view">
-      <div class="page-heading">
-        <div>
-          <span class="eyebrow" data-i18n="bonsEyebrow">COMMANDES &amp; BONS</span>
+      <div class="bons-hero-header">
+        <div class="bons-hero-title">
+          <span class="eyebrow" data-i18n="bonsEyebrow">APPROVISIONNEMENT &amp; COMMANDES</span>
           <h1 data-i18n="bonsTitle">Les Bons</h1>
-          <p data-i18n="bonsHelp">Enregistrez rapidement vos bons de commande ou de livraison sans contrainte.</p>
+          <p data-i18n="bonsHelp">Créez vos bons de commande ou de livraison avec détail des articles, suivi de statut et aperçu prêt à imprimer.</p>
+        </div>
+        <div class="bons-hero-actions">
+          <button type="button" id="bon-new-btn" class="primary bons-new-cta">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span data-i18n="newBonTitle">Nouveau bon</span>
+          </button>
         </div>
       </div>
-      <div class="bons-layout">
-        <section class="panel bons-form-panel">
-          <h2 id="bon-form-title" data-i18n="newBonTitle">Nouveau bon</h2>
+
+      <div class="bons-kpi-bar">
+        <div class="bons-kpi-tile">
+          <span class="bons-kpi-label" data-i18n="bonsTotalCountLabel">Total bons</span>
+          <strong class="bons-kpi-value" id="bons-kpi-count">0</strong>
+          <small class="bons-kpi-sub" id="bons-kpi-breakdown">0 commandes · 0 livraisons</small>
+        </div>
+        <div class="bons-kpi-tile">
+          <span class="bons-kpi-label" data-i18n="bonsPendingLabel">En attente</span>
+          <strong class="bons-kpi-value is-amber" id="bons-kpi-pending">0</strong>
+          <small class="bons-kpi-sub" id="bons-kpi-pending-amt">0 DA</small>
+        </div>
+        <div class="bons-kpi-tile">
+          <span class="bons-kpi-label" data-i18n="bonsSettledLabel">Livrés / Payés</span>
+          <strong class="bons-kpi-value is-green" id="bons-kpi-settled">0</strong>
+          <small class="bons-kpi-sub" data-i18n="bonsMonthCountLabel">Ce mois-ci</small>
+        </div>
+        <div class="bons-kpi-tile is-dark">
+          <span class="bons-kpi-label" data-i18n="bonsTotalAmountLabel">Volume total</span>
+          <strong class="bons-kpi-value" id="bons-kpi-amount">0 DA</strong>
+          <small class="bons-kpi-sub" id="bons-kpi-month-amt">Ce mois : 0 DA</small>
+        </div>
+      </div>
+
+      <div class="bons-workspace">
+        <!-- Colonne Registre des Bons -->
+        <section class="panel bons-ledger-panel">
+          <div class="bons-ledger-toolbar">
+            <div class="bons-type-tabs" id="bons-type-filter-tabs">
+              <button type="button" class="bons-filter-tab active" data-btype="all" data-i18n="bonsFilterAll">Tous</button>
+              <button type="button" class="bons-filter-tab" data-btype="commande" data-i18n="bonTypeCommande">Commandes</button>
+              <button type="button" class="bons-filter-tab" data-btype="livraison" data-i18n="bonTypeLivraison">Livraisons</button>
+            </div>
+            <div class="bons-toolbar-right">
+              <select id="bons-status-filter" class="bons-status-select" aria-label="Statut">
+                <option value="all" data-i18n="bonsAllStatuses">Tous statuts</option>
+                <option value="pending" data-i18n="bonStatusPending">En attente</option>
+                <option value="received" data-i18n="bonStatusReceived">Reçu / Livré</option>
+                <option value="paid" data-i18n="bonStatusPaid">Payé / Réglé</option>
+              </select>
+              <div class="bons-search-wrap">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input id="bons-search" data-i18n-placeholder="bonsSearchPlaceholder" placeholder="Rechercher n°, fournisseur, article…">
+                <button type="button" id="bons-search-clear" class="bons-search-clear" hidden aria-label="Effacer">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+              </div>
+              <span class="bons-result-count" id="bons-result-count">0</span>
+            </div>
+          </div>
+          <div id="bons-list" class="bons-ledger-list"></div>
+        </section>
+
+        <!-- Colonne Atelier : Éditeur structuré + Aperçu Document -->
+        <section class="panel bons-composer-panel">
+          <div class="bons-composer-top">
+            <div class="bons-composer-title">
+              <span class="bons-panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              </span>
+              <div>
+                <h2 id="bon-form-title" data-i18n="newBonTitle">Nouveau bon</h2>
+                <small id="bon-form-subtitle" data-i18n="bonsFormSub">Créez un bon structuré ou sélectionnez un bon pour l’aperçu</small>
+              </div>
+            </div>
+            <div class="bons-mode-switch" id="bons-mode-switch">
+              <button type="button" class="bons-mode-btn active" data-bmode="edit" data-i18n="bonsModeEdit">Éditeur</button>
+              <button type="button" class="bons-mode-btn" data-bmode="preview" data-i18n="bonsModePreview">Aperçu</button>
+            </div>
+          </div>
+
           <form id="bon-form" class="bons-form">
             <input type="hidden" id="bon-edit-id">
+            <input type="hidden" id="bon-type-input" value="commande">
+
+            <div class="bons-segment-row">
+              <div class="bons-type-picker" id="bon-type-picker">
+                <button type="button" class="bons-pick-btn active" data-pick-type="commande" data-i18n="bonTypeCommandeSingle">Bon de commande</button>
+                <button type="button" class="bons-pick-btn" data-pick-type="livraison" data-i18n="bonTypeLivraisonSingle">Bon de livraison</button>
+              </div>
+              <select id="bon-status-input" class="bons-status-form-select" aria-label="Statut du bon">
+                <option value="pending" data-i18n="bonStatusPending">En attente</option>
+                <option value="received" data-i18n="bonStatusReceived">Reçu / Livré</option>
+                <option value="paid" data-i18n="bonStatusPaid">Payé / Réglé</option>
+              </select>
+            </div>
+
             <div class="bons-form-grid">
-              <label>
-                <span data-i18n="bonVoucherNumber">Numéro de bon</span>
-                <input id="bon-voucher-num" data-i18n-placeholder="bonVoucherPlaceholder" placeholder="Ex: B-001 (facultatif)">
+              <label class="bons-span-2">
+                <span data-i18n="bonSupplierLabel">Fournisseur / Destinataire</span>
+                <input id="bon-supplier" data-i18n-placeholder="bonSupplierPlaceholder" placeholder="Ex: Grossiste El Baraka, Distribution Nord…">
               </label>
               <label>
-                <span data-i18n="bonOrderNumber">Numéro de commande</span>
+                <span data-i18n="bonVoucherNumber">N° de bon</span>
+                <input id="bon-voucher-num" data-i18n-placeholder="bonVoucherPlaceholder" placeholder="Auto (ex: B-001)">
+              </label>
+              <label>
+                <span data-i18n="bonOrderNumber">N° de commande</span>
                 <input id="bon-order-num" data-i18n-placeholder="bonOrderPlaceholder" placeholder="Ex: CMD-45">
-              </label>
-              <label>
-                <span data-i18n="bonAmount">Montant (DA)</span>
-                <input id="bon-amount" type="number" min="0" step="1" data-i18n-placeholder="bonAmountPlaceholder" placeholder="Ex: 4500">
               </label>
               <label>
                 <span data-i18n="bonDate">Date</span>
                 <input id="bon-date" type="date">
               </label>
+              <label>
+                <span data-i18n="bonAmount">Montant total (DA)</span>
+                <input id="bon-amount" type="number" min="0" step="1" data-i18n-placeholder="bonAmountPlaceholder" placeholder="Calculé ou libre">
+              </label>
             </div>
+
+            <!-- Constructeur dynamique de lignes d'articles -->
+            <div class="bons-lines-section">
+              <div class="bons-lines-head">
+                <span data-i18n="bonItemsList">Articles du bon</span>
+                <button type="button" id="bon-add-line-btn" class="bons-add-line-btn">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  <span data-i18n="bonAddLineBtn">Ajouter une ligne</span>
+                </button>
+              </div>
+              <datalist id="bons-product-datalist"></datalist>
+              <div id="bon-lines-container" class="bons-lines-container"></div>
+            </div>
+
             <label>
-              <span data-i18n="bonItemsList">Liste des articles commandés</span>
-              <textarea id="bon-items" rows="3" data-i18n-placeholder="bonItemsPlaceholder" placeholder="Ex: 2x Coca-Cola 1L, 1x Sucre 5kg..."></textarea>
+              <span data-i18n="bonNotes">Notes / Conditions (facultatif)</span>
+              <input id="bon-notes" data-i18n-placeholder="bonNotesPlaceholder" placeholder="Délai de livraison, mode de règlement, remarque…">
             </label>
-            <label>
-              <span data-i18n="bonNotes">Notes (facultatif)</span>
-              <input id="bon-notes" data-i18n-placeholder="bonNotesPlaceholder" placeholder="Fournisseur, remarque...">
-            </label>
+
             <div class="bons-form-actions">
-              <button type="button" id="bon-reset-btn" data-i18n="cancel">Annuler</button>
-              <button type="submit" class="primary" id="bon-save-btn" data-i18n="saveBonBtn">Enregistrer le bon</button>
+              <button type="button" id="bon-reset-btn" class="bons-btn-secondary" data-i18n="cancel">Annuler</button>
+              <button type="submit" class="primary bons-btn-primary" id="bon-save-btn">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span data-i18n="saveBonBtn">Enregistrer le bon</span>
+              </button>
             </div>
           </form>
-        </section>
-        <section class="panel bons-list-panel">
-          <div class="bons-list-toolbar">
-            <input id="bons-search" data-i18n-placeholder="bonsSearchPlaceholder" placeholder="Rechercher par numéro, article, note...">
+
+          <!-- Aperçu document professionnel en direct -->
+          <div id="bon-preview-pane" class="bons-preview-pane" hidden>
+            <div id="bon-preview-sheet" class="bon-doc-sheet"></div>
+            <div class="bon-preview-actions">
+              <button type="button" id="bon-preview-edit-btn" class="bons-btn-secondary" data-i18n="edit">Modifier</button>
+              <button type="button" id="bon-preview-print-btn" class="primary bons-btn-primary">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                <span data-i18n="confirmPrint">Imprimer</span>
+              </button>
+            </div>
           </div>
-          <div id="bons-list" class="bons-list"></div>
         </section>
       </div>
     </section>
@@ -542,17 +790,6 @@
       </div>
     </section>
 
-    <!-- ═══════════ VUE REMBOURSEMENTS ═══════════ -->
-    <section id="refund" class="view">
-      <div class="page-heading">
-        <div><span class="eyebrow" data-i18n="refundNav">APRÈS-VENTE</span><h1 data-i18n="refundTitle">Remboursements &amp; échanges</h1><p data-i18n="refundHelp">Recherchez une vente, scannez un article retourné ou remboursez une opération.</p></div>
-      </div>
-      <div class="refund-toolbar">
-        <input id="refund-search" autocomplete="off" data-i18n-placeholder="refundSearchPlaceholder" placeholder="Rechercher par ticket, produit, client ou montant…">
-        <input id="refund-barcode" autocomplete="off" data-i18n-placeholder="refundBarcodePlaceholder" placeholder="Scanner le code-barres du produit retourné…">
-      </div>
-      <div id="refund-sales" class="refund-sales-list panel"></div>
-    </section>
   </main>
 
   <!-- Dialog Code PIN d'accès -->
@@ -732,71 +969,139 @@
     </form>
   </dialog>
 
-  <!-- Dialog Fiche Technique Journalière (Clôture / Shift) & Envoi WhatsApp -->
+  <!-- Dialog Clôture Journalière Format A4 & Envoi WhatsApp -->
   <dialog id="z-report-dialog" class="custom-modal z-modal">
-    <div class="confirm-box z-box" style="text-align: start; max-width: 680px; width: 95%;">
-      <div class="z-dialog-head" style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 14px; gap: 12px;">
-        <div>
-          <span class="eyebrow" data-i18n="ficheTechniqueTitle">FICHE TECHNIQUE JOURNALIÈRE</span>
-          <h2 style="margin: 2px 0 0; font-size: 18px; color: #0f172a;" id="z-dialog-title" data-i18n="ficheTechniqueSubtitle">Rapport technique de caisse &amp; équipe</h2>
-          <small id="z-dialog-date" style="color: #64748b; font-weight: 600;"></small>
+    <div class="z-box">
+      <!-- Barre d'outils supérieure du document -->
+      <div class="z-a4-toolbar">
+        <div class="z-a4-toolbar-left">
+          <span class="z-a4-badge">A4</span>
+          <span class="z-a4-toolbar-label" data-i18n="ficheTechniqueTitle">FICHE TECHNIQUE JOURNALIÈRE</span>
+          <select id="fiche-cashier-filter" class="z-filter-select" aria-label="Caissier"></select>
         </div>
-        <div style="display: flex; align-items: center; gap: 8px;">
-          <select id="fiche-cashier-filter" aria-label="Caissier" style="height: 36px; border: 1px solid #cbd5e1; border-radius: 8px; padding: 0 10px; font-size: 13px; background: #fff;"></select>
-          <button type="button" id="z-close-head" class="close-dialog-btn" style="border: none; background: #f1f5f9; width: 34px; height: 34px; border-radius: 50%; cursor: pointer;">✕</button>
-        </div>
-      </div>
-
-      <div class="fiche-meta-row">
-        <div><small data-i18n="cashierNameLabel">Nom du caissier</small><strong id="z-stat-cashier">-</strong></div>
-        <div><small data-i18n="workedTimeLabel">Temps travaillé</small><strong id="z-stat-worked">00:00:00</strong></div>
-      </div>
-
-      <div class="z-metrics-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px;">
-        <div class="z-metric-card" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 12px;">
-          <small style="color: #64748b; display: block; font-size: 11px;" data-i18n="todayReceipts">Tickets émis</small>
-          <strong id="z-stat-count" style="font-size: 19px; color: #0f172a;">0</strong>
-        </div>
-        <div class="z-metric-card" style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 10px 12px;">
-          <small style="color: #2563eb; display: block; font-size: 11px;" data-i18n="todayRevenue">Total des ventes</small>
-          <strong id="z-stat-revenue" style="font-size: 19px; color: #1d4ed8;">0 DA</strong>
-        </div>
-        <div class="z-metric-card" style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 10px; padding: 10px 12px;">
-          <small style="color: #059669; display: block; font-size: 11px;" data-i18n="todayCash">Encaissé espèces</small>
-          <strong id="z-stat-cash" style="font-size: 19px; color: #047857;">0 DA</strong>
-        </div>
-        <div class="z-metric-card" style="background: #f5f3ff; border: 1px solid #ddd6fe; border-radius: 10px; padding: 10px 12px;">
-          <small style="color: #7c3aed; display: block; font-size: 11px;" data-i18n="debtsGrantedToday">Dettes accordées aujourd'hui</small>
-          <strong id="z-stat-debt" style="font-size: 19px; color: #6d28d9;">0 DA</strong>
-        </div>
-        <div class="z-metric-card" style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 10px 12px;">
-          <small style="color: #b45309; display: block; font-size: 11px;" data-i18n="todayRepayments">Remboursements reçus</small>
-          <strong id="z-stat-repayments" style="font-size: 19px; color: #92400e;">0 DA</strong>
-        </div>
-        <div class="z-metric-card" style="background: linear-gradient(135deg, #1e293b, #0f172a); color: white; border-radius: 10px; padding: 10px 12px;">
-          <small style="color: #94a3b8; display: block; font-size: 11px;" data-i18n="todayDrawer">Solde en caisse</small>
-          <strong id="z-stat-drawer" style="font-size: 19px; color: #34d399;">0 DA</strong>
+        <div class="z-a4-toolbar-actions">
+          <button type="button" id="z-print-btn" class="z-action-print">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span data-i18n="printFicheBtn">Imprimer la Fiche Technique</span>
+          </button>
+          <button type="button" id="z-whatsapp-btn" class="z-action-wa">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span data-i18n="sendWhatsAppBtn">Envoyer sur WhatsApp</span>
+          </button>
+          <button type="button" id="z-close-head" class="z-close-icon-btn" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
       </div>
 
-      <div class="z-top-product" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; display: flex; align-items: center; gap: 10px;">
-        <span style="font-size: 22px;">🏆</span>
-        <div>
-          <small style="color: #64748b; font-size: 11px; display: block;" data-i18n="topProductLabel">Produit le plus vendu</small>
-          <strong id="z-stat-top-product" style="color: #0f172a; font-size: 14px;">-</strong>
-        </div>
+      <!-- Feuille A4 officielle -->
+      <div class="z-a4-canvas">
+        <article class="z-a4-sheet">
+          <!-- En-tête officiel du document -->
+          <header class="z-a4-letterhead">
+            <div class="z-a4-company">
+              <strong id="z-dialog-shop-name">MA SUPER BOUTIQUE</strong>
+              <span id="z-dialog-shop-contact"></span>
+            </div>
+            <div class="z-a4-doc-info">
+              <span class="z-a4-doc-type" data-i18n="zReportTitle">Rapport de Clôture Journalière (Ticket Z)</span>
+              <h2 id="z-dialog-title" data-i18n="ficheTechniqueSubtitle">Rapport technique de caisse &amp; équipe</h2>
+              <div class="z-a4-ref-line">
+                <span id="z-dialog-ref">REF: Z-00000000</span>
+                <span>·</span>
+                <time id="z-dialog-date"></time>
+              </div>
+            </div>
+          </header>
+
+          <!-- Bandeau opérateur / session -->
+          <section class="z-a4-meta-grid">
+            <div class="z-a4-meta-cell">
+              <small data-i18n="cashierNameLabel">Nom du caissier</small>
+              <strong id="z-stat-cashier">-</strong>
+            </div>
+            <div class="z-a4-meta-cell">
+              <small data-i18n="workedTimeLabel">Temps travaillé</small>
+              <strong id="z-stat-worked" class="z-tabular">00:00:00</strong>
+            </div>
+            <div class="z-a4-meta-cell">
+              <small data-i18n="todayReceipts">Reçus émis aujourd’hui</small>
+              <strong id="z-stat-count" class="z-tabular">0</strong>
+            </div>
+          </section>
+
+          <!-- Tableau comptable récapitulatif -->
+          <section class="z-a4-section">
+            <div class="z-a4-section-title" data-i18n="zAccountingSummaryTitle">Synthèse Comptable de Caisse</div>
+            <table class="z-a4-ledger">
+              <thead>
+                <tr>
+                  <th data-i18n="zColDesignation">Désignation</th>
+                  <th class="z-col-amount" data-i18n="zColAmount">Montant</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-i18n="todayRevenue">Chiffre d’affaires du jour</td>
+                  <td class="z-col-amount z-tabular"><strong id="z-stat-revenue">0 DA</strong></td>
+                </tr>
+                <tr>
+                  <td data-i18n="todayCash">Espèces encaissées</td>
+                  <td class="z-col-amount z-tabular z-val-positive"><strong id="z-stat-cash">0 DA</strong></td>
+                </tr>
+                <tr>
+                  <td data-i18n="debtsGrantedToday">Dettes accordées aujourd'hui</td>
+                  <td class="z-col-amount z-tabular z-val-muted"><strong id="z-stat-debt">0 DA</strong></td>
+                </tr>
+                <tr>
+                  <td data-i18n="todayRepayments">Remboursements reçus</td>
+                  <td class="z-col-amount z-tabular"><strong id="z-stat-repayments">0 DA</strong></td>
+                </tr>
+                <tr id="z-stat-refunds-row" hidden>
+                  <td id="z-stat-refunds-label" data-i18n="zRefundsDeductedLabel">Retours / remboursements déduits</td>
+                  <td class="z-col-amount z-tabular z-val-negative"><strong id="z-stat-refunds">0 DA</strong></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr class="z-a4-net-row">
+                  <td data-i18n="todayDrawer">Solde total en caisse</td>
+                  <td class="z-col-amount z-tabular"><strong id="z-stat-drawer">0 DA</strong></td>
+                </tr>
+              </tfoot>
+            </table>
+          </section>
+
+          <!-- Produit vedette -->
+          <section class="z-a4-highlight">
+            <span class="z-a4-highlight-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            </span>
+            <div class="z-a4-highlight-body">
+              <small data-i18n="topProductLabel">Article vedette (Top vente)</small>
+              <strong id="z-stat-top-product">-</strong>
+            </div>
+          </section>
+
+          <!-- Détail caissiers / sessions -->
+          <section id="fiche-sessions-box" class="fiche-sessions-box"></section>
+
+          <!-- Signatures officielles -->
+          <footer class="z-a4-signatures">
+            <div class="z-a4-sign-box">
+              <span data-i18n="zSignCashier">Visa du Caissier</span>
+              <div class="z-a4-sign-line"></div>
+            </div>
+            <div class="z-a4-sign-box">
+              <span data-i18n="zSignManager">Visa du Gérant &amp; Cachet</span>
+              <div class="z-a4-sign-line"></div>
+            </div>
+          </footer>
+        </article>
       </div>
 
-      <div id="fiche-sessions-box" class="fiche-sessions-box"></div>
-
-      <div class="z-actions" style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; margin-top: 14px;">
-        <button type="button" id="z-print-btn" class="primary" style="background: #2563eb; display: inline-flex; align-items: center; gap: 6px;">
-          <span>🖨</span><span data-i18n="printFicheBtn">Imprimer la Fiche Technique</span>
-        </button>
-        <button type="button" id="z-whatsapp-btn" class="primary" style="background: #10b981; display: inline-flex; align-items: center; gap: 6px;">
-          <span>📲</span><span data-i18n="sendWhatsAppBtn">Envoyer sur WhatsApp</span>
-        </button>
-        <button type="button" id="z-close-btn" class="cancel-btn" data-i18n="close">فراغ</button>
+      <!-- Pied de fenêtre -->
+      <div class="z-a4-modal-footer">
+        <button type="button" id="z-close-btn" class="cancel-btn" data-i18n="close">Fermer</button>
       </div>
     </div>
   </dialog>
@@ -847,7 +1152,7 @@
         </form>
       </details>
       <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 14px;">
-        <button type="button" id="pm-print-fiche-btn" class="primary" style="background: #2563eb;" data-i18n="printFicheBtn">🖨 Imprimer Fiche Technique</button>
+        <button type="button" id="pm-print-fiche-btn" class="primary" style="background: #2563eb;" data-i18n="printFicheBtn">Imprimer au format A4</button>
         <button type="button" id="pm-logout-btn" class="danger-btn" data-i18n="logoutBtn">Se déconnecter</button>
       </div>
     </div>

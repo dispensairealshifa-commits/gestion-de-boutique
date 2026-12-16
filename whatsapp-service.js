@@ -207,26 +207,76 @@ class WhatsAppService {
     const dateLisibleAr = now.toLocaleDateString('ar-DZ', optionsDate);
     const heureLisibleAr = now.toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' });
 
-    // Ventes du jour (en heure locale)
-    const ventesDuJour = (db.sales || []).filter(s => {
-      if (s.timestamp) {
-        const d = new Date(s.timestamp);
-        if (!Number.isNaN(d.getTime())) return getLocalDateKey(d) === aujourdhuiStr;
+    const isSameDay = (item, targetKey) => {
+      if (item?.timestamp) {
+        const d = new Date(item.timestamp);
+        if (!Number.isNaN(d.getTime())) return getLocalDateKey(d) === targetKey;
       }
-      if (s.date && typeof s.date === 'string') {
-        const match = s.date.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+      if (item?.date && typeof item.date === 'string') {
+        const match = item.date.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
         if (match) {
           const dStr = `${match[3]}-${match[2].padStart(2, '0')}-${match[1].padStart(2, '0')}`;
-          return dStr === aujourdhuiStr;
+          return dStr === targetKey;
         }
       }
       return false;
-    });
+    };
 
-    const totalTickets = ventesDuJour.length;
-    const caTotal = ventesDuJour.reduce((acc, s) => acc + (Number(s.total) || 0), 0);
-    const totalEspeces = ventesDuJour.filter(s => s.paymentMethod !== 'debt').reduce((acc, s) => acc + (Number(s.total) || 0), 0);
-    const totalDettes = ventesDuJour.filter(s => s.paymentMethod === 'debt').reduce((acc, s) => acc + (Number(s.total) || 0), 0);
+    const getEffectiveSaleTotal = sale => {
+      const total = Number(sale?.total) || 0;
+      if (sale?.status === 'refunded') return 0;
+      const ref = Math.min(total, Math.max(0, Number(sale?.refundedTotal) || 0));
+      return Math.max(0, total - ref);
+    };
+
+    const getEffectiveItemQty = (sale, item) => {
+      const qty = Number(item?.quantity) || 0;
+      if (sale?.status === 'refunded') return 0;
+      const ret = Math.min(qty, Math.max(0, Number(item?.refundedQty) || 0));
+      return Math.max(0, qty - ret);
+    };
+
+    // Ventes du jour (en heure locale)
+    const ventesDuJour = (db.sales || []).filter(s => isSameDay(s, aujourdhuiStr));
+
+    // Remboursements effectués aujourd'hui (y compris retours de ventes d'un jour précédent)
+    let priorCashRefunds = 0;
+    let totalRefundedToday = 0;
+    let refundsCountToday = 0;
+    const refundDetailsList = [];
+    for (const s of (db.sales || [])) {
+      const sameDaySale = isSameDay(s, aujourdhuiStr);
+      const events = Array.isArray(s.refunds) && s.refunds.length
+        ? s.refunds
+        : (s.status === 'refunded' && s.refund ? [{ ...s.refund, amount: Number(s.total) || 0, items: s.items || [] }] : []);
+      if (events.length) {
+        for (const ev of events) {
+          if (!ev?.timestamp) continue;
+          const d = new Date(ev.timestamp);
+          if (Number.isNaN(d.getTime()) || getLocalDateKey(d) !== aujourdhuiStr) continue;
+          const amt = Number(ev.amount) || 0;
+          totalRefundedToday += amt;
+          refundsCountToday++;
+          if (!sameDaySale && s.paymentMethod !== 'debt') {
+            priorCashRefunds += amt;
+          }
+          const hhmm = d.toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' });
+          const who = ev.cashierName || s.cashierName || 'الصندوق';
+          const names = Array.isArray(ev.items) && ev.items.length
+            ? ev.items.map(i => `${i.name || i.barcode} ×${i.quantity || 1}`).join('، ')
+            : (s.id || '');
+          refundDetailsList.push({ ts: d.getTime(), line: `• ${hhmm} — ${who} : ${names} (-${Math.round(amt).toLocaleString('fr-FR')} دج)` });
+        }
+      } else if (s.status === 'refunded' && sameDaySale) {
+        totalRefundedToday += Number(s.total) || 0;
+        refundsCountToday++;
+      }
+    }
+
+    const totalTickets = ventesDuJour.filter(s => s.status !== 'refunded').length;
+    const caTotal = ventesDuJour.reduce((acc, s) => acc + getEffectiveSaleTotal(s), 0) - priorCashRefunds;
+    const totalEspeces = ventesDuJour.filter(s => s.paymentMethod !== 'debt').reduce((acc, s) => acc + getEffectiveSaleTotal(s), 0) - priorCashRefunds;
+    const totalDettes = ventesDuJour.filter(s => s.paymentMethod === 'debt').reduce((acc, s) => acc + getEffectiveSaleTotal(s), 0);
 
     // Versements de dettes reçus aujourd'hui (en heure locale)
     const versementsDuJour = (db.creditPayments || []).filter(p => {
@@ -242,13 +292,15 @@ class WhatsAppService {
     // Total en caisse
     const soldeCaisseEspeces = totalEspeces + totalVersements;
 
-    // Produit le plus vendu
+    // Produit le plus vendu (hors articles retournés)
     const quantitesParProduit = {};
     for (const v of ventesDuJour) {
       if (Array.isArray(v.items)) {
         for (const it of v.items) {
+          const netQty = getEffectiveItemQty(v, it);
+          if (netQty <= 0) continue;
           const nom = it.nameAr || it.name || it.barcode || 'سلعة';
-          quantitesParProduit[nom] = (quantitesParProduit[nom] || 0) + (Number(it.quantity) || 1);
+          quantitesParProduit[nom] = (quantitesParProduit[nom] || 0) + netQty;
         }
       }
     }
@@ -257,17 +309,23 @@ class WhatsAppService {
 
     const nomBoutique = db.settings.shopName || 'المتجر';
     const telBoutique = db.settings.shopPhone ? `\n☎ هاتف المحل : ${db.settings.shopPhone}` : '';
+    const ligneRemboursements = refundsCountToday > 0
+      ? `\n↩ *المرتجعات والاستردادات المخصومة :* -${Math.round(totalRefundedToday).toLocaleString('fr-FR')} دج (${refundsCountToday})`
+      : '';
+    const detailsRetours = refundDetailsList.length
+      ? '\n\n📋 *تفاصيل المرتجعات اليوم :*\n' + refundDetailsList.sort((a, b) => b.ts - a.ts).slice(0, 8).map(r => r.line).join('\n')
+      : '';
 
     return `📊 *تقرير وحصيلة الصندوق — ${nomBoutique}*${telBoutique}
 📅 *التاريخ :* ${dateLisibleAr} على الساعة ${heureLisibleAr}
 
-🧾 *عدد الفواتير الصادرة اليوم :* ${totalTickets} فاتورة
-💰 *إجمالي المبيعات (المدخول الكلي) :* ${Math.round(caTotal).toLocaleString('fr-FR')} دج
-💵 *المقبوض نقداً في الصندوق :* ${Math.round(totalEspeces).toLocaleString('fr-FR')} دج
+🧾 *عدد الفواتير الصالحة اليوم :* ${totalTickets} فاتورة
+💰 *صافي المبيعات (المدخول الصافي) :* ${Math.round(caTotal).toLocaleString('fr-FR')} دج
+💵 *المقبوض نقداً (الصافي) :* ${Math.round(totalEspeces).toLocaleString('fr-FR')} دج
 📝 *المبيعات المقيدة بالكريدي (الديون) :* ${Math.round(totalDettes).toLocaleString('fr-FR')} دج
-🤝 *دفعات سداد الديون المستلمة :* ${Math.round(totalVersements).toLocaleString('fr-FR')} دج
+🤝 *دفعات سداد الديون المستلمة :* ${Math.round(totalVersements).toLocaleString('fr-FR')} دج${ligneRemboursements}
 ━━━━━━━━━━━━━━━━━━━━━━
-💼 *إجمالي النقدية المتوفرة في الصندوق :* ${Math.round(soldeCaisseEspeces).toLocaleString('fr-FR')} دج
+💼 *إجمالي النقدية المتوفرة في الصندوق :* ${Math.round(soldeCaisseEspeces).toLocaleString('fr-FR')} دج${detailsRetours}
 
 🏆 *السلعة الأكثر طلباً ومبيعاً اليوم :*
 👉 ${top1}

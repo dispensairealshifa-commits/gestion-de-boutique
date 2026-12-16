@@ -58,6 +58,7 @@
     getFicheTechnique: (accountId = '', date = '') => apiCall(`/api/fiche-technique?accountId=${encodeURIComponent(accountId)}&date=${encodeURIComponent(date)}`),
     getBons: () => apiCall('/api/bons'),
     saveBon: bon => apiCall('/api/bons/save', 'POST', { bon }),
+    setBonStatus: (id, status) => apiCall('/api/bons/status', 'POST', { id, status }),
     deleteBon: id => apiCall('/api/bons/delete', 'POST', { id }),
     addProductAlias: (token, targetBarcode, aliasBarcode) => apiCall('/api/product/add-alias', 'POST', { token, targetBarcode, aliasBarcode }),
     cancelSale: (token, saleId) => apiCall('/api/sale/cancel', 'POST', { token, saleId }),

@@ -132,26 +132,56 @@ const translations = {
     ticketPlural: 'tickets',
     allDays: 'Tous les jours',
     bonsNav: 'Bons',
-    bonsEyebrow: 'COMMANDES & BONS',
+    bonsEyebrow: 'APPROVISIONNEMENT & COMMANDES',
     bonsTitle: 'Les Bons',
-    bonsHelp: 'Enregistrez rapidement vos bons de commande ou de livraison sans contrainte.',
+    bonsHelp: 'Créez vos bons de commande ou de livraison avec détail des articles, suivi de statut et aperçu prêt à imprimer.',
     newBonTitle: 'Nouveau bon',
-    bonVoucherNumber: 'Numéro de bon',
-    bonVoucherPlaceholder: 'Ex: B-001 (facultatif)',
-    bonOrderNumber: 'Numéro de commande',
+    bonVoucherNumber: 'N° de bon',
+    bonVoucherPlaceholder: 'Auto (ex: B-001)',
+    bonOrderNumber: 'N° de commande',
     bonOrderPlaceholder: 'Ex: CMD-45',
-    bonAmount: 'Montant (DA)',
-    bonAmountPlaceholder: 'Ex: 4500',
+    bonAmount: 'Montant total (DA)',
+    bonAmountPlaceholder: 'Calculé ou libre',
     bonDate: 'Date',
-    bonItemsList: 'Liste des articles commandés',
+    bonItemsList: 'Articles du bon',
     bonItemsPlaceholder: 'Ex: 2x Coca-Cola 1L, 1x Sucre 5kg...',
-    bonNotes: 'Notes (facultatif)',
-    bonNotesPlaceholder: 'Fournisseur, remarque...',
+    bonNotes: 'Notes / Conditions (facultatif)',
+    bonNotesPlaceholder: 'Délai de livraison, mode de règlement, remarque…',
     saveBonBtn: 'Enregistrer le bon',
-    bonsSearchPlaceholder: 'Rechercher par numéro, article, note...',
-    emptyBons: 'Aucun bon enregistré.',
+    bonsSearchPlaceholder: 'Rechercher n°, fournisseur, article…',
+    emptyBons: 'Aucun bon enregistré pour ces critères.',
     bonSaved: 'Bon enregistré avec succès.',
     bonDeleted: 'Bon supprimé.',
+    bonsFilterAll: 'Tous',
+    bonTypeCommande: 'Commandes',
+    bonTypeLivraison: 'Livraisons',
+    bonTypeCommandeSingle: 'Bon de commande',
+    bonTypeLivraisonSingle: 'Bon de livraison',
+    bonsAllStatuses: 'Tous statuts',
+    bonStatusLabel: 'Statut',
+    bonStatusPending: 'En attente',
+    bonStatusReceived: 'Reçu / Livré',
+    bonStatusPaid: 'Payé / Réglé',
+    bonsPendingLabel: 'En attente',
+    bonsSettledLabel: 'Livrés / Payés',
+    bonSupplierLabel: 'Fournisseur / Destinataire',
+    bonSupplierPlaceholder: 'Ex: Grossiste El Baraka, Distribution Nord…',
+    bonAddLineBtn: 'Ajouter une ligne',
+    bonLineItemPlaceholder: 'Article / Désignation…',
+    bonLineQtyPlaceholder: 'Qté',
+    bonLinePricePlaceholder: 'P.U.',
+    bonsModeEdit: 'Éditeur',
+    bonsModePreview: 'Aperçu',
+    bonPreviewLabel: 'Aperçu',
+    bonDocTitleCommande: 'BON DE COMMANDE',
+    bonDocTitleLivraison: 'BON DE LIVRAISON',
+    bonColDesignation: 'Désignation',
+    bonColQty: 'Qté',
+    bonColUnitPrice: 'P.U.',
+    bonColSubtotal: 'Total',
+    bonSignSupplier: 'Visa Fournisseur',
+    bonSignShop: 'Visa Boutique & Cachet',
+    bonStatusUpdated: 'Statut du bon mis à jour.',
     tabAccounts: 'Compte',
     accountsTitle: 'Comptes & Profils',
     accountsHelp: 'Créez des profils caissiers, suivez le temps travaillé et l’historique des connexions/déconnexions.',
@@ -169,8 +199,21 @@ const translations = {
     cashierNameLabel: 'Nom du caissier',
     workedTimeLabel: 'Temps travaillé',
     debtsGrantedToday: 'Dettes accordées aujourd’hui',
-    printFicheBtn: 'Imprimer la Fiche Technique',
+    printFicheBtn: 'Imprimer au format A4',
     todayTicketsLabel: 'Tickets aujourd’hui',
+    zAccountingSummaryTitle: 'Synthèse Comptable de Caisse',
+    zColDesignation: 'Désignation',
+    zColAmount: 'Montant',
+    zSignCashier: 'Visa du Caissier',
+    zSignManager: 'Visa du Gérant & Cachet',
+    zColCashier: 'Caissier',
+    zColTickets: 'Tickets',
+    zColSales: 'Ventes',
+    zColCredits: 'Crédits',
+    zColDuration: 'Durée',
+    zColTimeIn: 'Ouverture',
+    zColTimeOut: 'Fermeture',
+    zFooterCertified: 'Document comptable généré par Caisse Boutique — Clôture journalière officielle',
     workTimerLabel: 'Temps de travail',
     profileGateEyebrow: 'SESSION CAISSIER',
     selectProfileTitle: 'Choisissez votre profil',
@@ -195,11 +238,27 @@ const translations = {
     loginHistoryTitle: 'Historique connexions / déconnexions',
     posHeroTotal: 'Montant total', posHeroReceived: 'Montant reçu', posHeroChange: 'Monnaie à rendre',
     posRemainingDue: 'Reste à payer', underpaidHint: 'Montant insuffisant',
-    posLayoutToggle: 'Changer la mise en page',
-    posLayoutSwitch: 'Mise en page',
-    layout1Option: '1 — Standard', layout2Option: '2 — Grands montants', layout3Option: '3 — Pro compact',
+    posLayoutToggle: 'Changer l’interface de la caisse',
+    posLayoutBtnLabel: 'Changer',
+    posLayoutMenuEyebrow: 'CAISSE & PANIER',
+    posLayoutCycleBtn: 'Suivant',
+    posLayoutSwitch: 'Interface',
+    layout2Short: 'Défaut',
+    layout1Short: 'Comptoir',
+    layout3Short: 'Nocturne',
+    layout4Short: 'Express',
+    layout2Name: 'Classique (Par défaut)',
+    layout2Desc: 'Catalogue à gauche et panier standard à droite.',
+    layout1Name: 'Comptoir Panoramique',
+    layout1Desc: 'Totaux XXL en haut et panier ergonomique à gauche.',
+    layout3Name: 'Terminal Nocturne',
+    layout3Desc: 'Espace sombre intégral haute lisibilité.',
+    layout4Name: 'Express Liste',
+    layout4Desc: 'Catalogue en lignes compactes et encaissement rapide.',
+    posLayoutSwitched: 'Interface de caisse :',
+    layout1Option: '1 — Comptoir Panoramique', layout2Option: '2 — Classique (Par défaut)', layout3Option: '3 — Terminal Nocturne', layout4Option: '4 — Express Liste',
     refundBtnShort: 'Remboursement',
-    posLayoutTitle: 'Mise en page de la caisse',
+    posLayoutTitle: 'Interfaces de caisse',
     posLayoutHelp: 'Choisissez la disposition d’écran préférée. Ce réglage est mémorisé et appliqué automatiquement à la connexion.',
     qtyMultiply: 'Saisir la quantité', qtyMultiplyConfirm: 'OK',
     duplicateBarcodeTitle: 'Code-barres déjà utilisé',
@@ -210,12 +269,42 @@ const translations = {
     refundSearchPlaceholder: 'Rechercher par ticket, produit, client ou montant…',
     refundBarcodePlaceholder: 'Scanner le code-barres du produit retourné…',
     refundEmpty: 'Aucune vente à afficher.', refundScanHint: 'Scannez un code-barres pour retrouver les ventes correspondantes.',
-    refundBtn: 'Rembourser', exchangeBtn: 'Échanger', refundReasonPlaceholder: 'Motif (facultatif)',
+    refundBtn: 'Rembourser tout le ticket', exchangeBtn: 'Échanger', refundReasonPlaceholder: 'Motif (facultatif)',
     refundConfirmTitle: 'Confirmer le remboursement',
-    refundConfirmMessage: 'Confirmez-vous le remboursement de cette vente ? Les stocks seront restaurés.',
+    refundConfirmMessage: 'Confirmez-vous le remboursement des articles restants de ce ticket ? Les stocks et la caisse seront mis à jour.',
     exchangeConfirmMessage: 'Confirmez-vous l’échange de cette vente ?',
-    refundSuccess: 'Vente remboursée avec succès.', exchangeSuccess: 'Échange enregistré avec succès.',
-    refundedBadge: 'Remboursé', exchangeBadge: 'Échangé', refundAlready: 'Cette vente a déjà été remboursée.'
+    returnItemBtn: 'Rembourser',
+    returnItemConfirmMessage: 'Confirmez-vous le remboursement de cet article ? Le stock sera restauré et le montant sera déduit de la caisse.',
+    refundSuccess: 'Remboursement enregistré et déduit de la caisse.', exchangeSuccess: 'Échange enregistré avec succès.',
+    refundedBadge: 'Remboursé', partialRefundBadge: 'Remb. partiel', exchangeBadge: 'Échangé', refundAlready: 'Cette vente a déjà été intégralement remboursée.',
+    returnedLabel: 'Rendu', soldLabel: 'Vendu', returnableLabel: 'Retournable',
+    netTotalLabel: 'Net encaissé', refundedAmountLabel: 'Déduit (remboursé)',
+    scanSummaryTitle: 'Traçabilité du produit scanné',
+    zRefundsDeductedLabel: 'Retours / remboursements déduits',
+    historyNav: 'Journal des ventes',
+    historyRefundEyebrow: 'CAISSE & RETOURS',
+    historyRefundTitle: 'Historique des ventes & Remboursements',
+    historyRefundHelp: 'Consultez les ventes du caissier connecté, scannez un article retourné pour le rembourser et suivez votre solde net.',
+    scopeMySales: 'Mes ventes',
+    scopeAllSales: 'Toute la boutique',
+    cashierNetBalanceLabel: 'Solde net en caisse',
+    itemsSoldLabel: 'Articles vendus',
+    refundsOnly: 'Avec remboursements',
+    salesListTab: 'Ventes & retours',
+    refundedListTab: 'Produits remboursés',
+    noRefundedProducts: 'Aucun produit remboursé pour cette sélection.',
+    zColRefunds: 'Remboursé',
+    zRefundDetailsTitle: 'Journal des remboursements & retours du jour',
+    zColTime: 'Heure',
+    zColReturnedItems: 'Produit(s) rendu(s)',
+    zColTicketRef: 'Ticket (vendu à)',
+    bonsTotalCountLabel: 'Total bons',
+    bonsMonthCountLabel: 'Ce mois-ci',
+    bonsTotalAmountLabel: 'Montant cumulé',
+    bonsFormSub: 'Saisie rapide commande ou livraison',
+    editBonTitle: 'Modifier le bon',
+    bonDefaultTitle: 'Bon sans numéro',
+    bonByLabel: 'Par'
   },
   ar: {
     appName: 'صندوق المتجر', pointOfSale: 'نقطة البيع', cashier: 'الصندوق', history: 'سجل المبيعات', settings: 'الإعدادات',
@@ -349,26 +438,56 @@ const translations = {
     ticketPlural: 'فواتير',
     allDays: 'كل الأيام',
     bonsNav: 'الوصولات',
-    bonsEyebrow: 'الطلبات والوصولات',
-    bonsTitle: 'سجل الوصولات (Les Bons)',
-    bonsHelp: 'سجّل وصولات الطلبات أو التسليم بسرعة ومرونة دون تعقيد.',
+    bonsEyebrow: 'التموين والطلبات',
+    bonsTitle: 'سجل الوصولات',
+    bonsHelp: 'أنشئ وصولات الطلب أو التسليم بتفاصيل السلع، متابعة الحالة ومعاينة جاهزة للطباعة.',
     newBonTitle: 'وصل جديد',
     bonVoucherNumber: 'رقم الوصل',
-    bonVoucherPlaceholder: 'مثال: B-001 (اختياري)',
+    bonVoucherPlaceholder: 'تلقائي (مثال: B-001)',
     bonOrderNumber: 'رقم الطلب',
     bonOrderPlaceholder: 'مثال: CMD-45',
-    bonAmount: 'المبلغ (دج)',
-    bonAmountPlaceholder: 'مثال: 4500',
+    bonAmount: 'المبلغ الإجمالي (دج)',
+    bonAmountPlaceholder: 'محسوب تلقائياً أو حر',
     bonDate: 'التاريخ',
-    bonItemsList: 'قائمة السلع المطلوبة',
+    bonItemsList: 'بنود / سلع الوصل',
     bonItemsPlaceholder: 'مثال: 2x كوكا كولا 1ل، 1x سكر 5كغ...',
-    bonNotes: 'ملاحظات (اختياري)',
-    bonNotesPlaceholder: 'المورد، ملاحظة...',
+    bonNotes: 'ملاحظات / شروط (اختياري)',
+    bonNotesPlaceholder: 'أجل التسليم، طريقة الدفع، ملاحظة…',
     saveBonBtn: 'حفظ الوصل',
-    bonsSearchPlaceholder: 'ابحث برقم الوصل، السلعة أو الملاحظة...',
-    emptyBons: 'لا توجد وصولات مسجلة.',
+    bonsSearchPlaceholder: 'ابحث بالرقم، المورد أو السلعة…',
+    emptyBons: 'لا توجد وصولات مطابقة حالياً.',
     bonSaved: 'تم حفظ الوصل بنجاح.',
     bonDeleted: 'تم حذف الوصل.',
+    bonsFilterAll: 'الكل',
+    bonTypeCommande: 'الطلبات',
+    bonTypeLivraison: 'التسليم',
+    bonTypeCommandeSingle: 'وصل طلب',
+    bonTypeLivraisonSingle: 'وصل تسليم',
+    bonsAllStatuses: 'كل الحالات',
+    bonStatusLabel: 'الحالة',
+    bonStatusPending: 'قيد الانتظار',
+    bonStatusReceived: 'تم الاستلام',
+    bonStatusPaid: 'مدفوع / مسوّى',
+    bonsPendingLabel: 'قيد الانتظار',
+    bonsSettledLabel: 'مستلم / مدفوع',
+    bonSupplierLabel: 'المورد / المستفيد',
+    bonSupplierPlaceholder: 'مثال: تاجر الجملة البركة…',
+    bonAddLineBtn: 'إضافة سطر',
+    bonLineItemPlaceholder: 'اسم السلعة / البيان…',
+    bonLineQtyPlaceholder: 'الكمية',
+    bonLinePricePlaceholder: 'سعر الوحدة',
+    bonsModeEdit: 'المحرر',
+    bonsModePreview: 'معاينة',
+    bonPreviewLabel: 'معاينة',
+    bonDocTitleCommande: 'وصـل طـلـب (BON DE COMMANDE)',
+    bonDocTitleLivraison: 'وصـل تـسـلـيـم (BON DE LIVRAISON)',
+    bonColDesignation: 'البيان / السلعة',
+    bonColQty: 'الكمية',
+    bonColUnitPrice: 'س. الوحدة',
+    bonColSubtotal: 'المجموع',
+    bonSignSupplier: 'توقيع المورد',
+    bonSignShop: 'توقيع المتجر والختم',
+    bonStatusUpdated: 'تم تحديث حالة الوصل.',
     tabAccounts: 'الحسابات',
     accountsTitle: 'الحسابات والملفات الشخصية',
     accountsHelp: 'أنشئ حسابات لأمناء الصندوق وتابع ساعات العمل وسجل الدخول والخروج.',
@@ -386,8 +505,21 @@ const translations = {
     cashierNameLabel: 'اسم أمين الصندوق',
     workedTimeLabel: 'ساعات العمل',
     debtsGrantedToday: 'الديون الممنوحة اليوم',
-    printFicheBtn: 'طباعة البطاقة التقنية',
+    printFicheBtn: 'طباعة التقرير بصيغة A4',
     todayTicketsLabel: 'فواتير اليوم',
+    zAccountingSummaryTitle: 'الملخص المحاسبي للصندوق',
+    zColDesignation: 'البيان',
+    zColAmount: 'المبلغ',
+    zSignCashier: 'توقيع أمين الصندوق',
+    zSignManager: 'توقيع المدير والختم',
+    zColCashier: 'أمين الصندوق',
+    zColTickets: 'الفواتير',
+    zColSales: 'المبيعات',
+    zColCredits: 'الديون',
+    zColDuration: 'المدة',
+    zColTimeIn: 'الدخول',
+    zColTimeOut: 'الخروج',
+    zFooterCertified: 'وثيقة محاسبية صادرة عن نظام صندوق المتجر — تقرير الإغلاق اليومي الرسمي',
     workTimerLabel: 'عداد وقت العمل',
     profileGateEyebrow: 'جلسة أمين الصندوق',
     selectProfileTitle: 'اختر حسابك',
@@ -412,11 +544,27 @@ const translations = {
     loginHistoryTitle: 'سجل أوقات الدخول والخروج',
     posHeroTotal: 'المبلغ الإجمالي', posHeroReceived: 'المبلغ المستلم', posHeroChange: 'الباقي للزبون',
     posRemainingDue: 'المبلغ المتبقي', underpaidHint: 'المبلغ غير كافٍ',
-    posLayoutToggle: 'تغيير مظهر الصندوق',
-    posLayoutSwitch: 'مظهر الصندوق',
-    layout1Option: '1 — قياسي', layout2Option: '2 — مبالغ كبيرة', layout3Option: '3 — محترف مضغوط',
+    posLayoutToggle: 'تغيير واجهة الصندوق',
+    posLayoutBtnLabel: 'تغيير',
+    posLayoutMenuEyebrow: 'الصندوق والسلة',
+    posLayoutCycleBtn: 'التالي',
+    posLayoutSwitch: 'الواجهة',
+    layout2Short: 'افتراضي',
+    layout1Short: 'بانورامي',
+    layout3Short: 'ليلي',
+    layout4Short: 'سريع',
+    layout2Name: 'الواجهة الكلاسيكية (افتراضي)',
+    layout2Desc: 'المنتجات على اليسار والسلة القياسية على اليمين.',
+    layout1Name: 'المنضدة البانورامية',
+    layout1Desc: 'شريط مبالغ عريض بالأعلى وسلة مريحة باليسار.',
+    layout3Name: 'الوضع الليلي الاحترافي',
+    layout3Desc: 'واجهة داكنة متكاملة ومريحة للعين.',
+    layout4Name: 'البيع السريع (قائمة)',
+    layout4Desc: 'قائمة منتجات مضغوطة وتحصيل فوري.',
+    posLayoutSwitched: 'واجهة الصندوق :',
+    layout1Option: '1 — بانورامي', layout2Option: '2 — قياسي (افتراضي)', layout3Option: '3 — ليلي احترافي', layout4Option: '4 — بيع سريع',
     refundBtnShort: 'استرجاع',
-    posLayoutTitle: 'مظهر شاشة الصندوق',
+    posLayoutTitle: 'واجهات شاشة الصندوق',
     posLayoutHelp: 'اختر التخطيط المفضل للشاشة. يتم حفظ هذا الإعداد وتطبيقه تلقائياً عند تسجيل الدخول.',
     qtyMultiply: 'أدخل الكمية', qtyMultiplyConfirm: 'موافق',
     duplicateBarcodeTitle: 'الرمز الشريطي مستخدم مسبقاً',
@@ -427,12 +575,42 @@ const translations = {
     refundSearchPlaceholder: 'ابحث برقم الفاتورة، المنتج، العميل أو المبلغ…',
     refundBarcodePlaceholder: 'امسح الرمز الشريطي للمنتج المُرتجع…',
     refundEmpty: 'لا توجد عمليات بيع للعرض.', refundScanHint: 'امسح رمز شريطي للعثور على المبيعات المتعلقة به.',
-    refundBtn: 'استرداد', exchangeBtn: 'تبديل', refundReasonPlaceholder: 'السبب (اختياري)',
+    refundBtn: 'استرداد كامل الفاتورة', exchangeBtn: 'تبديل', refundReasonPlaceholder: 'السبب (اختياري)',
     refundConfirmTitle: 'تأكيد الاسترجاع',
-    refundConfirmMessage: 'هل تؤكد استرداد هذه العملية ؟ سيتم إرجاع الكميات إلى المخزون.',
+    refundConfirmMessage: 'هل تؤكد استرداد المنتجات المتبقية في هذه الفاتورة ؟ سيتم تحديث المخزون وإجمالي الصندوق.',
     exchangeConfirmMessage: 'هل تؤكد تبديل هذه العملية ؟',
-    refundSuccess: 'تم استرداد العملية بنجاح.', exchangeSuccess: 'تم تسجيل التبديل بنجاح.',
-    refundedBadge: 'مُسترجع', exchangeBadge: 'مُبدَّل', refundAlready: 'هذه العملية مسترجعة مسبقاً.'
+    returnItemBtn: 'استرجاع',
+    returnItemConfirmMessage: 'هل تؤكد استرجاع هذا المنتج ؟ سيتم إرجاعه للمخزون وخصم المبلغ من الصندوق.',
+    refundSuccess: 'تم تسجيل الاسترجاع وخصمه من الصندوق بنجاح.', exchangeSuccess: 'تم تسجيل التبديل بنجاح.',
+    refundedBadge: 'مُسترجع', partialRefundBadge: 'استرجاع جزئي', exchangeBadge: 'مُبدَّل', refundAlready: 'هذه العملية مسترجعة بالكامل مسبقاً.',
+    returnedLabel: 'مُرتجع', soldLabel: 'مُباع', returnableLabel: 'قابل للإرجاع',
+    netTotalLabel: 'الصافي المحصل', refundedAmountLabel: 'مخصوم (مُسترجع)',
+    scanSummaryTitle: 'تتبع المنتج الممسوح',
+    zRefundsDeductedLabel: 'المرتجعات والاستردادات المخصومة',
+    historyNav: 'سجل المبيعات',
+    historyRefundEyebrow: 'الصندوق والاسترجاع',
+    historyRefundTitle: 'سجل المبيعات والاسترجاع',
+    historyRefundHelp: 'تصفح مبيعاتك، امسح المنتج المُرتجع للاسترجاع وتابع الرصيد الصافي.',
+    scopeMySales: 'مبيعاتي',
+    scopeAllSales: 'كل المتجر',
+    cashierNetBalanceLabel: 'الرصيد الصافي في الصندوق',
+    itemsSoldLabel: 'السلع المباعة',
+    refundsOnly: 'التي بها استرجاع',
+    salesListTab: 'المبيعات والاسترجاع',
+    refundedListTab: 'المنتجات المُسترجعة',
+    noRefundedProducts: 'لا توجد منتجات مُسترجعة حالياً.',
+    zColRefunds: 'المرتجعات',
+    zRefundDetailsTitle: 'سجل المرتجعات والاستردادات اليومية',
+    zColTime: 'الساعة',
+    zColReturnedItems: 'المنتج المُرتجع',
+    zColTicketRef: 'الفاتورة',
+    bonsTotalCountLabel: 'إجمالي الوصولات',
+    bonsMonthCountLabel: 'هذا الشهر',
+    bonsTotalAmountLabel: 'المبلغ الإجمالي',
+    bonsFormSub: 'تسجيل سريع لوصل طلب أو تسليم',
+    editBonTitle: 'تعديل الوصل',
+    bonDefaultTitle: 'وصل بدون رقم',
+    bonByLabel: 'بواسطة'
   }
 };
 
@@ -659,44 +837,82 @@ function notice(message) {
   window.setTimeout(() => toast.classList.remove('show'), 2600);
 }
 
-// ═══════════ Gestion des 3 mises en page de la caisse (bouton cyclique) ═══════════
+// ═══════════ Gestion des 4 interfaces de la caisse (layout2 = défaut préservé) ═══════════
+const POS_LAYOUTS = ['layout2', 'layout1', 'layout3', 'layout4'];
+
 function getActiveLayout() {
-  return (activeAccount && activeAccount.posLayout) || data.posLayout || 'layout1';
+  const raw = (activeAccount && activeAccount.posLayout) || data.posLayout || 'layout2';
+  return POS_LAYOUTS.includes(raw) ? raw : 'layout2';
+}
+
+function getLayoutDisplayName(layout) {
+  const keyMap = {
+    layout2: 'layout2Short',
+    layout1: 'layout1Short',
+    layout3: 'layout3Short',
+    layout4: 'layout4Short'
+  };
+  return t(keyMap[layout] || 'layout2Short');
 }
 
 function applyPosLayout(layout) {
-  const allowed = ['layout1', 'layout2', 'layout3'];
-  const chosen = allowed.includes(layout) ? layout : 'layout1';
+  const chosen = POS_LAYOUTS.includes(layout) ? layout : 'layout2';
   const pos = $('pos');
   if (pos) {
-    pos.classList.remove('pos-layout-1', 'pos-layout-2', 'pos-layout-3');
+    pos.classList.remove('pos-layout-1', 'pos-layout-2', 'pos-layout-3', 'pos-layout-4');
     pos.classList.add(`pos-layout-${chosen.slice(-1)}`);
   }
-  // Met à jour l'icône du bouton selon la variation active
-  const icon = document.querySelector('.layout-toggle-icon');
-  if (icon) {
-    icon.textContent = chosen === 'layout1' ? '▦' : chosen === 'layout2' ? '▤' : '▥';
-  }
+  document.body.classList.toggle('pos-theme-dark', chosen === 'layout3');
+  const activeNameEl = $('pos-layout-active-name');
+  if (activeNameEl) activeNameEl.textContent = getLayoutDisplayName(chosen);
+
   const btn = $('pos-layout-toggle');
-  if (btn) btn.classList.toggle('is-pro', chosen === 'layout3');
+  if (btn) {
+    btn.classList.toggle('is-custom-layout', chosen !== 'layout2');
+    btn.classList.toggle('is-pro', chosen === 'layout3');
+    btn.dataset.activeLayout = chosen;
+  }
+
+  document.querySelectorAll('#pos-layout-menu .pos-layout-card').forEach(card => {
+    const isMatch = card.dataset.layout === chosen;
+    card.classList.toggle('active', isMatch);
+    card.setAttribute('aria-checked', isMatch ? 'true' : 'false');
+  });
 }
 
-async function setPosLayout(layout) {
-  const allowed = ['layout1', 'layout2', 'layout3'];
-  const chosen = allowed.includes(layout) ? layout : 'layout1';
+function togglePosLayoutMenu(forceState) {
+  const menu = $('pos-layout-menu');
+  const btn = $('pos-layout-toggle');
+  if (!menu || !btn) return;
+  const shouldOpen = typeof forceState === 'boolean' ? forceState : menu.hidden;
+  menu.hidden = !shouldOpen;
+  btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+  btn.classList.toggle('menu-open', shouldOpen);
+}
+
+async function setPosLayout(layout, { navigateToPos = false, showNotice = false } = {}) {
+  const chosen = POS_LAYOUTS.includes(layout) ? layout : 'layout2';
   data.posLayout = chosen;
   if (activeAccount) activeAccount.posLayout = chosen;
   applyPosLayout(chosen);
+  if (navigateToPos && !$('pos')?.classList.contains('active')) {
+    activateTab('pos');
+  }
+  if (showNotice) {
+    const fullKey = `${chosen}Name`;
+    notice(`${t('posLayoutSwitched')} ${t(fullKey)}`);
+  }
   try {
     await window.boutique.setPosLayout(chosen, activeAccount ? activeAccount.id : '');
   } catch {}
 }
 
-// Cycle entre layout1 → layout2 → layout3 → layout1
+// Cycle entre les 4 interfaces : layout2 (défaut) → layout1 → layout3 → layout4 → layout2
 function cyclePosLayout() {
   const current = getActiveLayout();
-  const next = current === 'layout1' ? 'layout2' : current === 'layout2' ? 'layout3' : 'layout1';
-  setPosLayout(next);
+  const idx = POS_LAYOUTS.indexOf(current);
+  const next = POS_LAYOUTS[(idx + 1) % POS_LAYOUTS.length];
+  setPosLayout(next, { navigateToPos: true, showNotice: true });
 }
 
 function updatePayButtonLabel() {
@@ -717,6 +933,7 @@ function applyLanguage() {
   document.querySelectorAll('[data-i18n-placeholder]').forEach(node => node.placeholder = t(node.dataset.i18nPlaceholder));
   document.querySelectorAll('[data-i18n-title]').forEach(node => node.title = t(node.dataset.i18nTitle));
   updatePayButtonLabel();
+  applyPosLayout(getActiveLayout());
   document.querySelectorAll('[data-period]').forEach(node => {
     node.textContent = ({
       fr: { day: 'Jour', week: 'Semaine', month: 'Mois', year: 'Année' },
@@ -735,13 +952,37 @@ function applyLanguage() {
   updateTopbarStatus();
 }
 
+let historyScope = 'mine';
+let historySubView = 'sales';
+
+function setHistorySubView(view) {
+  historySubView = view === 'refunded' ? 'refunded' : 'sales';
+  document.querySelectorAll('#history-subtabs .history-subtab').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.hview === historySubView);
+  });
+  const salesEl = $('sales');
+  const refundedEl = $('refunded-products-list');
+  if (salesEl) salesEl.hidden = historySubView !== 'sales';
+  if (refundedEl) refundedEl.hidden = historySubView !== 'refunded';
+}
+
 function activateTab(id) {
+  if (id === 'refund') id = 'history';
   document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === id));
   document.querySelectorAll('.nav-tab').forEach(button => button.classList.toggle('active', button.dataset.tab === id));
   document.body.classList.toggle('pos-active', id === 'pos');
   if (id === 'pos') $('barcode').focus();
   if (id === 'bons') renderBons();
-  if (id === 'refund') renderRefund();
+  if (id === 'history') {
+    renderHistory();
+    requestAnimationFrame(() => {
+      const scanInput = $('history-barcode');
+      if (scanInput) {
+        scanInput.focus();
+        scanInput.select();
+      }
+    });
+  }
   if (id !== 'settings') adminSession = '';
 }
 
@@ -1109,21 +1350,193 @@ function isoDateKey(date) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 }
 
+function getSaleRefundedTotal(sale) {
+  if (!sale) return 0;
+  const total = Number(sale.total) || 0;
+  if (sale.status === 'refunded') return total;
+  return Math.min(total, Math.max(0, Number(sale.refundedTotal) || 0));
+}
+
+function getEffectiveSaleTotal(sale) {
+  if (!sale) return 0;
+  const total = Number(sale.total) || 0;
+  if (sale.status === 'refunded') return 0;
+  return Math.max(0, total - getSaleRefundedTotal(sale));
+}
+
+function getItemReturnedQty(sale, item) {
+  const qty = Number(item?.quantity) || 0;
+  if (sale?.status === 'refunded') return qty;
+  return Math.min(qty, Math.max(0, Number(item?.refundedQty) || 0));
+}
+
+function getPriorDayCashRefundsForToday(accountId = '') {
+  const todayKey = localDayKey(new Date());
+  let deducted = 0;
+  for (const sale of (data.history || [])) {
+    if (accountId && sale.cashierId !== accountId) continue;
+    const saleDt = dateVente(sale);
+    const sameDay = !Number.isNaN(saleDt.getTime()) && localDayKey(saleDt) === todayKey;
+    if (sameDay || sale.paymentMethod === 'debt') continue;
+    const events = Array.isArray(sale.refunds) && sale.refunds.length
+      ? sale.refunds
+      : (sale.status === 'refunded' && sale.refund ? [{ ...sale.refund, amount: Number(sale.total) || 0 }] : []);
+    for (const ev of events) {
+      if (!ev?.timestamp) continue;
+      const evDt = new Date(ev.timestamp);
+      if (!Number.isNaN(evDt.getTime()) && localDayKey(evDt) === todayKey) {
+        deducted += Number(ev.amount) || 0;
+      }
+    }
+  }
+  return deducted;
+}
+
+function formatDateTimeShort(isoOrStr) {
+  if (!isoOrStr) return '';
+  const d = new Date(isoOrStr);
+  if (Number.isNaN(d.getTime())) return String(isoOrStr);
+  const loc = language === 'ar' ? 'ar-DZ' : 'fr-FR';
+  return d.toLocaleString(loc, { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+}
+
+function itemMatchesScannedCode(item, barcodeLower, catalogProduct = null) {
+  if (!barcodeLower) return false;
+  if (productMatchesCode(item, barcodeLower)) return true;
+  if (String(item?.barcode || '').toLocaleLowerCase() === barcodeLower) return true;
+  if (catalogProduct && productMatchesCode(catalogProduct, String(item?.barcode || '').toLocaleLowerCase())) return true;
+  return false;
+}
+
+function localDayKey(date) {
+  return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+}
+
+function makeRefundArrowSvg() {
+  const span = document.createElement('span');
+  span.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>';
+  return span.firstElementChild;
+}
+
+function makeExchangeSvg() {
+  const span = document.createElement('span');
+  span.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>';
+  return span.firstElementChild;
+}
+
+async function executeRefundAndSync(payload, successMsg) {
+  await window.boutique.refundSale(payload);
+  await refreshData();
+  renderHistory();
+  renderTodayTotal();
+  renderProducts();
+  renderProductList();
+  renderReport();
+  window.renderAuditHistory?.();
+  notice(successMsg);
+}
+
+function extractRefundedEntries(sales, barcodeLower = '', catalogProduct = null) {
+  const entries = [];
+  for (const sale of sales) {
+    const events = Array.isArray(sale.refunds) && sale.refunds.length ? sale.refunds : null;
+    if (events) {
+      for (const ev of events) {
+        const evItems = Array.isArray(ev.items) ? ev.items : [];
+        for (const evItem of evItems) {
+          if (barcodeLower && !itemMatchesScannedCode(evItem, barcodeLower, catalogProduct)) continue;
+          const qty = Number(evItem.quantity) || 0;
+          if (qty <= 0) continue;
+          const amount = Number(evItem.amount) || (Number(evItem.price) || 0) * qty;
+          entries.push({
+            saleId: sale.id,
+            soldAt: sale.createdAt || sale.date,
+            soldAtLabel: saleDate(sale),
+            returnedAt: ev.timestamp || '',
+            mode: ev.mode || 'refund',
+            reason: ev.reason || '',
+            soldCashier: sale.cashierName || '',
+            refundCashier: ev.cashierName || sale.cashierName || '',
+            name: evItem.name || evItem.barcode || '—',
+            barcode: evItem.barcode || '',
+            quantity: qty,
+            amount
+          });
+        }
+      }
+    } else if (sale.status === 'refunded' || sale.status === 'partial_refund') {
+      for (const item of (sale.items || [])) {
+        const retQty = getItemReturnedQty(sale, item);
+        if (retQty <= 0) continue;
+        if (barcodeLower && !itemMatchesScannedCode(item, barcodeLower, catalogProduct)) continue;
+        entries.push({
+          saleId: sale.id,
+          soldAt: sale.createdAt || sale.date,
+          soldAtLabel: saleDate(sale),
+          returnedAt: item.lastRefundAt || sale.refund?.timestamp || '',
+          mode: sale.refund?.mode || 'refund',
+          reason: sale.refund?.reason || '',
+          soldCashier: sale.cashierName || '',
+          refundCashier: sale.refund?.cashierName || sale.cashierName || '',
+          name: item.name || item.barcode || '—',
+          barcode: item.barcode || '',
+          quantity: retQty,
+          amount: (Number(item.price) || 0) * retQty
+        });
+      }
+    }
+  }
+  entries.sort((a, b) => new Date(b.returnedAt || 0).getTime() - new Date(a.returnedAt || 0).getTime());
+  return entries;
+}
+
 function renderHistory() {
   const target = $('sales');
+  const refundedTarget = $('refunded-products-list');
   if (!target) return;
   target.replaceChildren();
+  if (refundedTarget) refundedTarget.replaceChildren();
+
+  // Portée caissier connecté vs toute la boutique
+  const scopeSwitch = $('history-scope-switch');
+  const effectiveScope = activeAccount ? historyScope : 'all';
+  if (scopeSwitch) {
+    scopeSwitch.hidden = !activeAccount;
+    const mineBtn = $('scope-mine-btn');
+    const allBtn = $('scope-all-btn');
+    if (mineBtn) mineBtn.classList.toggle('active', effectiveScope === 'mine');
+    if (allBtn) allBtn.classList.toggle('active', effectiveScope === 'all');
+  }
+  if ($('scope-mine-label')) {
+    $('scope-mine-label').textContent = activeAccount ? activeAccount.firstName : t('scopeMySales');
+  }
+  if ($('history-cashier-badge')) {
+    $('history-cashier-badge').textContent = (activeAccount && effectiveScope === 'mine')
+      ? `${activeAccount.firstName} ${activeAccount.lastName}`.trim()
+      : t('allCashiers');
+  }
+
+  const rawBarcode = ($('history-barcode')?.value || '').trim();
+  const clearBtn = $('history-barcode-clear');
+  if (clearBtn) clearBtn.hidden = !rawBarcode;
+  const barcode = normalizeBarcodeInput(rawBarcode).toLowerCase();
+  const catalogProduct = barcode ? data.products.find(p => productMatchesCode(p, barcode)) : null;
 
   const search = $('history-search')?.value.trim().toLowerCase() || '';
   const typeFilter = $('history-type-filter')?.value || 'all';
   const dateFilter = $('history-date')?.value || '';
+
+  const scopedSales = (data.history || [])
+    .filter(s => !(activeAccount && effectiveScope === 'mine' && s.cashierId !== activeAccount.id))
+    .slice()
+    .sort((a, b) => dateVente(b).getTime() - dateVente(a).getTime());
 
   // Résumé par jour (cliquable pour filtrer un jour précis)
   const dailyBar = $('history-daily-summary');
   if (dailyBar) {
     dailyBar.replaceChildren();
     const byDay = new Map();
-    for (const s of data.history) {
+    for (const s of scopedSales) {
       const d = dateVente(s);
       if (Number.isNaN(d.getTime())) continue;
       const key = isoDateKey(d);
@@ -1133,15 +1546,16 @@ function renderHistory() {
         count: 0,
         total: 0
       };
-      entry.count++;
-      entry.total += Number(s.total || 0);
+      if (s.status !== 'refunded') entry.count++;
+      entry.total += getEffectiveSaleTotal(s);
       byDay.set(key, entry);
     }
     if (byDay.size > 0) {
+      const activeTotalTickets = scopedSales.filter(s => s.status !== 'refunded').length;
       const allBtn = document.createElement('button');
       allBtn.type = 'button';
       allBtn.className = `daily-pill${!dateFilter ? ' active' : ''}`;
-      allBtn.append(txt('small', t('allDays')), txt('strong', `${data.history.length} ${data.history.length > 1 ? t('ticketPlural') : t('ticketSingular')}`));
+      allBtn.append(txt('small', t('allDays')), txt('strong', `${activeTotalTickets} ${activeTotalTickets > 1 ? t('ticketPlural') : t('ticketSingular')}`));
       allBtn.addEventListener('click', () => {
         if ($('history-date')) $('history-date').value = '';
         renderHistory();
@@ -1165,219 +1579,387 @@ function renderHistory() {
     }
   }
 
-  const filtered = data.history.filter(sale => {
+  const filtered = scopedSales.filter(sale => {
     if (typeFilter === 'cash' && sale.paymentMethod === 'debt') return false;
     if (typeFilter === 'debt' && sale.paymentMethod !== 'debt') return false;
+    if (typeFilter === 'refunded' && getSaleRefundedTotal(sale) <= 0) return false;
 
     if (dateFilter) {
       const d = dateVente(sale);
       if (Number.isNaN(d.getTime()) || isoDateKey(d) !== dateFilter) return false;
     }
 
-    if (search) {
-      const matchId = String(sale.id || '').toLowerCase().includes(search);
-      const matchClient = String(sale.clientName || '').toLowerCase().includes(search);
-      const matchAmount = String(sale.total || '').includes(search);
-      const matchItems = Array.isArray(sale.items) && sale.items.some(i => String(i.name || '').toLowerCase().includes(search));
-      if (!matchId && !matchClient && !matchAmount && !matchItems) return false;
-    }
-    return true;
-  });
-
-  const statSource = dateFilter || search || typeFilter !== 'all' ? filtered : data.history;
-  const totalSalesCount = statSource.length;
-  const totalRevenue = statSource.reduce((sum, s) => sum + Number(s.total || 0), 0);
-  const totalCash = statSource.filter(s => s.paymentMethod !== 'debt').reduce((sum, s) => sum + Number(s.total || 0), 0);
-  const totalDebt = statSource.filter(s => s.paymentMethod === 'debt').reduce((sum, s) => sum + Number(s.total || 0), 0);
-
-  if ($('history-stat-count')) $('history-stat-count').textContent = String(totalSalesCount);
-  if ($('history-stat-revenue')) $('history-stat-revenue').textContent = money(totalRevenue);
-  if ($('history-stat-cash')) $('history-stat-cash').textContent = money(totalCash);
-  if ($('history-stat-debt')) $('history-stat-debt').textContent = money(totalDebt);
-
-  if (!filtered.length) {
-    target.append(txt('p', data.history.length ? t('noMatchingSales') : t('emptySales'), 'empty-state'));
-    return;
-  }
-
-  for (const sale of filtered) {
-    const row = document.createElement('article');
-    row.className = 'sale-record';
-    const head = document.createElement('div');
-    head.className = 'sale-record-heading';
-    head.append(txt('strong', `${t('receiptId')} ${sale.id}`), txt('time', saleDate(sale)));
-
-    const lines = document.createElement('div');
-    lines.className = 'sale-items';
-    for (const item of sale.items) {
-      lines.append(txt('span', `${item.name} × ${item.quantity} — ${money(item.price * item.quantity)}`));
-    }
-
-    const totals = document.createElement('div');
-    totals.className = 'sale-totals';
-    totals.append(txt('span', `${t('totalDue')}: ${money(sale.total)}`));
-    if (sale.paymentMethod === 'debt') {
-      totals.append(txt('span', `${t('debtCorsi')} · ${sale.clientName || t('client')}`, 'badge-debt'));
-    } else {
-      totals.append(txt('span', `${t('amountReceived')}: ${money(sale.received)}`), txt('span', `${t('changeDue')}: ${money(sale.change)}`));
-    }
-
-    const print = txt('button', t('reprint'));
-    print.type = 'button';
-    print.addEventListener('click', () => printReceipt(sale));
-
-    row.append(head, lines, totals, print);
-    target.append(row);
-  }
-}
-
-function localDayKey(date) {
-  return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
-}
-
-// ═══════════ Module Remboursements / Échanges ═══════════
-function renderRefund() {
-  const target = $('refund-sales');
-  if (!target) return;
-  target.replaceChildren();
-
-  const search = ($('refund-search')?.value || '').trim().toLowerCase();
-  const barcode = normalizeBarcodeInput($('refund-barcode')?.value || '').toLowerCase();
-
-  const sales = (data.history || []).slice().sort((a, b) => {
-    const da = dateVente(a).getTime();
-    const db = dateVente(b).getTime();
-    return db - da;
-  });
-
-  if (!sales.length) {
-    target.append(txt('p', t('emptySales'), 'empty-state'));
-    return;
-  }
-
-  const filtered = sales.filter(sale => {
     if (barcode) {
-      const hasProduct = Array.isArray(sale.items) && sale.items.some(i =>
-        productMatchesCode(i, barcode) ||
-        String(i.barcode || '').toLowerCase() === barcode ||
-        (Array.isArray(i.barcodes) && i.barcodes.some(b => String(b).toLowerCase() === barcode))
-      );
+      const hasProduct = Array.isArray(sale.items) && sale.items.some(i => itemMatchesScannedCode(i, barcode, catalogProduct));
       if (!hasProduct) return false;
     }
+
     if (search) {
       const matchId = String(sale.id || '').toLowerCase().includes(search);
       const matchClient = String(sale.clientName || '').toLowerCase().includes(search);
+      const matchCashier = String(sale.cashierName || '').toLowerCase().includes(search);
       const matchAmount = String(sale.total || '').includes(search);
       const matchItems = Array.isArray(sale.items) && sale.items.some(i => String(i.name || '').toLowerCase().includes(search));
-      if (!matchId && !matchClient && !matchAmount && !matchItems) return false;
+      if (!matchId && !matchClient && !matchCashier && !matchAmount && !matchItems) return false;
     }
     return true;
   });
 
+  const isFiltered = Boolean(dateFilter || search || barcode || typeFilter !== 'all');
+  const statSource = isFiltered ? filtered : scopedSales;
+  const totalSalesCount = statSource.filter(s => s.status !== 'refunded').length;
+  const totalItemsSold = statSource.reduce((sum, s) => {
+    return sum + (Array.isArray(s.items)
+      ? s.items.reduce((q, it) => q + Math.max(0, (Number(it.quantity) || 0) - getItemReturnedQty(s, it)), 0)
+      : 0);
+  }, 0);
+  const totalRevenue = statSource.reduce((sum, s) => sum + getEffectiveSaleTotal(s), 0);
+  let totalCash = statSource.filter(s => s.paymentMethod !== 'debt').reduce((sum, s) => sum + getEffectiveSaleTotal(s), 0);
+  if (!isFiltered) {
+    totalCash -= getPriorDayCashRefundsForToday(effectiveScope === 'mine' && activeAccount ? activeAccount.id : '');
+  }
+  const totalDebt = statSource.filter(s => s.paymentMethod === 'debt').reduce((sum, s) => sum + getEffectiveSaleTotal(s), 0);
+  const totalRefundedAmt = statSource.reduce((sum, s) => sum + getSaleRefundedTotal(s), 0);
+
+  if ($('history-solde-net')) $('history-solde-net').textContent = money(totalCash);
+  if ($('history-stat-cash')) $('history-stat-cash').textContent = money(totalCash);
+  if ($('history-stat-refunded-amt')) $('history-stat-refunded-amt').textContent = totalRefundedAmt > 0 ? `-${money(totalRefundedAmt)}` : money(0);
+  if ($('history-stat-count')) $('history-stat-count').textContent = String(totalSalesCount);
+  if ($('history-stat-items')) $('history-stat-items').textContent = String(totalItemsSold);
+  if ($('history-stat-revenue')) $('history-stat-revenue').textContent = money(totalRevenue);
+  if ($('history-stat-debt')) $('history-stat-debt').textContent = money(totalDebt);
+
+  // Sous-onglet 2 : Liste des produits remboursés
+  const refundedEntries = extractRefundedEntries(filtered, barcode, catalogProduct);
+  if ($('history-count-sales')) $('history-count-sales').textContent = String(filtered.length);
+  if ($('history-count-refunded')) $('history-count-refunded').textContent = String(refundedEntries.length);
+
+  if (refundedTarget) {
+    if (!refundedEntries.length) {
+      refundedTarget.append(txt('p', t('noRefundedProducts'), 'empty-state'));
+    } else {
+      for (const entry of refundedEntries) {
+        const card = document.createElement('article');
+        card.className = 'refunded-ledger-card';
+
+        const left = document.createElement('div');
+        left.className = 'refunded-ledger-main';
+        const titleRow = document.createElement('div');
+        titleRow.className = 'refunded-ledger-title';
+        titleRow.append(
+          txt('strong', `${entry.name} × ${entry.quantity}`),
+          txt('span', entry.mode === 'exchange' ? t('exchangeBadge') : t('refundedBadge'), 'refund-badge')
+        );
+        if (entry.barcode) {
+          titleRow.append(txt('span', entry.barcode, 'refunded-ledger-barcode'));
+        }
+        left.append(titleRow);
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'refunded-ledger-meta';
+        metaRow.append(txt('span', `${t('receiptId')} ${entry.saleId} · ${t('soldLabel')}: ${entry.soldAtLabel}`));
+        if (entry.returnedAt) {
+          metaRow.append(txt('span', `${t('returnedLabel')}: ${formatDateTimeShort(entry.returnedAt)}`, 'refunded-ledger-time'));
+        }
+        if (entry.refundCashier) {
+          metaRow.append(txt('span', `${t('cashierNameLabel')}: ${entry.refundCashier}`, 'refund-cashier-tag'));
+        }
+        if (entry.reason) {
+          metaRow.append(txt('span', entry.reason, 'refunded-ledger-reason'));
+        }
+        left.append(metaRow);
+
+        const right = document.createElement('div');
+        right.className = 'refunded-ledger-amount';
+        right.append(txt('strong', `-${money(entry.amount)}`));
+
+        card.append(left, right);
+        refundedTarget.append(card);
+      }
+    }
+  }
+
+  // Sous-onglet 1 : Ventes & Remboursements interactifs
   if (!filtered.length) {
-    target.append(txt('p', barcode ? t('refundScanHint') : t('refundEmpty'), 'empty-state'));
+    const emptyMsg = barcode
+      ? `${t('refundScanHint')} (${catalogProduct ? catalogProduct.name : rawBarcode})`
+      : (scopedSales.length ? t('noMatchingSales') : t('emptySales'));
+    target.append(txt('p', emptyMsg, 'empty-state'));
     return;
+  }
+
+  // Bannière récapitulative dès qu'un code-barres est scanné (heure de vente + statut déjà rendu)
+  if (barcode) {
+    let totalSold = 0;
+    let totalReturned = 0;
+    let detectedName = catalogProduct?.name || '';
+    const timelineEntries = [];
+
+    for (const sale of filtered) {
+      for (const item of (sale.items || [])) {
+        if (!itemMatchesScannedCode(item, barcode, catalogProduct)) continue;
+        if (!detectedName) detectedName = item.name || item.barcode;
+        const qty = Number(item.quantity) || 0;
+        const retQty = getItemReturnedQty(sale, item);
+        totalSold += qty;
+        totalReturned += retQty;
+        const lastRetTime = item.lastRefundAt || sale.refund?.timestamp || '';
+        timelineEntries.push({
+          saleId: sale.id,
+          soldAt: saleDate(sale),
+          cashier: sale.cashierName || '',
+          qty,
+          retQty,
+          remQty: Math.max(0, qty - retQty),
+          lastRetTime: lastRetTime ? formatDateTimeShort(lastRetTime) : ''
+        });
+      }
+    }
+
+    const totalReturnable = Math.max(0, totalSold - totalReturned);
+    const summary = document.createElement('div');
+    summary.className = 'refund-scan-summary';
+
+    const head = document.createElement('div');
+    head.className = 'refund-scan-head';
+
+    const titleWrap = document.createElement('div');
+    titleWrap.className = 'refund-scan-title';
+    const iconBox = document.createElement('span');
+    iconBox.className = 'refund-scan-badge-icon';
+    iconBox.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5v14"/><path d="M8 5v14"/><path d="M12 5v14"/><path d="M17 5v14"/><path d="M21 5v14"/></svg>';
+    const titleMeta = document.createElement('div');
+    titleMeta.append(
+      txt('strong', detectedName || rawBarcode),
+      txt('small', `${t('scanSummaryTitle')} · ${catalogProduct?.barcode || rawBarcode}`)
+    );
+    titleWrap.append(iconBox, titleMeta);
+
+    const kpis = document.createElement('div');
+    kpis.className = 'refund-scan-kpis';
+    kpis.append(
+      txt('span', `${t('soldLabel')}: ${totalSold}`, 'refund-kpi-pill'),
+      txt('span', `${t('returnedLabel')}: ${totalReturned}`, 'refund-kpi-pill kpi-returned'),
+      txt('span', `${t('returnableLabel')}: ${totalReturnable}`, 'refund-kpi-pill kpi-returnable')
+    );
+
+    head.append(titleWrap, kpis);
+    summary.append(head);
+
+    if (timelineEntries.length) {
+      const timeline = document.createElement('div');
+      timeline.className = 'refund-scan-timeline';
+      for (const entry of timelineEntries.slice(0, 6)) {
+        const line = document.createElement('div');
+        line.className = 'refund-timeline-row';
+        const cashierPart = entry.cashier ? ` · ${entry.cashier}` : '';
+        const leftText = `${t('receiptId')} ${entry.saleId} · ${t('soldLabel')} ${entry.qty}× (${entry.soldAt})${cashierPart}`;
+        const stateText = entry.remQty === 0
+          ? `${t('returnedLabel')}${entry.lastRetTime ? ` · ${entry.lastRetTime}` : ''}`
+          : entry.retQty > 0
+            ? `${t('returnedLabel')} ${entry.retQty}/${entry.qty}${entry.lastRetTime ? ` (${entry.lastRetTime})` : ''} · ${entry.remQty} ${t('returnableLabel')}`
+            : `${t('returnableLabel')} (${entry.remQty}×)`;
+        line.append(
+          txt('span', leftText),
+          txt('span', stateText, `refund-timeline-state ${entry.remQty === 0 ? 'is-returned' : 'is-available'}`)
+        );
+        timeline.append(line);
+      }
+      summary.append(timeline);
+    }
+
+    target.append(summary);
   }
 
   for (const sale of filtered) {
     const row = document.createElement('article');
-    const isRefunded = sale.status === 'refunded';
+    const isFullRefund = sale.status === 'refunded';
+    const isPartialRefund = sale.status === 'partial_refund';
     const refundMode = sale.refund?.mode || '';
-    row.className = `sale-record refund-record${isRefunded ? ' refunded' : ''}${barcode ? ' highlight-scan' : ''}`;
+    const refundedAmt = getSaleRefundedTotal(sale);
+    const netAmt = getEffectiveSaleTotal(sale);
+
+    row.className = `sale-record refund-record${isFullRefund ? ' refunded' : ''}${barcode ? ' highlight-scan' : ''}`;
 
     const head = document.createElement('div');
     head.className = 'sale-record-heading';
-    head.append(txt('strong', `${t('receiptId')} ${sale.id}`), txt('time', saleDate(sale)));
-    if (isRefunded) {
-      const badge = txt('span', refundMode === 'exchange' ? t('exchangeBadge') : t('refundedBadge'), 'refund-badge');
-      head.append(badge);
+    head.append(txt('strong', `${t('receiptId')} ${sale.id}`), txt('time', `${t('soldLabel')} : ${saleDate(sale)}`));
+    if (sale.cashierName) {
+      head.append(txt('span', sale.cashierName, 'refund-cashier-tag'));
+    }
+    if (sale.paymentMethod === 'debt') {
+      head.append(txt('span', `${t('debtCorsi')} · ${sale.clientName || t('client')}`, 'badge-debt'));
+    }
+    if (isFullRefund) {
+      head.append(txt('span', refundMode === 'exchange' ? t('exchangeBadge') : t('refundedBadge'), 'refund-badge'));
+    } else if (isPartialRefund) {
+      head.append(txt('span', t('partialRefundBadge'), 'refund-badge refund-partial-badge'));
     }
     row.append(head);
 
+    const reasonInput = document.createElement('input');
+    reasonInput.type = 'text';
+    reasonInput.className = 'refund-reason-input';
+    reasonInput.placeholder = t('refundReasonPlaceholder');
+
     const lines = document.createElement('div');
     lines.className = 'sale-items';
-    for (const item of (sale.items || [])) {
-      const isMatch = barcode && (
-        productMatchesCode(item, barcode) ||
-        String(item.barcode || '').toLowerCase() === barcode ||
-        (Array.isArray(item.barcodes) && item.barcodes.some(b => String(b).toLowerCase() === barcode))
-      );
-      const line = txt('span', `${item.name} × ${item.quantity} — ${money(item.price * item.quantity)}`);
-      if (isMatch) line.classList.add('scan-match');
-      lines.append(line);
-    }
+    const saleItems = Array.isArray(sale.items) ? sale.items : [];
+    let hasRemainingItems = false;
+
+    saleItems.forEach((item, itemIndex) => {
+      const totalQty = Number(item.quantity) || 0;
+      const retQty = getItemReturnedQty(sale, item);
+      const remQty = Math.max(0, totalQty - retQty);
+      if (remQty > 0) hasRemainingItems = true;
+
+      const isMatch = barcode && itemMatchesScannedCode(item, barcode, catalogProduct);
+      const itemRow = document.createElement('div');
+      itemRow.className = `refund-item-row${isMatch ? ' scan-match' : ''}${remQty === 0 ? ' is-fully-returned' : ''}`;
+
+      const info = document.createElement('div');
+      info.className = 'refund-item-info';
+      info.append(txt('span', `${item.name} × ${totalQty} — ${money((Number(item.price) || 0) * totalQty)}`, 'refund-item-title'));
+
+      const meta = document.createElement('div');
+      meta.className = 'refund-item-meta';
+      meta.append(txt('span', `${money(item.price)} / u`));
+      if (retQty > 0) {
+        const retTime = item.lastRefundAt || sale.refund?.timestamp;
+        const retTimeFmt = retTime ? formatDateTimeShort(retTime) : '';
+        const statusStr = remQty === 0
+          ? `${t('returnedLabel')}${retTimeFmt ? ` · ${retTimeFmt}` : ''}`
+          : `${t('returnedLabel')} ${retQty}/${totalQty}${retTimeFmt ? ` · ${retTimeFmt}` : ''}`;
+        meta.append(txt('span', statusStr, 'refund-item-status-returned'));
+      }
+      info.append(meta);
+      itemRow.append(info);
+
+      if (!isFullRefund && remQty > 0) {
+        const controls = document.createElement('div');
+        controls.className = 'refund-item-controls';
+
+        let qtyInput = null;
+        if (remQty > 1) {
+          const stepper = document.createElement('div');
+          stepper.className = 'refund-qty-stepper';
+
+          const minusBtn = document.createElement('button');
+          minusBtn.type = 'button';
+          minusBtn.className = 'refund-stepper-btn';
+          minusBtn.textContent = '−';
+
+          qtyInput = document.createElement('input');
+          qtyInput.type = 'number';
+          qtyInput.min = '1';
+          qtyInput.max = String(remQty);
+          qtyInput.value = '1';
+          qtyInput.className = 'refund-qty-input';
+          qtyInput.setAttribute('aria-label', t('returnItemBtn'));
+
+          const plusBtn = document.createElement('button');
+          plusBtn.type = 'button';
+          plusBtn.className = 'refund-stepper-btn';
+          plusBtn.textContent = '+';
+
+          const clampQty = val => Math.min(remQty, Math.max(1, Math.floor(Number(val) || 1)));
+          minusBtn.addEventListener('click', () => {
+            qtyInput.value = String(clampQty((Number(qtyInput.value) || 1) - 1));
+          });
+          plusBtn.addEventListener('click', () => {
+            qtyInput.value = String(clampQty((Number(qtyInput.value) || 1) + 1));
+          });
+          qtyInput.addEventListener('change', () => {
+            qtyInput.value = String(clampQty(qtyInput.value));
+          });
+
+          stepper.append(minusBtn, qtyInput, plusBtn);
+          controls.append(stepper);
+        }
+
+        const itemBtn = document.createElement('button');
+        itemBtn.type = 'button';
+        itemBtn.className = 'refund-item-return-btn';
+        itemBtn.append(makeRefundArrowSvg(), txt('span', t('returnItemBtn')));
+        itemBtn.addEventListener('click', async () => {
+          const requestedQty = qtyInput ? Math.min(remQty, Math.max(1, Math.floor(Number(qtyInput.value) || 1))) : 1;
+          const itemAmt = (Number(item.price) || 0) * requestedQty;
+          const ok = await customConfirm(
+            t('refundConfirmTitle'),
+            `${t('returnItemConfirmMessage')}\n\n${item.name} × ${requestedQty} (${money(itemAmt)})`,
+            '↺'
+          );
+          if (!ok) return;
+          try {
+            await executeRefundAndSync({
+              saleId: sale.id,
+              mode: 'refund',
+              reason: reasonInput.value.trim(),
+              cashierId: activeAccount ? activeAccount.id : null,
+              cashierName: activeAccount ? `${activeAccount.firstName} ${activeAccount.lastName}`.trim() : '',
+              items: [{ itemIndex, barcode: item.barcode, quantity: requestedQty }]
+            }, t('refundSuccess'));
+          } catch (err) {
+            notice(err.message || t('refundAlready'));
+          }
+        });
+
+        controls.append(itemBtn);
+        itemRow.append(controls);
+      }
+
+      lines.append(itemRow);
+    });
     row.append(lines);
 
     const totals = document.createElement('div');
     totals.className = 'sale-totals';
     totals.append(txt('span', `${t('totalDue')}: ${money(sale.total)}`));
+    if (refundedAmt > 0) {
+      totals.append(txt('span', `${t('refundedAmountLabel')}: -${money(refundedAmt)}`, 'refund-deducted-total'));
+      totals.append(txt('span', `${t('netTotalLabel')}: ${money(netAmt)}`, 'refund-net-total'));
+    }
     if (sale.paymentMethod !== 'debt') {
-      totals.append(txt('span', `${t('amountReceived')}: ${money(sale.received)}`));
+      totals.append(txt('span', `${t('amountReceived')}: ${money(sale.received)}`), txt('span', `${t('changeDue')}: ${money(sale.change)}`));
     }
     row.append(totals);
 
-    if (!isRefunded) {
-      const actions = document.createElement('div');
-      actions.className = 'refund-actions';
-
-      const reasonInput = document.createElement('input');
-      reasonInput.type = 'text';
-      reasonInput.className = 'refund-reason-input';
-      reasonInput.placeholder = t('refundReasonPlaceholder');
-
-      const refundBtn = txt('button', `↩ ${t('refundBtn')}`, 'refund-btn primary');
-      refundBtn.type = 'button';
-      refundBtn.addEventListener('click', async () => {
-        const ok = await customConfirm(t('refundConfirmTitle'), t('refundConfirmMessage'), '↩');
-        if (!ok) return;
-        try {
-          await window.boutique.refundSale({
-            saleId: sale.id,
-            mode: 'refund',
-            reason: reasonInput.value.trim(),
-            cashierId: activeAccount ? activeAccount.id : null,
-            cashierName: activeAccount ? `${activeAccount.firstName} ${activeAccount.lastName}`.trim() : ''
-          });
-          await refreshData();
-          renderRefund();
-          renderHistory();
-          renderProducts();
-          notice(t('refundSuccess'));
-        } catch (err) {
-          notice(err.message || t('refundAlready'));
-        }
-      });
-
-      const exchangeBtn = txt('button', `🔄 ${t('exchangeBtn')}`, 'exchange-btn');
-      exchangeBtn.type = 'button';
-      exchangeBtn.addEventListener('click', async () => {
-        const ok = await customConfirm(t('refundConfirmTitle'), t('exchangeConfirmMessage'), '🔄');
-        if (!ok) return;
-        try {
-          await window.boutique.refundSale({
-            saleId: sale.id,
-            mode: 'exchange',
-            reason: reasonInput.value.trim(),
-            cashierId: activeAccount ? activeAccount.id : null,
-            cashierName: activeAccount ? `${activeAccount.firstName} ${activeAccount.lastName}`.trim() : ''
-          });
-          await refreshData();
-          renderRefund();
-          renderHistory();
-          renderProducts();
-          notice(t('exchangeSuccess'));
-        } catch (err) {
-          notice(err.message || t('refundAlready'));
-        }
-      });
-
-      actions.append(reasonInput, refundBtn, exchangeBtn);
-      row.append(actions);
+    // Journal détaillé des retours effectués sur ce ticket
+    const refundLogs = Array.isArray(sale.refunds) && sale.refunds.length
+      ? sale.refunds
+      : (sale.refund ? [{ ...sale.refund, amount: refundedAmt }] : []);
+    if (refundLogs.length) {
+      const logBox = document.createElement('div');
+      logBox.className = 'refund-log-list';
+      for (const ev of refundLogs) {
+        const modeTxt = ev.mode === 'exchange' ? t('exchangeBadge') : t('refundedBadge');
+        const dtTxt = ev.timestamp ? formatDateTimeShort(ev.timestamp) : '';
+        const byTxt = ev.cashierName ? ` · ${ev.cashierName}` : '';
+        const reasonTxt = ev.reason ? ` — ${ev.reason}` : '';
+        const amtTxt = Number(ev.amount) > 0 ? ` (-${money(ev.amount)})` : '';
+        logBox.append(txt('div', `${modeTxt}${amtTxt} · ${dtTxt}${byTxt}${reasonTxt}`, 'refund-log-line'));
+      }
+      row.append(logBox);
     }
 
+    const actionsBar = document.createElement('div');
+    actionsBar.className = 'sale-record-actions-bar';
+
+    if (!isFullRefund && hasRemainingItems) {
+      actionsBar.append(reasonInput);
+    }
+
+    const printBtn = txt('button', t('reprint'), 'sale-reprint-btn');
+    printBtn.type = 'button';
+    printBtn.addEventListener('click', () => printReceipt(sale));
+    actionsBar.append(printBtn);
+
+    row.append(actionsBar);
     target.append(row);
   }
 }
+
+const renderRefund = renderHistory;
 
 function renderTodayTotal() {
   const key = localDayKey(new Date());
@@ -1386,13 +1968,14 @@ function renderTodayTotal() {
   for (const sale of data.history) {
     const date = dateVente(sale);
     if (!Number.isNaN(date.getTime()) && localDayKey(date) === key) {
-      ticketCount++;
+      if (sale.status !== 'refunded') ticketCount++;
       if (sale.paymentMethod !== 'debt') {
-        totalCash += Number(sale.total);
+        totalCash += getEffectiveSaleTotal(sale);
       }
     }
   }
-  $('today-total').textContent = money(totalCash);
+  totalCash -= getPriorDayCashRefundsForToday();
+  if ($('today-total')) $('today-total').textContent = money(totalCash);
   if ($('today-tickets-count')) {
     $('today-tickets-count').textContent = `${ticketCount} ${ticketCount > 1 ? t('ticketPlural') : t('ticketSingular')}`;
   }
@@ -1456,7 +2039,7 @@ function reportBuckets() {
       : localDayKey(date);
     const bucket = buckets.find(item => item.key === key);
     if (bucket) {
-      const saleAmount = Number(sale.total) || 0;
+      const saleAmount = getEffectiveSaleTotal(sale);
       bucket.total += saleAmount;
       if (sale.paymentMethod === 'debt') {
         bucket.debt += saleAmount;
@@ -1790,7 +2373,137 @@ function fillReceipt(sale) {
   area.append(footer);
 }
 
-// Préparation et impression de la Fiche Technique Journalière
+// Préparation et impression A4 de la Clôture Journalière (Fiche Technique)
+function buildZBreakdownTable(fiche) {
+  if (Array.isArray(fiche.cashierBreakdown) && fiche.cashierBreakdown.length && !fiche.accountId) {
+    const wrap = document.createElement('div');
+    wrap.className = 'z-a4-section';
+    wrap.append(txt('div', t('accountsListTitle'), 'z-a4-section-title'));
+
+    const table = document.createElement('table');
+    table.className = 'z-a4-table';
+    const thead = document.createElement('thead');
+    const hr = document.createElement('tr');
+    hr.append(
+      txt('th', t('zColCashier')),
+      txt('th', t('zColTickets'), 'z-col-num'),
+      txt('th', t('zColSales'), 'z-col-amount'),
+      txt('th', t('zColRefunds'), 'z-col-amount'),
+      txt('th', t('zColCredits'), 'z-col-amount'),
+      txt('th', t('zColDuration'), 'z-col-amount')
+    );
+    thead.append(hr);
+    table.append(thead);
+
+    const tbody = document.createElement('tbody');
+    for (const c of fiche.cashierBreakdown) {
+      const refVal = Number(c.refundedTotal) || 0;
+      const tr = document.createElement('tr');
+      tr.append(
+        txt('td', c.name || '-'),
+        txt('td', String(c.ticketsCount), 'z-col-num z-tabular'),
+        txt('td', money(c.salesTotal), 'z-col-amount z-tabular'),
+        txt('td', refVal > 0 ? `-${money(refVal)}` : money(0), `z-col-amount z-tabular${refVal > 0 ? ' z-val-negative' : ''}`),
+        txt('td', money(c.debtTotal), 'z-col-amount z-tabular'),
+        txt('td', formatDurationHMS(c.workedMs), 'z-col-amount z-tabular')
+      );
+      tbody.append(tr);
+    }
+    table.append(tbody);
+    wrap.append(table);
+    return wrap;
+  }
+
+  if (Array.isArray(fiche.sessions) && fiche.sessions.length) {
+    const wrap = document.createElement('div');
+    wrap.className = 'z-a4-section';
+    wrap.append(txt('div', t('loginHistoryTitle'), 'z-a4-section-title'));
+
+    const table = document.createElement('table');
+    table.className = 'z-a4-table';
+    const thead = document.createElement('thead');
+    const hr = document.createElement('tr');
+    hr.append(
+      txt('th', t('zColCashier')),
+      txt('th', t('zColTimeIn'), 'z-col-num'),
+      txt('th', t('zColTimeOut'), 'z-col-num'),
+      txt('th', t('zColDuration'), 'z-col-amount')
+    );
+    thead.append(hr);
+    table.append(thead);
+
+    const tbody = document.createElement('tbody');
+    const loc = language === 'ar' ? 'ar-DZ' : 'fr-FR';
+    for (const s of fiche.sessions) {
+      const inT = new Date(s.loginAt).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
+      const outT = s.logoutAt ? new Date(s.logoutAt).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }) : '—';
+      const tr = document.createElement('tr');
+      tr.append(
+        txt('td', s.accountName || '-'),
+        txt('td', inT, 'z-col-num z-tabular'),
+        txt('td', outT, 'z-col-num z-tabular'),
+        txt('td', formatDurationHMS(s.durationMs), 'z-col-amount z-tabular')
+      );
+      tbody.append(tr);
+    }
+    table.append(tbody);
+    wrap.append(table);
+    return wrap;
+  }
+  return null;
+}
+
+function buildZRefundEventsSection(fiche) {
+  const events = Array.isArray(fiche?.refundEvents) ? fiche.refundEvents : [];
+  if (!events.length) return null;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'z-a4-section';
+  wrap.append(txt('div', t('zRefundDetailsTitle'), 'z-a4-section-title'));
+
+  const table = document.createElement('table');
+  table.className = 'z-a4-table';
+  const thead = document.createElement('thead');
+  const hr = document.createElement('tr');
+  hr.append(
+    txt('th', t('zColTime'), 'z-col-num'),
+    txt('th', t('zColCashier')),
+    txt('th', t('zColReturnedItems')),
+    txt('th', t('zColTicketRef'), 'z-col-num'),
+    txt('th', t('zColAmount'), 'z-col-amount')
+  );
+  thead.append(hr);
+  table.append(thead);
+
+  const tbody = document.createElement('tbody');
+  const loc = language === 'ar' ? 'ar-DZ' : 'fr-FR';
+  for (const ev of events) {
+    const timeStr = ev.timestamp ? new Date(ev.timestamp).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }) : '—';
+    const itemsLabel = Array.isArray(ev.items) && ev.items.length
+      ? ev.items.map(it => `${it.name} ×${it.quantity}`).join(', ')
+      : (ev.mode === 'exchange' ? t('exchangeBadge') : t('refundedBadge'));
+    const soldTime = ev.soldAt ? new Date(ev.soldAt).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }) : '';
+    const ticketLabel = soldTime ? `#${ev.saleId} (${soldTime})` : `#${ev.saleId}`;
+    const tr = document.createElement('tr');
+    tr.append(
+      txt('td', timeStr, 'z-col-num z-tabular'),
+      txt('td', ev.cashierName || ev.soldCashierName || '—'),
+      txt('td', ev.reason ? `${itemsLabel} — ${ev.reason}` : itemsLabel),
+      txt('td', ticketLabel, 'z-col-num z-tabular'),
+      txt('td', `-${money(ev.amount || 0)}`, 'z-col-amount z-tabular z-val-negative')
+    );
+    tbody.append(tr);
+  }
+  table.append(tbody);
+  wrap.append(table);
+  return wrap;
+}
+
+function getZRefCode(fiche) {
+  const key = String(fiche?.dateKey || '').replace(/[^0-9]/g, '');
+  return `REF: Z-${key || new Date().toISOString().slice(0, 10).replace(/-/g, '')}`;
+}
+
 function fillZReceipt(fiche) {
   let area = $('z-print-area');
   if (!area) {
@@ -1801,91 +2514,136 @@ function fillZReceipt(fiche) {
   area.replaceChildren();
   area.dir = language === 'ar' ? 'rtl' : 'ltr';
 
-  const header = document.createElement('div');
-  header.className = 'receipt-header';
+  const sheet = document.createElement('article');
+  sheet.className = 'z-a4-sheet z-a4-print-sheet';
 
-  const shopNameEl = document.createElement('div');
-  shopNameEl.className = 'receipt-shop-name';
-  shopNameEl.textContent = data.shopName || 'MA BOUTIQUE';
-  header.append(shopNameEl);
+  // En-tête officiel A4
+  const letterhead = document.createElement('header');
+  letterhead.className = 'z-a4-letterhead';
 
-  if (data.shopPhone) {
-    const pEl = document.createElement('div');
-    pEl.className = 'receipt-contact';
-    pEl.textContent = `Tél : ${data.shopPhone}`;
-    header.append(pEl);
+  const company = document.createElement('div');
+  company.className = 'z-a4-company';
+  company.append(txt('strong', (data.shopName || 'MA BOUTIQUE').toUpperCase()));
+  const contactParts = [data.shopAddress, data.shopPhone ? `Tél : ${data.shopPhone}` : ''].filter(Boolean);
+  if (contactParts.length) {
+    company.append(txt('span', contactParts.join(' · ')));
   }
 
-  const titleEl = document.createElement('div');
-  titleEl.className = 'receipt-z-title';
-  titleEl.textContent = language === 'ar'
-    ? '★ البطاقة التقنية اليومية (FICHE TECHNIQUE) ★'
-    : '★ FICHE TECHNIQUE JOURNALIÈRE ★';
-  header.append(titleEl);
+  const docInfo = document.createElement('div');
+  docInfo.className = 'z-a4-doc-info';
+  docInfo.append(
+    txt('span', t('zReportTitle'), 'z-a4-doc-type'),
+    txt('h2', t('ficheTechniqueSubtitle'))
+  );
+  const refLine = document.createElement('div');
+  refLine.className = 'z-a4-ref-line';
+  refLine.append(txt('span', getZRefCode(fiche)), txt('span', '·'), txt('time', `${fiche.dateLisible} · ${fiche.heureLisible}`));
+  docInfo.append(refLine);
 
-  const dateEl = document.createElement('div');
-  dateEl.className = 'receipt-date';
-  dateEl.textContent = `${fiche.dateLisible} · ${fiche.heureLisible}`;
-  header.append(dateEl);
+  letterhead.append(company, docInfo);
+  sheet.append(letterhead);
 
-  const div1 = document.createElement('div');
-  div1.className = 'receipt-divider';
-  area.append(header, div1);
-
-  const body = document.createElement('div');
-  body.className = 'z-print-body';
-
-  const addLine = (lbl, val, isBold = false) => {
-    const row = document.createElement('div');
-    row.className = isBold ? 'receipt-total-line' : 'receipt-sub-line';
-    row.append(txt('span', lbl), txt('strong', val));
-    body.append(row);
+  // Bandeau opérateur / session
+  const metaGrid = document.createElement('section');
+  metaGrid.className = 'z-a4-meta-grid';
+  const makeMetaCell = (label, value, tabular = false) => {
+    const cell = document.createElement('div');
+    cell.className = 'z-a4-meta-cell';
+    cell.append(txt('small', label), txt('strong', value, tabular ? 'z-tabular' : ''));
+    return cell;
   };
+  metaGrid.append(
+    makeMetaCell(t('cashierNameLabel'), fiche.cashierName || t('allCashiers')),
+    makeMetaCell(t('workedTimeLabel'), formatDurationHMS(fiche.workedMs), true),
+    makeMetaCell(t('todayReceipts'), `${fiche.totalTickets} ${fiche.totalTickets > 1 ? t('ticketPlural') : t('ticketSingular')}`, true)
+  );
+  sheet.append(metaGrid);
 
-  addLine(t('cashierNameLabel'), fiche.cashierName || t('allCashiers'), true);
-  addLine(t('workedTimeLabel'), formatDurationHMS(fiche.workedMs));
-  addLine(t('todayReceipts'), `${fiche.totalTickets} ${fiche.totalTickets > 1 ? t('ticketPlural') : t('ticketSingular')}`);
-  addLine(t('todayRevenue'), money(fiche.caTotal));
-  addLine(t('todayCash'), money(fiche.totalEspeces));
-  addLine(t('debtsGrantedToday'), money(fiche.totalDettes));
-  addLine(t('todayRepayments'), money(fiche.totalVersements));
+  // Tableau comptable
+  const ledgerSection = document.createElement('section');
+  ledgerSection.className = 'z-a4-section';
+  ledgerSection.append(txt('div', t('zAccountingSummaryTitle'), 'z-a4-section-title'));
 
-  const div2 = document.createElement('div');
-  div2.className = 'receipt-divider';
-  body.append(div2);
+  const table = document.createElement('table');
+  table.className = 'z-a4-ledger';
+  const thead = document.createElement('thead');
+  const headRow = document.createElement('tr');
+  headRow.append(txt('th', t('zColDesignation')), txt('th', t('zColAmount'), 'z-col-amount'));
+  thead.append(headRow);
+  table.append(thead);
 
-  addLine(t('todayDrawer'), money(fiche.soldeCaisseEspeces), true);
+  const tbody = document.createElement('tbody');
+  const addLedgerRow = (label, value, extraClass = '') => {
+    const tr = document.createElement('tr');
+    const tdVal = document.createElement('td');
+    tdVal.className = `z-col-amount z-tabular ${extraClass}`.trim();
+    tdVal.append(txt('strong', value));
+    tr.append(txt('td', label), tdVal);
+    tbody.append(tr);
+  };
+  addLedgerRow(t('todayRevenue'), money(fiche.caTotal));
+  addLedgerRow(t('todayCash'), money(fiche.totalEspeces), 'z-val-positive');
+  addLedgerRow(t('debtsGrantedToday'), money(fiche.totalDettes), 'z-val-muted');
+  addLedgerRow(t('todayRepayments'), money(fiche.totalVersements));
+  if ((fiche.refundsCount || 0) > 0) {
+    addLedgerRow(`${t('zRefundsDeductedLabel')} (${fiche.refundsCount})`, `-${money(fiche.totalRefunded)}`, 'z-val-negative');
+  }
+  table.append(tbody);
 
+  const tfoot = document.createElement('tfoot');
+  const netRow = document.createElement('tr');
+  netRow.className = 'z-a4-net-row';
+  const netVal = document.createElement('td');
+  netVal.className = 'z-col-amount z-tabular';
+  netVal.append(txt('strong', money(fiche.soldeCaisseEspeces)));
+  netRow.append(txt('td', t('todayDrawer')), netVal);
+  tfoot.append(netRow);
+  table.append(tfoot);
+
+  ledgerSection.append(table);
+  sheet.append(ledgerSection);
+
+  // Produit vedette
   if (fiche.topProduit && fiche.topProduit !== '-') {
-    const topRow = document.createElement('div');
-    topRow.className = 'receipt-sub-line';
-    topRow.style.marginTop = '6px';
-    topRow.append(txt('span', t('topProductLabel')), txt('span', fiche.topProduit));
-    body.append(topRow);
+    const hi = document.createElement('section');
+    hi.className = 'z-a4-highlight';
+    const hiBody = document.createElement('div');
+    hiBody.className = 'z-a4-highlight-body';
+    hiBody.append(txt('small', t('topProductLabel')), txt('strong', fiche.topProduit));
+    hi.append(hiBody);
+    sheet.append(hi);
   }
 
-  if (Array.isArray(fiche.sessions) && fiche.sessions.length) {
-    const sesDiv = document.createElement('div');
-    sesDiv.className = 'receipt-divider';
-    body.append(sesDiv);
-    body.append(txt('div', t('loginHistoryTitle'), 'receipt-sub-line'));
-    for (const s of fiche.sessions) {
-      const inT = new Date(s.loginAt).toLocaleTimeString(language === 'ar' ? 'ar-DZ' : 'fr-FR', { hour: '2-digit', minute: '2-digit' });
-      const outT = s.logoutAt ? new Date(s.logoutAt).toLocaleTimeString(language === 'ar' ? 'ar-DZ' : 'fr-FR', { hour: '2-digit', minute: '2-digit' }) : '—';
-      addLine(s.accountName || '-', `${inT} → ${outT}`);
-    }
+  // Répartition caissiers / sessions
+  const breakdown = buildZBreakdownTable(fiche);
+  if (breakdown) {
+    sheet.append(breakdown);
+  }
+  const refundDetails = buildZRefundEventsSection(fiche);
+  if (refundDetails) {
+    sheet.append(refundDetails);
   }
 
-  area.append(body);
+  // Signatures officielles
+  const signs = document.createElement('footer');
+  signs.className = 'z-a4-signatures';
+  const mkSign = label => {
+    const box = document.createElement('div');
+    box.className = 'z-a4-sign-box';
+    const line = document.createElement('div');
+    line.className = 'z-a4-sign-line';
+    box.append(txt('span', label), line);
+    return box;
+  };
+  signs.append(mkSign(t('zSignCashier')), mkSign(t('zSignManager')));
+  sheet.append(signs);
 
-  const div3 = document.createElement('div');
-  div3.className = 'receipt-divider';
-  area.append(div3);
+  const docFoot = document.createElement('div');
+  docFoot.className = 'z-a4-doc-footer';
+  docFoot.textContent = t('zFooterCertified');
+  sheet.append(docFoot);
 
-  const footer = document.createElement('div');
-  footer.className = 'receipt-footer';
-  footer.textContent = language === 'ar' ? '★ بطاقة تقنية صادرة عن نظام الصندوق ★' : '★ Fiche technique générée par Caisse Boutique ★';
-  area.append(footer);
+  area.append(sheet);
 }
 
 let dernierBilanZ = null;
@@ -1911,45 +2669,42 @@ async function chargerFicheTechniqueDansDialog(accountId = '') {
     filterSelect.value = prev;
   }
 
+  if ($('z-dialog-shop-name')) $('z-dialog-shop-name').textContent = (data.shopName || 'MA BOUTIQUE').toUpperCase();
+  if ($('z-dialog-shop-contact')) {
+    const parts = [data.shopAddress, data.shopPhone ? `Tél : ${data.shopPhone}` : ''].filter(Boolean);
+    $('z-dialog-shop-contact').textContent = parts.join(' · ');
+  }
+  if ($('z-dialog-ref')) $('z-dialog-ref').textContent = getZRefCode(fiche);
   $('z-dialog-date').textContent = `${fiche.dateLisible} · ${fiche.heureLisible}`;
   if ($('z-stat-cashier')) $('z-stat-cashier').textContent = fiche.cashierName || t('allCashiers');
   if ($('z-stat-worked')) $('z-stat-worked').textContent = formatDurationHMS(fiche.workedMs);
-  $('z-stat-count').textContent = String(fiche.totalTickets);
+  $('z-stat-count').textContent = `${fiche.totalTickets} ${fiche.totalTickets > 1 ? t('ticketPlural') : t('ticketSingular')}`;
   $('z-stat-revenue').textContent = money(fiche.caTotal);
   $('z-stat-cash').textContent = money(fiche.totalEspeces);
   $('z-stat-debt').textContent = money(fiche.totalDettes);
   $('z-stat-repayments').textContent = money(fiche.totalVersements);
+  const zRefRow = $('z-stat-refunds-row');
+  if (zRefRow) {
+    const hasRef = (fiche.refundsCount || 0) > 0;
+    zRefRow.hidden = !hasRef;
+    if (hasRef) {
+      if ($('z-stat-refunds-label')) $('z-stat-refunds-label').textContent = `${t('zRefundsDeductedLabel')} (${fiche.refundsCount})`;
+      if ($('z-stat-refunds')) $('z-stat-refunds').textContent = `-${money(fiche.totalRefunded)}`;
+    }
+  }
   $('z-stat-drawer').textContent = money(fiche.soldeCaisseEspeces);
   $('z-stat-top-product').textContent = fiche.topProduit || '-';
 
   const sessionsBox = $('fiche-sessions-box');
   if (sessionsBox) {
     sessionsBox.replaceChildren();
-    if (Array.isArray(fiche.cashierBreakdown) && fiche.cashierBreakdown.length && !accountId) {
-      const title = txt('h4', t('accountsListTitle'));
-      sessionsBox.append(title);
-      for (const c of fiche.cashierBreakdown) {
-        const row = document.createElement('div');
-        row.className = 'fiche-cashier-row';
-        row.append(
-          txt('strong', c.name),
-          txt('span', `${c.ticketsCount} ${c.ticketsCount > 1 ? t('ticketPlural') : t('ticketSingular')}`),
-          txt('span', money(c.salesTotal)),
-          txt('span', `${t('debtsGrantedToday')}: ${money(c.debtTotal)}`),
-          txt('span', `⏱ ${formatDurationHMS(c.workedMs)}`)
-        );
-        sessionsBox.append(row);
-      }
-    } else if (Array.isArray(fiche.sessions) && fiche.sessions.length) {
-      sessionsBox.append(txt('h4', t('loginHistoryTitle')));
-      for (const s of fiche.sessions) {
-        const row = document.createElement('div');
-        row.className = 'fiche-cashier-row';
-        const inT = new Date(s.loginAt).toLocaleTimeString(language === 'ar' ? 'ar-DZ' : 'fr-FR', { hour: '2-digit', minute: '2-digit' });
-        const outT = s.logoutAt ? new Date(s.logoutAt).toLocaleTimeString(language === 'ar' ? 'ar-DZ' : 'fr-FR', { hour: '2-digit', minute: '2-digit' }) : '—';
-        row.append(txt('strong', s.accountName || '-'), txt('span', `${inT} → ${outT}`), txt('span', formatDurationHMS(s.durationMs)));
-        sessionsBox.append(row);
-      }
+    const breakdown = buildZBreakdownTable(fiche);
+    if (breakdown) {
+      sessionsBox.append(breakdown);
+    }
+    const refundDetails = buildZRefundEventsSection(fiche);
+    if (refundDetails) {
+      sessionsBox.append(refundDetails);
     }
   }
 }
@@ -1991,15 +2746,16 @@ async function envoyerBilanWhatsApp() {
     // Vérifier si Baileys est connecté
     const status = await window.boutique.getWhatsAppStatus();
 
+    const waLabelEl = btn?.querySelector('[data-i18n="sendWhatsAppBtn"]');
     if (status && status.isConnected) {
       // ✅ Envoi direct via Baileys (sans ouvrir le navigateur)
-      if (btn) { btn.disabled = true; btn.innerHTML = '<span>⏳</span><span>جاري الإرسال...</span>'; }
+      if (btn) { btn.disabled = true; if (waLabelEl) waLabelEl.textContent = language === 'ar' ? 'جاري الإرسال...' : 'Envoi en cours...'; }
       try {
         await window.boutique.sendWhatsAppReport(rawPhone);
-        notice('✅ تم إرسال الحصيلة بنجاح عبر واتساب !');
+        notice(language === 'ar' ? 'تم إرسال الحصيلة بنجاح عبر واتساب' : 'Rapport envoyé avec succès sur WhatsApp.');
         $('z-report-dialog').close();
       } finally {
-        if (btn) { btn.disabled = false; btn.innerHTML = '<span>📲</span><span data-i18n="sendWhatsAppBtn">إرسال الحصيلة عبر واتساب</span>'; }
+        if (btn) { btn.disabled = false; if (waLabelEl) waLabelEl.textContent = t('sendWhatsAppBtn'); }
       }
     } else {
       // ⚠ Pas encore connecté : fallback wa.me
@@ -2010,7 +2766,8 @@ async function envoyerBilanWhatsApp() {
     }
   } catch (err) {
     notice(err.message || 'خطأ أثناء إرسال الحصيلة عبر واتساب.');
-    if (btn) { btn.disabled = false; btn.innerHTML = '<span>📲</span><span>إرسال الحصيلة عبر واتساب</span>'; }
+    const waLabelEl = btn?.querySelector('[data-i18n="sendWhatsAppBtn"]');
+    if (btn) { btn.disabled = false; if (waLabelEl) waLabelEl.textContent = t('sendWhatsAppBtn'); }
   }
 }
 
@@ -2361,7 +3118,7 @@ document.addEventListener('click', event => {
 
 // Bouton Clôture de journée (Ticket Z) & clic sur la carte Aujourd'hui
 $('open-z-report')?.addEventListener('click', ouvrirClotureJournee);
-$('today-card-btn')?.addEventListener('click', ouvrirClotureJournee);
+$('topbar-tickets-pill')?.addEventListener('click', () => activateTab('history'));
 $('z-close-btn')?.addEventListener('click', () => $('z-report-dialog').close());
 $('z-close-head')?.addEventListener('click', () => $('z-report-dialog').close());
 $('z-print-btn')?.addEventListener('click', imprimerTicketZ);
@@ -3161,7 +3918,7 @@ function initHistoriqueSecurise() {
     });
 
     if ($('audit-total')) {
-      $('audit-total').textContent = money(ventes.reduce((s, v) => s + Number(v.total || 0), 0));
+      $('audit-total').textContent = money(ventes.reduce((s, v) => s + getEffectiveSaleTotal(v), 0));
     }
     const zone = $('audit-sales');
     if (!zone) return;
@@ -3175,6 +3932,8 @@ function initHistoriqueSecurise() {
     for (const vente of ventes) {
       const ligne = document.createElement('article');
       ligne.className = 'audit-record';
+      const refundedAmt = getSaleRefundedTotal(vente);
+      const netAmt = getEffectiveSaleTotal(vente);
 
       const titreLigne = document.createElement('div');
       titreLigne.className = 'audit-record-header';
@@ -3182,14 +3941,26 @@ function initHistoriqueSecurise() {
         txt('strong', `${t('receiptId')} ${vente.id} · ${saleDate(vente)}`),
         txt('span', vente.paymentMethod === 'debt' ? `${t('debtCorsi')} · ${vente.clientName || t('client')}` : (language === 'ar' ? 'نقداً' : 'Comptant'), vente.paymentMethod === 'debt' ? 'badge-debt' : 'badge-cash')
       );
+      if (vente.status === 'refunded') {
+        titreLigne.append(txt('span', vente.refund?.mode === 'exchange' ? t('exchangeBadge') : t('refundedBadge'), 'refund-badge'));
+      } else if (vente.status === 'partial_refund') {
+        titreLigne.append(txt('span', t('partialRefundBadge'), 'refund-badge refund-partial-badge'));
+      }
       ligne.append(titreLigne);
 
       if (Array.isArray(vente.items)) {
         for (const article of vente.items) {
-          ligne.append(txt('p', `${article.name} × ${article.quantity} — ${money(article.price * article.quantity)}`, 'audit-item-line'));
+          const retQty = getItemReturnedQty(vente, article);
+          const itemTxt = retQty > 0
+            ? `${article.name} × ${article.quantity} — ${money(article.price * article.quantity)} (${t('returnedLabel')}: ${retQty})`
+            : `${article.name} × ${article.quantity} — ${money(article.price * article.quantity)}`;
+          ligne.append(txt('p', itemTxt, 'audit-item-line'));
         }
       }
-      ligne.append(txt('strong', `${t('totalDue')} : ${money(vente.total)}`, 'audit-record-total'));
+      const totalLineText = refundedAmt > 0
+        ? `${t('netTotalLabel')} : ${money(netAmt)} (${t('totalDue')} ${money(vente.total)} · -${money(refundedAmt)})`
+        : `${t('totalDue')} : ${money(vente.total)}`;
+      ligne.append(txt('strong', totalLineText, 'audit-record-total'));
 
       const cancelBtn = txt('button', `↺ ${t('cancelSaleBtn')}`, 'cancel-sale-btn');
       cancelBtn.type = 'button';
@@ -3325,7 +4096,10 @@ $('profile-gate-form')?.addEventListener('submit', async event => {
     window.activeCashierAccount = activeAccount;
     sessionStorage.setItem('caisse-active-session', JSON.stringify({ account: activeAccount, session: activeSession }));
     $('profile-login-dialog').close();
+    historyScope = 'mine';
     startWorkTimer();
+    renderHistory();
+    renderTodayTotal();
     $('barcode')?.focus();
     notice(`${activeAccount.firstName} ${activeAccount.lastName}`);
   } catch (err) {
@@ -3399,6 +4173,8 @@ $('pm-logout-btn')?.addEventListener('click', async () => {
   window.activeCashierAccount = null;
   sessionStorage.removeItem('caisse-active-session');
   stopWorkTimer();
+  renderHistory();
+  renderTodayTotal();
   $('profile-menu-dialog').close();
   if ((data.accounts || []).length > 0) {
     openProfileGate();
@@ -3441,7 +4217,7 @@ async function chargerComptesAdmin() {
       const actions = document.createElement('div');
       actions.className = 'account-admin-actions';
 
-      const ficheBtn = txt('button', `📄 ${t('printFicheBtn')}`, 'btn-edit');
+      const ficheBtn = txt('button', t('printFicheBtn'), 'btn-edit');
       ficheBtn.type = 'button';
       ficheBtn.addEventListener('click', () => ouvrirClotureJournee(acc.id));
 
@@ -3501,117 +4277,597 @@ $('create-account-form')?.addEventListener('submit', async event => {
 });
 
 // ══════════════════════════════════════════════
-// LES BONS (VOUCHERS / SLIPS)
+// LES BONS (GESTIONNAIRE DE COMMANDES & LIVRAISONS)
 // ══════════════════════════════════════════════
+function makeSvgIcon(pathMarkup, size = 14) {
+  const span = document.createElement('span');
+  span.innerHTML = `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${pathMarkup}</svg>`;
+  return span.firstElementChild;
+}
+
+let bonsTypeFilter = 'all';
+let bonsComposerMode = 'edit'; // 'edit' | 'preview'
+let bonLinesState = [{ name: '', qty: 1, unitPrice: '' }];
+let bonAmountManual = false;
+let activePreviewBon = null;
+
+function setBonTypeSelection(typeVal) {
+  const val = typeVal === 'livraison' ? 'livraison' : 'commande';
+  if ($('bon-type-input')) $('bon-type-input').value = val;
+  document.querySelectorAll('#bon-type-picker .bons-pick-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.pickType === val);
+  });
+}
+
+function setBonComposerMode(mode) {
+  bonsComposerMode = mode === 'preview' ? 'preview' : 'edit';
+  document.querySelectorAll('#bons-mode-switch .bons-mode-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.bmode === bonsComposerMode);
+  });
+  if ($('bon-form')) $('bon-form').hidden = bonsComposerMode !== 'edit';
+  if ($('bon-preview-pane')) $('bon-preview-pane').hidden = bonsComposerMode !== 'preview';
+  if (bonsComposerMode === 'preview') {
+    renderBonDocumentSheet(activePreviewBon || collectBonDraftFromForm(), $('bon-preview-sheet'));
+  }
+}
+
+function populateBonProductDatalist() {
+  const dl = $('bons-product-datalist');
+  if (!dl) return;
+  dl.replaceChildren();
+  for (const p of (data.products || []).slice(0, 250)) {
+    const opt = document.createElement('option');
+    opt.value = p.name || p.nameFr || p.nameAr || p.barcode;
+    dl.append(opt);
+  }
+}
+
+function recalculateBonTotalFromLines() {
+  if (bonAmountManual) return;
+  const total = bonLinesState.reduce((sum, l) => {
+    const q = Math.max(0, Number(l.qty) || 0);
+    const up = Math.max(0, Number(l.unitPrice) || 0);
+    return sum + q * up;
+  }, 0);
+  if ($('bon-amount')) {
+    $('bon-amount').value = total > 0 ? String(Math.round(total)) : '';
+  }
+}
+
+function renderBonLinesEditor() {
+  const container = $('bon-lines-container');
+  if (!container) return;
+  container.replaceChildren();
+  populateBonProductDatalist();
+
+  bonLinesState.forEach((line, idx) => {
+    const row = document.createElement('div');
+    row.className = 'bon-line-row';
+
+    const nameInput = document.createElement('input');
+    nameInput.type = 'text';
+    nameInput.className = 'bon-line-name';
+    nameInput.setAttribute('list', 'bons-product-datalist');
+    nameInput.placeholder = t('bonLineItemPlaceholder');
+    nameInput.value = line.name || '';
+    nameInput.addEventListener('input', () => {
+      bonLinesState[idx].name = nameInput.value;
+      // Auto-fill unit price from catalog match when empty
+      const match = (data.products || []).find(p =>
+        (p.name || '').toLowerCase() === nameInput.value.trim().toLowerCase() ||
+        (p.nameFr || '').toLowerCase() === nameInput.value.trim().toLowerCase()
+      );
+      if (match && !bonLinesState[idx].unitPrice) {
+        bonLinesState[idx].unitPrice = match.price;
+        priceInput.value = String(match.price);
+        subEl.textContent = money((Number(bonLinesState[idx].qty) || 1) * match.price);
+        recalculateBonTotalFromLines();
+      }
+    });
+
+    const qtyInput = document.createElement('input');
+    qtyInput.type = 'number';
+    qtyInput.min = '1';
+    qtyInput.step = '1';
+    qtyInput.className = 'bon-line-qty';
+    qtyInput.placeholder = t('bonLineQtyPlaceholder');
+    qtyInput.value = String(line.qty || 1);
+    qtyInput.addEventListener('input', () => {
+      bonLinesState[idx].qty = Math.max(1, Number(qtyInput.value) || 1);
+      const st = bonLinesState[idx].qty * (Number(bonLinesState[idx].unitPrice) || 0);
+      subEl.textContent = st > 0 ? money(st) : '—';
+      recalculateBonTotalFromLines();
+    });
+
+    const priceInput = document.createElement('input');
+    priceInput.type = 'number';
+    priceInput.min = '0';
+    priceInput.step = '1';
+    priceInput.className = 'bon-line-price';
+    priceInput.placeholder = t('bonLinePricePlaceholder');
+    priceInput.value = line.unitPrice !== '' && line.unitPrice !== undefined ? String(line.unitPrice) : '';
+    priceInput.addEventListener('input', () => {
+      bonLinesState[idx].unitPrice = priceInput.value === '' ? '' : Math.max(0, Number(priceInput.value) || 0);
+      const st = (Number(bonLinesState[idx].qty) || 1) * (Number(bonLinesState[idx].unitPrice) || 0);
+      subEl.textContent = st > 0 ? money(st) : '—';
+      recalculateBonTotalFromLines();
+    });
+
+    const initSub = (Number(line.qty) || 1) * (Number(line.unitPrice) || 0);
+    const subEl = txt('span', initSub > 0 ? money(initSub) : '—', 'bon-line-sub');
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'bon-line-remove';
+    removeBtn.setAttribute('aria-label', t('remove'));
+    removeBtn.append(makeSvgIcon('<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>', 13));
+    removeBtn.addEventListener('click', () => {
+      if (bonLinesState.length <= 1) {
+        bonLinesState = [{ name: '', qty: 1, unitPrice: '' }];
+      } else {
+        bonLinesState.splice(idx, 1);
+      }
+      renderBonLinesEditor();
+      recalculateBonTotalFromLines();
+    });
+
+    row.append(nameInput, qtyInput, priceInput, subEl, removeBtn);
+    container.append(row);
+  });
+}
+
+function collectBonDraftFromForm() {
+  const cleanLines = bonLinesState
+    .map(l => ({
+      name: String(l.name || '').trim(),
+      qty: Math.max(1, Number(l.qty) || 1),
+      unitPrice: Math.max(0, Number(l.unitPrice) || 0)
+    }))
+    .filter(l => l.name);
+  return {
+    id: $('bon-edit-id')?.value || '',
+    type: $('bon-type-input')?.value || 'commande',
+    status: $('bon-status-input')?.value || 'pending',
+    supplier: $('bon-supplier')?.value.trim() || '',
+    voucherNumber: $('bon-voucher-num')?.value.trim() || 'B-APERCU',
+    orderNumber: $('bon-order-num')?.value.trim() || '',
+    date: $('bon-date')?.value || isoDateKey(new Date()),
+    amount: $('bon-amount')?.value !== '' ? Number($('bon-amount').value) : null,
+    lines: cleanLines,
+    itemsText: cleanLines.map(l => `${l.qty}x ${l.name}`).join(', '),
+    notes: $('bon-notes')?.value.trim() || '',
+    createdBy: activeAccount ? `${activeAccount.firstName} ${activeAccount.lastName}`.trim() : ''
+  };
+}
+
+function bonStatusMeta(status) {
+  if (status === 'received') return { cls: 'is-received', label: t('bonStatusReceived'), next: 'paid' };
+  if (status === 'paid') return { cls: 'is-paid', label: t('bonStatusPaid'), next: 'pending' };
+  return { cls: 'is-pending', label: t('bonStatusPending'), next: 'received' };
+}
+
+function resetBonFormState() {
+  $('bon-form')?.reset();
+  if ($('bon-edit-id')) $('bon-edit-id').value = '';
+  if ($('bon-date')) $('bon-date').value = isoDateKey(new Date());
+  if ($('bon-status-input')) $('bon-status-input').value = 'pending';
+  if ($('bon-form-title')) $('bon-form-title').textContent = t('newBonTitle');
+  setBonTypeSelection('commande');
+  bonLinesState = [{ name: '', qty: 1, unitPrice: '' }];
+  bonAmountManual = false;
+  activePreviewBon = null;
+  renderBonLinesEditor();
+  setBonComposerMode('edit');
+  document.querySelectorAll('.bon-card.is-editing').forEach(el => el.classList.remove('is-editing'));
+}
+
+function loadBonIntoEditor(bon, targetMode = 'edit') {
+  activePreviewBon = bon;
+  if ($('bon-edit-id')) $('bon-edit-id').value = bon.id || '';
+  setBonTypeSelection(bon.type || 'commande');
+  if ($('bon-status-input')) $('bon-status-input').value = bon.status || 'pending';
+  if ($('bon-supplier')) $('bon-supplier').value = bon.supplier || '';
+  if ($('bon-voucher-num')) $('bon-voucher-num').value = bon.voucherNumber || '';
+  if ($('bon-order-num')) $('bon-order-num').value = bon.orderNumber || '';
+  if ($('bon-date')) $('bon-date').value = bon.date || isoDateKey(new Date());
+  if ($('bon-amount')) $('bon-amount').value = bon.amount !== null && bon.amount !== undefined ? bon.amount : '';
+  if ($('bon-notes')) $('bon-notes').value = bon.notes || '';
+  if ($('bon-form-title')) $('bon-form-title').textContent = t('editBonTitle');
+
+  if (Array.isArray(bon.lines) && bon.lines.length) {
+    bonLinesState = bon.lines.map(l => ({ name: l.name || '', qty: Number(l.qty) || 1, unitPrice: l.unitPrice || '' }));
+    bonAmountManual = false;
+  } else if (bon.itemsText) {
+    bonLinesState = [{ name: bon.itemsText, qty: 1, unitPrice: bon.amount || '' }];
+    bonAmountManual = Boolean(bon.amount);
+  } else {
+    bonLinesState = [{ name: '', qty: 1, unitPrice: '' }];
+    bonAmountManual = Boolean(bon.amount);
+  }
+  renderBonLinesEditor();
+  setBonComposerMode(targetMode);
+  renderBons();
+}
+
+function renderBonDocumentSheet(bon, container) {
+  if (!container || !bon) return;
+  container.replaceChildren();
+  container.dir = language === 'ar' ? 'rtl' : 'ltr';
+
+  const isLiv = bon.type === 'livraison';
+  const stMeta = bonStatusMeta(bon.status);
+
+  const head = document.createElement('div');
+  head.className = 'bon-doc-head';
+  const shopSide = document.createElement('div');
+  shopSide.className = 'bon-doc-shop';
+  shopSide.append(txt('strong', (data.shopName || 'MA BOUTIQUE').toUpperCase()));
+  const contact = [data.shopAddress, data.shopPhone].filter(Boolean).join(' · ');
+  if (contact) shopSide.append(txt('small', contact));
+
+  const docSide = document.createElement('div');
+  docSide.className = 'bon-doc-title-box';
+  docSide.append(
+    txt('span', isLiv ? t('bonDocTitleLivraison') : t('bonDocTitleCommande'), 'bon-doc-kind'),
+    txt('strong', bon.voucherNumber || 'B-001', 'bon-doc-ref')
+  );
+  head.append(shopSide, docSide);
+  container.append(head);
+
+  const metaGrid = document.createElement('div');
+  metaGrid.className = 'bon-doc-meta-grid';
+  const mkMeta = (lbl, val) => {
+    const cell = document.createElement('div');
+    cell.className = 'bon-doc-meta-cell';
+    cell.append(txt('small', lbl), txt('strong', val || '—'));
+    return cell;
+  };
+  metaGrid.append(
+    mkMeta(t('bonSupplierLabel'), bon.supplier || '—'),
+    mkMeta(t('bonDate'), bon.date || '—'),
+    mkMeta(t('bonOrderNumber'), bon.orderNumber || '—'),
+    mkMeta(t('bonStatusLabel'), stMeta.label)
+  );
+  container.append(metaGrid);
+
+  const lines = Array.isArray(bon.lines) && bon.lines.length
+    ? bon.lines
+    : (bon.itemsText ? [{ name: bon.itemsText, qty: 1, unitPrice: bon.amount || 0 }] : []);
+
+  if (lines.length) {
+    const table = document.createElement('table');
+    table.className = 'bon-doc-table';
+    const thead = document.createElement('thead');
+    const hr = document.createElement('tr');
+    hr.append(
+      txt('th', t('bonColDesignation')),
+      txt('th', t('bonColQty'), 'bon-col-num'),
+      txt('th', t('bonColUnitPrice'), 'bon-col-num'),
+      txt('th', t('bonColSubtotal'), 'bon-col-num')
+    );
+    thead.append(hr);
+    table.append(thead);
+
+    const tbody = document.createElement('tbody');
+    for (const l of lines) {
+      const q = Number(l.qty) || 1;
+      const up = Number(l.unitPrice) || 0;
+      const tr = document.createElement('tr');
+      tr.append(
+        txt('td', l.name || '—'),
+        txt('td', String(q), 'bon-col-num'),
+        txt('td', up > 0 ? money(up) : '—', 'bon-col-num'),
+        txt('td', up > 0 ? money(q * up) : '—', 'bon-col-num')
+      );
+      tbody.append(tr);
+    }
+    table.append(tbody);
+    container.append(table);
+  }
+
+  const totalBar = document.createElement('div');
+  totalBar.className = 'bon-doc-total-bar';
+  totalBar.append(
+    txt('span', t('bonAmount')),
+    txt('strong', bon.amount !== null && bon.amount !== undefined && bon.amount !== '' ? money(bon.amount) : '—')
+  );
+  container.append(totalBar);
+
+  if (bon.notes) {
+    const noteBox = document.createElement('div');
+    noteBox.className = 'bon-doc-notes';
+    noteBox.append(txt('small', t('bonNotes')), txt('p', bon.notes));
+    container.append(noteBox);
+  }
+
+  const signs = document.createElement('div');
+  signs.className = 'bon-doc-signs';
+  const mkSign = label => {
+    const s = document.createElement('div');
+    s.className = 'bon-doc-sign-box';
+    s.append(txt('span', label), txt('div', '', 'bon-doc-sign-line'));
+    return s;
+  };
+  signs.append(mkSign(t('bonSignSupplier')), mkSign(t('bonSignShop')));
+  container.append(signs);
+}
+
+function printBonDocument(bon) {
+  const area = $('bon-print-area');
+  if (!area) return;
+  area.replaceChildren();
+  const sheet = document.createElement('article');
+  sheet.className = 'bon-doc-sheet bon-doc-print';
+  renderBonDocumentSheet(bon, sheet);
+  area.append(sheet);
+  document.body.classList.add('printing-bon');
+  window.boutique.print().finally(() => document.body.classList.remove('printing-bon'));
+}
+
 function renderBons() {
   const listEl = $('bons-list');
   if (!listEl) return;
   listEl.replaceChildren();
-  const query = ($('bons-search')?.value || '').trim().toLocaleLowerCase();
-  const bons = (data.bons || []).filter(b =>
-    !query ||
-    String(b.voucherNumber || '').toLocaleLowerCase().includes(query) ||
-    String(b.orderNumber || '').toLocaleLowerCase().includes(query) ||
-    String(b.itemsText || '').toLocaleLowerCase().includes(query) ||
-    String(b.notes || '').toLocaleLowerCase().includes(query)
-  );
+
+  const allBons = Array.isArray(data.bons) ? data.bons : [];
+  const monthPrefix = isoDateKey(new Date()).slice(0, 7);
+  const cmdCount = allBons.filter(b => (b.type || 'commande') === 'commande').length;
+  const livCount = allBons.filter(b => b.type === 'livraison').length;
+  const pendingBons = allBons.filter(b => !b.status || b.status === 'pending');
+  const settledBons = allBons.filter(b => b.status === 'received' || b.status === 'paid');
+  const pendingAmt = pendingBons.reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
+  const totalAmount = allBons.reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
+  const monthAmount = allBons
+    .filter(b => String(b.date || '').startsWith(monthPrefix))
+    .reduce((sum, b) => sum + (Number(b.amount) || 0), 0);
+
+  if ($('bons-kpi-count')) $('bons-kpi-count').textContent = String(allBons.length);
+  if ($('bons-kpi-breakdown')) {
+    $('bons-kpi-breakdown').textContent = `${cmdCount} ${t('bonTypeCommande').toLowerCase()} · ${livCount} ${t('bonTypeLivraison').toLowerCase()}`;
+  }
+  if ($('bons-kpi-pending')) $('bons-kpi-pending').textContent = String(pendingBons.length);
+  if ($('bons-kpi-pending-amt')) $('bons-kpi-pending-amt').textContent = money(pendingAmt);
+  if ($('bons-kpi-settled')) $('bons-kpi-settled').textContent = String(settledBons.length);
+  if ($('bons-kpi-amount')) $('bons-kpi-amount').textContent = money(totalAmount);
+  if ($('bons-kpi-month-amt')) $('bons-kpi-month-amt').textContent = `${t('bonsMonthCountLabel')} : ${money(monthAmount)}`;
+
+  const searchInput = $('bons-search');
+  const query = (searchInput?.value || '').trim().toLocaleLowerCase();
+  if ($('bons-search-clear')) $('bons-search-clear').hidden = !query;
+  const statusFilter = $('bons-status-filter')?.value || 'all';
+
+  const bons = allBons.filter(b => {
+    const bType = b.type === 'livraison' ? 'livraison' : 'commande';
+    const bStatus = ['pending', 'received', 'paid'].includes(b.status) ? b.status : 'pending';
+    if (bonsTypeFilter !== 'all' && bType !== bonsTypeFilter) return false;
+    if (statusFilter !== 'all' && bStatus !== statusFilter) return false;
+    if (query) {
+      const hay = [
+        b.voucherNumber, b.orderNumber, b.supplier, b.itemsText, b.notes, b.createdBy,
+        ...(Array.isArray(b.lines) ? b.lines.map(l => l.name) : [])
+      ].filter(Boolean).join(' ').toLocaleLowerCase();
+      if (!hay.includes(query)) return false;
+    }
+    return true;
+  });
+  if ($('bons-result-count')) $('bons-result-count').textContent = String(bons.length);
+
   if (!bons.length) {
     listEl.append(txt('p', t('emptyBons'), 'empty-state'));
     return;
   }
+
+  const editingId = $('bon-edit-id')?.value || '';
   for (const bon of bons) {
+    const bType = bon.type === 'livraison' ? 'livraison' : 'commande';
+    const bStatus = ['pending', 'received', 'paid'].includes(bon.status) ? bon.status : 'pending';
+    const stMeta = bonStatusMeta(bStatus);
+
     const card = document.createElement('article');
-    card.className = 'bon-card';
+    card.className = `bon-card${editingId && editingId === bon.id ? ' is-editing' : ''}`;
+
     const head = document.createElement('div');
     head.className = 'bon-card-head';
-    head.append(
-      txt('strong', `${bon.voucherNumber || 'BON'}${bon.orderNumber ? ` · #${bon.orderNumber}` : ''}`),
-      txt('span', bon.date || '', 'bon-date-badge')
+
+    const titleGroup = document.createElement('div');
+    titleGroup.className = 'bon-card-title-group';
+
+    const titleLine = document.createElement('div');
+    titleLine.className = 'bon-card-title-line';
+    const typeLabel = bType === 'livraison' ? t('bonTypeLivraisonSingle') : t('bonTypeCommandeSingle');
+    titleLine.append(
+      txt('span', typeLabel, `bon-type-tag ${bType === 'livraison' ? 'is-liv' : 'is-cmd'}`),
+      txt('strong', bon.voucherNumber || (bon.orderNumber ? `#${bon.orderNumber}` : t('bonDefaultTitle')), 'bon-card-title')
     );
+    if (bon.supplier) {
+      titleLine.append(txt('span', `· ${bon.supplier}`, 'bon-card-supplier'));
+    }
+    titleGroup.append(titleLine);
+
+    const metaParts = [];
+    if (bon.date) metaParts.push(bon.date);
+    if (bon.orderNumber) metaParts.push(`${t('bonOrderNumber')}: ${bon.orderNumber}`);
+    if (bon.createdBy) metaParts.push(`${t('bonByLabel')} ${bon.createdBy}`);
+    if (metaParts.length) {
+      const metaEl = document.createElement('div');
+      metaEl.className = 'bon-card-meta';
+      metaEl.textContent = metaParts.join(' · ');
+      titleGroup.append(metaEl);
+    }
+
+    const rightHead = document.createElement('div');
+    rightHead.className = 'bon-card-head-right';
+    const amountEl = txt(
+      'strong',
+      bon.amount !== null && bon.amount !== undefined && bon.amount !== '' ? money(bon.amount) : '—',
+      'bon-amount-text'
+    );
+    const statusBtn = document.createElement('button');
+    statusBtn.type = 'button';
+    statusBtn.className = `bon-status-pill ${stMeta.cls}`;
+    statusBtn.textContent = stMeta.label;
+    statusBtn.title = t('bonStatusUpdated');
+    statusBtn.addEventListener('click', async () => {
+      try {
+        const res = await window.boutique.setBonStatus(bon.id, stMeta.next);
+        data.bons = res.bons || [];
+        renderBons();
+        notice(t('bonStatusUpdated'));
+      } catch (err) {
+        notice(err.message || 'Erreur');
+      }
+    });
+    rightHead.append(amountEl, statusBtn);
+
+    head.append(titleGroup, rightHead);
     card.append(head);
-    if (bon.itemsText) card.append(txt('p', bon.itemsText, 'bon-items-text'));
+
+    if (Array.isArray(bon.lines) && bon.lines.length) {
+      const linePreview = document.createElement('div');
+      linePreview.className = 'bon-lines-summary';
+      for (const l of bon.lines.slice(0, 4)) {
+        const itemSpan = document.createElement('span');
+        itemSpan.className = 'bon-line-chip';
+        const upTxt = Number(l.unitPrice) > 0 ? ` · ${money((Number(l.qty) || 1) * Number(l.unitPrice))}` : '';
+        itemSpan.textContent = `${l.qty || 1}× ${l.name}${upTxt}`;
+        linePreview.append(itemSpan);
+      }
+      if (bon.lines.length > 4) {
+        linePreview.append(txt('span', `+${bon.lines.length - 4}`, 'bon-line-chip is-more'));
+      }
+      card.append(linePreview);
+    } else if (bon.itemsText) {
+      card.append(txt('p', bon.itemsText, 'bon-items-text'));
+    }
     if (bon.notes) card.append(txt('small', bon.notes, 'bon-notes-text'));
 
     const foot = document.createElement('div');
     foot.className = 'bon-card-foot';
-    foot.append(txt('strong', bon.amount !== null && bon.amount !== undefined ? money(bon.amount) : '—', 'bon-amount-text'));
 
     const btns = document.createElement('div');
     btns.className = 'bon-card-actions';
 
-    const editBtn = txt('button', '✏', 'btn-edit');
+    const previewBtn = document.createElement('button');
+    previewBtn.type = 'button';
+    previewBtn.className = 'bon-action-btn';
+    previewBtn.append(
+      makeSvgIcon('<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>', 13),
+      txt('span', t('bonPreviewLabel'))
+    );
+    previewBtn.addEventListener('click', () => loadBonIntoEditor(bon, 'preview'));
+
+    const editBtn = document.createElement('button');
     editBtn.type = 'button';
-    editBtn.title = t('edit');
+    editBtn.className = 'bon-action-btn';
+    editBtn.append(
+      makeSvgIcon('<path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>', 13),
+      txt('span', t('edit'))
+    );
     editBtn.addEventListener('click', () => {
-      $('bon-edit-id').value = bon.id;
-      $('bon-voucher-num').value = bon.voucherNumber || '';
-      $('bon-order-num').value = bon.orderNumber || '';
-      $('bon-amount').value = bon.amount !== null && bon.amount !== undefined ? bon.amount : '';
-      $('bon-date').value = bon.date || '';
-      $('bon-items').value = bon.itemsText || '';
-      $('bon-notes').value = bon.notes || '';
-      $('bon-voucher-num').focus();
+      loadBonIntoEditor(bon, 'edit');
+      $('bon-supplier')?.focus();
     });
 
-    const printBtn = txt('button', '🖨', 'btn-edit');
+    const printBtn = document.createElement('button');
     printBtn.type = 'button';
-    printBtn.title = t('confirmPrint');
-    printBtn.addEventListener('click', () => {
-      const area = $('bon-print-area');
-      if (!area) return;
-      area.replaceChildren();
-      area.dir = language === 'ar' ? 'rtl' : 'ltr';
-      const h = document.createElement('div');
-      h.className = 'receipt-header';
-      h.append(
-        txt('div', data.shopName || 'BOUTIQUE', 'receipt-shop-name'),
-        txt('div', `${t('bonVoucherNumber')}: ${bon.voucherNumber || '-'}`, 'receipt-sale-id'),
-        txt('div', `${t('bonDate')}: ${bon.date || '-'}`, 'receipt-date')
-      );
-      area.append(h, txt('div', '', 'receipt-divider'));
-      if (bon.orderNumber) area.append(txt('p', `${t('bonOrderNumber')}: ${bon.orderNumber}`));
-      if (bon.itemsText) area.append(txt('p', bon.itemsText));
-      if (bon.amount !== null && bon.amount !== undefined) area.append(txt('strong', `${t('bonAmount')}: ${money(bon.amount)}`));
-      if (bon.notes) area.append(txt('p', bon.notes));
-      document.body.classList.add('printing-bon');
-      window.boutique.print().finally(() => document.body.classList.remove('printing-bon'));
-    });
+    printBtn.className = 'bon-action-btn is-print';
+    printBtn.append(
+      makeSvgIcon('<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>', 13),
+      txt('span', t('confirmPrint'))
+    );
+    printBtn.addEventListener('click', () => printBonDocument(bon));
 
-    const delBtn = txt('button', '🗑', 'btn-delete');
+    const delBtn = document.createElement('button');
     delBtn.type = 'button';
+    delBtn.className = 'bon-action-btn is-delete';
+    delBtn.append(
+      makeSvgIcon('<polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>', 13),
+      txt('span', t('delete'))
+    );
     delBtn.addEventListener('click', async () => {
-      const ok = await customConfirm(t('delete'), bon.voucherNumber || 'Bon', '🗑');
+      const ok = await customConfirm(t('delete'), bon.voucherNumber || bon.orderNumber || 'Bon', '×');
       if (!ok) return;
       const res = await window.boutique.deleteBon(bon.id);
       data.bons = res.bons || [];
+      if ($('bon-edit-id')?.value === bon.id) resetBonFormState();
       renderBons();
       notice(t('bonDeleted'));
     });
 
-    btns.append(editBtn, printBtn, delBtn);
+    btns.append(previewBtn, editBtn, printBtn, delBtn);
     foot.append(btns);
     card.append(foot);
     listEl.append(card);
   }
 }
 
+document.querySelectorAll('#bon-type-picker .bons-pick-btn').forEach(btn => {
+  btn.addEventListener('click', () => setBonTypeSelection(btn.dataset.pickType));
+});
+
+document.querySelectorAll('#bons-mode-switch .bons-mode-btn').forEach(btn => {
+  btn.addEventListener('click', () => setBonComposerMode(btn.dataset.bmode));
+});
+
+document.querySelectorAll('#bons-type-filter-tabs .bons-filter-tab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    bonsTypeFilter = btn.dataset.btype || 'all';
+    document.querySelectorAll('#bons-type-filter-tabs .bons-filter-tab').forEach(b => {
+      b.classList.toggle('active', b === btn);
+    });
+    renderBons();
+  });
+});
+
+$('bons-status-filter')?.addEventListener('change', renderBons);
+
+$('bon-add-line-btn')?.addEventListener('click', () => {
+  bonLinesState.push({ name: '', qty: 1, unitPrice: '' });
+  renderBonLinesEditor();
+  const names = document.querySelectorAll('#bon-lines-container .bon-line-name');
+  names[names.length - 1]?.focus();
+});
+
+$('bon-amount')?.addEventListener('input', () => {
+  bonAmountManual = $('bon-amount').value.trim() !== '';
+});
+
+$('bon-new-btn')?.addEventListener('click', () => {
+  resetBonFormState();
+  $('bon-supplier')?.focus();
+});
+
+$('bon-preview-edit-btn')?.addEventListener('click', () => setBonComposerMode('edit'));
+$('bon-preview-print-btn')?.addEventListener('click', () => {
+  printBonDocument(activePreviewBon || collectBonDraftFromForm());
+});
+
 $('bon-form')?.addEventListener('submit', async event => {
   event.preventDefault();
   try {
+    const cleanLines = bonLinesState
+      .map(l => ({
+        name: String(l.name || '').trim(),
+        qty: Math.max(1, Number(l.qty) || 1),
+        unitPrice: Math.max(0, Number(l.unitPrice) || 0)
+      }))
+      .filter(l => l.name);
     const res = await window.boutique.saveBon({
-      id: $('bon-edit-id').value || null,
-      voucherNumber: $('bon-voucher-num').value,
-      orderNumber: $('bon-order-num').value,
-      amount: $('bon-amount').value,
-      date: $('bon-date').value,
-      itemsText: $('bon-items').value,
-      notes: $('bon-notes').value,
+      id: $('bon-edit-id')?.value || null,
+      type: $('bon-type-input')?.value || 'commande',
+      status: $('bon-status-input')?.value || 'pending',
+      supplier: $('bon-supplier')?.value || '',
+      voucherNumber: $('bon-voucher-num')?.value || '',
+      orderNumber: $('bon-order-num')?.value || '',
+      amount: $('bon-amount')?.value ?? '',
+      date: $('bon-date')?.value || '',
+      lines: cleanLines,
+      itemsText: cleanLines.map(l => `${l.qty}x ${l.name}`).join(', '),
+      notes: $('bon-notes')?.value || '',
       createdBy: activeAccount ? `${activeAccount.firstName} ${activeAccount.lastName}`.trim() : ''
     });
     data.bons = res.bons || [];
-    $('bon-form').reset();
-    $('bon-edit-id').value = '';
-    if ($('bon-date')) $('bon-date').value = isoDateKey(new Date());
+    resetBonFormState();
     renderBons();
     notice(t('bonSaved'));
   } catch (err) {
@@ -3619,13 +4875,18 @@ $('bon-form')?.addEventListener('submit', async event => {
   }
 });
 
-$('bon-reset-btn')?.addEventListener('click', () => {
-  $('bon-form')?.reset();
-  if ($('bon-edit-id')) $('bon-edit-id').value = '';
-  if ($('bon-date')) $('bon-date').value = isoDateKey(new Date());
-});
+$('bon-reset-btn')?.addEventListener('click', resetBonFormState);
 
 $('bons-search')?.addEventListener('input', renderBons);
+$('bons-search-clear')?.addEventListener('click', () => {
+  if ($('bons-search')) {
+    $('bons-search').value = '';
+    $('bons-search').focus();
+  }
+  renderBons();
+});
+
+renderBonLinesEditor();
 
 // ══════════════════════════════════════════════
 // FUSION JSON & NOTIFICATION DE MISE À JOUR
@@ -3697,24 +4958,62 @@ window.addEventListener('beforeunload', () => {
     $('history-search')?.addEventListener('input', renderHistory);
     $('history-type-filter')?.addEventListener('change', renderHistory);
     $('history-date')?.addEventListener('change', renderHistory);
-
-    // Bouton cyclique de mise en page
-    $('pos-layout-toggle')?.addEventListener('click', cyclePosLayout);
-    applyPosLayout(getActiveLayout());
-
-    // Bouton Remboursement dans l'en-tête de la caisse
-    $('open-refund')?.addEventListener('click', () => activateTab('refund'));
-
-    // Module Remboursements
-    $('refund-search')?.addEventListener('input', renderRefund);
-    $('refund-barcode')?.addEventListener('input', renderRefund);
-    $('refund-barcode')?.addEventListener('keydown', e => {
+    $('history-barcode')?.addEventListener('input', renderHistory);
+    $('history-barcode')?.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === 'Tab') {
         e.preventDefault();
-        renderRefund();
+        renderHistory();
       }
     });
-    renderRefund();
+    $('history-barcode-clear')?.addEventListener('click', () => {
+      if ($('history-barcode')) {
+        $('history-barcode').value = '';
+        $('history-barcode').focus();
+      }
+      renderHistory();
+    });
+
+    $('scope-mine-btn')?.addEventListener('click', () => {
+      historyScope = 'mine';
+      renderHistory();
+    });
+    $('scope-all-btn')?.addEventListener('click', () => {
+      historyScope = 'all';
+      renderHistory();
+    });
+    document.querySelectorAll('#history-subtabs .history-subtab').forEach(btn => {
+      btn.addEventListener('click', () => setHistorySubView(btn.dataset.hview));
+    });
+    setHistorySubView('sales');
+
+    // Sélecteur visuel d'interface de caisse + bouton cycle rapide
+    $('pos-layout-toggle')?.addEventListener('click', e => {
+      e.stopPropagation();
+      togglePosLayoutMenu();
+    });
+    $('pos-layout-next-btn')?.addEventListener('click', e => {
+      e.stopPropagation();
+      cyclePosLayout();
+    });
+    document.querySelectorAll('#pos-layout-menu .pos-layout-card').forEach(card => {
+      card.addEventListener('click', e => {
+        e.stopPropagation();
+        const chosen = card.dataset.layout || 'layout2';
+        togglePosLayoutMenu(false);
+        setPosLayout(chosen, { navigateToPos: true, showNotice: true });
+      });
+    });
+    document.addEventListener('click', e => {
+      const menu = $('pos-layout-menu');
+      const btn = $('pos-layout-toggle');
+      if (menu && !menu.hidden && !menu.contains(e.target) && btn && !btn.contains(e.target)) {
+        togglePosLayoutMenu(false);
+      }
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') togglePosLayoutMenu(false);
+    });
+    applyPosLayout(getActiveLayout());
 
     // Restaurer session si rechargement dans la même fenêtre, sinon Gate au démarrage si profils existants
     try {
@@ -3726,6 +5025,8 @@ window.addEventListener('beforeunload', () => {
         startWorkTimer();
       }
     } catch {}
+    renderHistory();
+    renderTodayTotal();
 
     if ((data.accounts || []).length > 0 && !activeAccount) {
       openProfileGate();

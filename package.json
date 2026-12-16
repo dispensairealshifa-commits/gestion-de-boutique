@@ -7,17 +7,15 @@
   "author": "Abdelwahab",
   "main": "electron/main.cjs",
   "scripts": {
-    "start": "node node_modules/electron/cli.js .",
+    "dev": "node server.js",
+    "start": "node server.js",
     "server": "node server.js",
-    "build:win": "node node_modules/electron-builder/cli.js --win nsis"
+    "build": "node --check server.js && node --check whatsapp-service.js",
+    "lint": "node --check server.js && node --check whatsapp-service.js && node --check js/api-bridge.js && node --check js/app.js && node --check js/dettes.js && node --check js/product-dialog-ui.js && node --check js/product-translations.js"
   },
   "dependencies": {
     "@whiskeysockets/baileys": "^7.0.0-rc14",
     "qrcode": "^1.5.4"
-  },
-  "devDependencies": {
-    "electron": "44.9.0",
-    "electron-builder": "^26.0.12"
   },
   "build": {
     "appId": "com.abdelwahab.caisseboutique",

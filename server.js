@@ -132,7 +132,9 @@ function startServer(options = {}) {
   const BACKUPS_DIR = path.join(DATA_DIR, 'backups');
   const DB_FILE = path.join(DATA_DIR, 'boutique-db.json');
   const DB_BACKUP_FILE = path.join(DATA_DIR, 'boutique-db.backup.json');
-  const AUTO_OPEN_BROWSER = options.autoOpenBrowser !== undefined ? Boolean(options.autoOpenBrowser) : !process.env.NO_AUTO_OPEN;
+  const AUTO_OPEN_BROWSER = options.autoOpenBrowser !== undefined
+    ? Boolean(options.autoOpenBrowser)
+    : (process.platform === 'win32' && !process.env.NO_AUTO_OPEN);
   let pendingUpdateNotice = null;
 
   // Créer les dossiers de stockage local
@@ -417,7 +419,7 @@ function getFullData() {
     noPrinterMode: db.settings.noPrinterMode === '1',
     allowZeroStock: db.settings.allowZeroStock !== '0',
     scanBeep: db.settings.scanBeep !== '0',
-    posLayout: ['layout1','layout2','layout3'].includes(db.settings.posLayout) ? db.settings.posLayout : 'layout2',
+    posLayout: ['layout1','layout2','layout3','layout4'].includes(db.settings.posLayout) ? db.settings.posLayout : 'layout2',
     productDisplayOrder: Array.isArray(db.settings.productDisplayOrder) ? db.settings.productDisplayOrder : [],
     pin: db.settings.pin || '2002',
     debtEnabled,
@@ -439,7 +441,7 @@ function getFullData() {
       firstName: a.firstName,
       lastName: a.lastName,
       createdAt: a.createdAt,
-      posLayout: ['layout1','layout2','layout3'].includes(a.posLayout) ? a.posLayout : (db.settings.posLayout || 'layout2')
+      posLayout: ['layout1','layout2','layout3','layout4'].includes(a.posLayout) ? a.posLayout : (db.settings.posLayout || 'layout2')
     })),
     bons: (db.bons || []).slice().reverse()
   };
@@ -490,6 +492,142 @@ function computeWorkedMs(sessions, nowMs = Date.now()) {
   return total;
 }
 
+function getSaleRefundedTotal(sale) {
+  if (!sale) return 0;
+  const total = Number(sale.total) || 0;
+  if (sale.status === 'refunded') return total;
+  return Math.min(total, Math.max(0, Number(sale.refundedTotal) || 0));
+}
+
+function getEffectiveSaleTotal(sale) {
+  if (!sale) return 0;
+  const total = Number(sale.total) || 0;
+  if (sale.status === 'refunded') return 0;
+  return Math.max(0, total - getSaleRefundedTotal(sale));
+}
+
+function getEffectiveItemQuantity(sale, item) {
+  const qty = Number(item?.quantity) || 0;
+  if (sale?.status === 'refunded') return 0;
+  const returned = Math.min(qty, Math.max(0, Number(item?.refundedQty) || 0));
+  return Math.max(0, qty - returned);
+}
+
+function getPriorDayCashRefundsForDate(sales, targetDateKey, accountId = '') {
+  let amount = 0;
+  let count = 0;
+  for (const s of (sales || [])) {
+    if (isSameLocalDate(s, targetDateKey)) continue;
+    if (s.paymentMethod === 'debt') continue;
+    const events = Array.isArray(s.refunds) && s.refunds.length
+      ? s.refunds
+      : (s.status === 'refunded' && s.refund ? [{ ...s.refund, amount: Number(s.total) || 0 }] : []);
+    for (const ev of events) {
+      if (!ev?.timestamp) continue;
+      const d = new Date(ev.timestamp);
+      if (Number.isNaN(d.getTime()) || getLocalDateKey(d) !== targetDateKey) continue;
+      if (accountId && (ev.cashierId || s.cashierId) !== accountId) continue;
+      const evAmt = Number(ev.amount) || 0;
+      if (evAmt > 0) {
+        amount += evAmt;
+        count++;
+      }
+    }
+  }
+  return { amount, count };
+}
+
+function getTodayRefundMetrics(sales, targetDateKey, accountId = '') {
+  let refundedTotal = 0;
+  let refundsCount = 0;
+  for (const s of (sales || [])) {
+    const events = Array.isArray(s.refunds) && s.refunds.length
+      ? s.refunds
+      : (s.status === 'refunded' && s.refund ? [{ ...s.refund, amount: Number(s.total) || 0 }] : []);
+    if (events.length) {
+      for (const ev of events) {
+        if (!ev?.timestamp) continue;
+        const d = new Date(ev.timestamp);
+        if (Number.isNaN(d.getTime()) || getLocalDateKey(d) !== targetDateKey) continue;
+        if (accountId && (ev.cashierId || s.cashierId) !== accountId) continue;
+        refundedTotal += Number(ev.amount) || 0;
+        refundsCount++;
+      }
+    } else if (s.status === 'refunded' && isSameLocalDate(s, targetDateKey)) {
+      if (accountId && s.cashierId !== accountId) continue;
+      refundedTotal += Number(s.total) || 0;
+      refundsCount++;
+    }
+  }
+  return { refundedTotal: Math.round(refundedTotal), refundsCount };
+}
+
+function getTodayRefundEvents(sales, targetDateKey, accountId = '') {
+  const list = [];
+  for (const s of (sales || [])) {
+    const events = Array.isArray(s.refunds) && s.refunds.length
+      ? s.refunds
+      : (s.status === 'refunded' && s.refund ? [{ ...s.refund, amount: Number(s.total) || 0, items: s.items || [] }] : []);
+    if (events.length) {
+      for (const ev of events) {
+        if (!ev?.timestamp) continue;
+        const d = new Date(ev.timestamp);
+        if (Number.isNaN(d.getTime()) || getLocalDateKey(d) !== targetDateKey) continue;
+        if (accountId && (ev.cashierId || s.cashierId) !== accountId) continue;
+        list.push({
+          id: ev.id || '',
+          saleId: s.id,
+          timestamp: ev.timestamp,
+          soldAt: s.timestamp || s.date || '',
+          mode: ev.mode === 'exchange' ? 'exchange' : 'refund',
+          cashierId: ev.cashierId || s.cashierId || null,
+          cashierName: ev.cashierName || s.cashierName || '',
+          soldCashierName: s.cashierName || '',
+          reason: ev.reason || '',
+          amount: Math.round(Number(ev.amount) || 0),
+          items: Array.isArray(ev.items) && ev.items.length
+            ? ev.items.map(it => ({
+                barcode: it.barcode || '',
+                name: it.name || it.barcode || 'Article',
+                quantity: Number(it.quantity) || 1,
+                price: Number(it.price) || 0,
+                amount: Math.round(Number(it.amount) || (Number(it.price) || 0) * (Number(it.quantity) || 1))
+              }))
+            : (Array.isArray(s.items) ? s.items.map(it => ({
+                barcode: it.barcode || '',
+                name: it.name || it.barcode || 'Article',
+                quantity: Number(it.quantity) || 1,
+                price: Number(it.price) || 0,
+                amount: Math.round((Number(it.price) || 0) * (Number(it.quantity) || 1))
+              })) : [])
+        });
+      }
+    } else if (s.status === 'refunded' && isSameLocalDate(s, targetDateKey)) {
+      if (accountId && s.cashierId !== accountId) continue;
+      list.push({
+        id: '',
+        saleId: s.id,
+        timestamp: s.timestamp || new Date().toISOString(),
+        soldAt: s.timestamp || s.date || '',
+        mode: 'refund',
+        cashierId: s.cashierId || null,
+        cashierName: s.cashierName || '',
+        soldCashierName: s.cashierName || '',
+        reason: '',
+        amount: Math.round(Number(s.total) || 0),
+        items: Array.isArray(s.items) ? s.items.map(it => ({
+          barcode: it.barcode || '',
+          name: it.name || it.barcode || 'Article',
+          quantity: Number(it.quantity) || 1,
+          price: Number(it.price) || 0,
+          amount: Math.round((Number(it.price) || 0) * (Number(it.quantity) || 1))
+        })) : []
+      });
+    }
+  }
+  return list.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+}
+
 function buildFicheTechnique(accountId = '', dateKey = getLocalDateKey()) {
   const now = new Date();
   const targetDate = dateKey || getLocalDateKey(now);
@@ -499,10 +637,14 @@ function buildFicheTechnique(accountId = '', dateKey = getLocalDateKey()) {
   const daySales = (db.sales || []).filter(s => isSameLocalDate(s, targetDate));
   const filteredSales = accountId ? daySales.filter(s => s.cashierId === accountId) : daySales;
 
-  const totalTickets = filteredSales.length;
-  const caTotal = filteredSales.reduce((acc, s) => acc + (Number(s.total) || 0), 0);
-  const totalEspeces = filteredSales.filter(s => s.paymentMethod !== 'debt').reduce((acc, s) => acc + (Number(s.total) || 0), 0);
-  const totalDettes = filteredSales.filter(s => s.paymentMethod === 'debt').reduce((acc, s) => acc + (Number(s.total) || 0), 0);
+  const priorCash = getPriorDayCashRefundsForDate(db.sales, targetDate, accountId);
+  const refundMetrics = getTodayRefundMetrics(db.sales, targetDate, accountId);
+  const refundEvents = getTodayRefundEvents(db.sales, targetDate, accountId);
+
+  const totalTickets = filteredSales.filter(s => s.status !== 'refunded').length;
+  const caTotal = filteredSales.reduce((acc, s) => acc + getEffectiveSaleTotal(s), 0) - priorCash.amount;
+  const totalEspeces = filteredSales.filter(s => s.paymentMethod !== 'debt').reduce((acc, s) => acc + getEffectiveSaleTotal(s), 0) - priorCash.amount;
+  const totalDettes = filteredSales.filter(s => s.paymentMethod === 'debt').reduce((acc, s) => acc + getEffectiveSaleTotal(s), 0);
 
   const dayPayments = (db.creditPayments || []).filter(p => isSameLocalDate(p, targetDate));
   const totalVersements = dayPayments.reduce((acc, p) => acc + (Number(p.amount) || 0), 0);
@@ -519,8 +661,10 @@ function buildFicheTechnique(accountId = '', dateKey = getLocalDateKey()) {
   for (const v of filteredSales) {
     if (Array.isArray(v.items)) {
       for (const it of v.items) {
+        const netQty = getEffectiveItemQuantity(v, it);
+        if (netQty <= 0) continue;
         const nom = it.name || it.barcode || 'Article';
-        quantitesParProduit[nom] = (quantitesParProduit[nom] || 0) + (Number(it.quantity) || 1);
+        quantitesParProduit[nom] = (quantitesParProduit[nom] || 0) + netQty;
       }
     }
   }
@@ -535,6 +679,8 @@ function buildFicheTechnique(accountId = '', dateKey = getLocalDateKey()) {
 
   const cashierBreakdown = (db.accounts || []).map(acc => {
     const cSales = daySales.filter(s => s.cashierId === acc.id);
+    const cPrior = getPriorDayCashRefundsForDate(db.sales, targetDate, acc.id);
+    const cRefunds = getTodayRefundMetrics(db.sales, targetDate, acc.id);
     const cSessions = (db.accountSessions || []).filter(s => {
       const d = new Date(s.loginAt);
       return !Number.isNaN(d.getTime()) && getLocalDateKey(d) === targetDate && s.accountId === acc.id;
@@ -542,10 +688,12 @@ function buildFicheTechnique(accountId = '', dateKey = getLocalDateKey()) {
     return {
       accountId: acc.id,
       name: `${acc.firstName} ${acc.lastName}`.trim(),
-      ticketsCount: cSales.length,
-      salesTotal: Math.round(cSales.reduce((a, s) => a + (Number(s.total) || 0), 0)),
-      cashTotal: Math.round(cSales.filter(s => s.paymentMethod !== 'debt').reduce((a, s) => a + (Number(s.total) || 0), 0)),
-      debtTotal: Math.round(cSales.filter(s => s.paymentMethod === 'debt').reduce((a, s) => a + (Number(s.total) || 0), 0)),
+      ticketsCount: cSales.filter(s => s.status !== 'refunded').length,
+      salesTotal: Math.round(cSales.reduce((a, s) => a + getEffectiveSaleTotal(s), 0) - cPrior.amount),
+      cashTotal: Math.round(cSales.filter(s => s.paymentMethod !== 'debt').reduce((a, s) => a + getEffectiveSaleTotal(s), 0) - cPrior.amount),
+      debtTotal: Math.round(cSales.filter(s => s.paymentMethod === 'debt').reduce((a, s) => a + getEffectiveSaleTotal(s), 0)),
+      refundedTotal: cRefunds.refundedTotal,
+      refundsCount: cRefunds.refundsCount,
       workedMs: computeWorkedMs(cSessions),
       sessions: cSessions.map(s => ({ loginAt: s.loginAt, logoutAt: s.logoutAt, durationMs: s.durationMs || 0 }))
     };
@@ -562,6 +710,9 @@ function buildFicheTechnique(accountId = '', dateKey = getLocalDateKey()) {
     totalEspeces: Math.round(totalEspeces),
     totalDettes: Math.round(totalDettes),
     totalVersements: Math.round(totalVersements),
+    totalRefunded: refundMetrics.refundedTotal,
+    refundsCount: refundMetrics.refundsCount,
+    refundEvents,
     soldeCaisseEspeces: Math.round(soldeCaisseEspeces),
     workedMs,
     sessions: daySessions.map(s => ({
@@ -719,25 +870,14 @@ function genererBilanDuJourTexte() {
   const heureLisible = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 
   // Ventes du jour (sur base timestamp ISO en heure locale ou champ date)
-  const ventesDuJour = (db.sales || []).filter(s => {
-    if (s.timestamp) {
-      const d = new Date(s.timestamp);
-      if (!Number.isNaN(d.getTime())) return getLocalDateKey(d) === aujourdhuiStr;
-    }
-    if (s.date && typeof s.date === 'string') {
-      const match = s.date.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-      if (match) {
-        const dStr = `${match[3]}-${match[2].padStart(2, '0')}-${match[1].padStart(2, '0')}`;
-        return dStr === aujourdhuiStr;
-      }
-    }
-    return false;
-  });
+  const ventesDuJour = (db.sales || []).filter(s => isSameLocalDate(s, aujourdhuiStr));
+  const priorCash = getPriorDayCashRefundsForDate(db.sales, aujourdhuiStr);
+  const refundMetrics = getTodayRefundMetrics(db.sales, aujourdhuiStr);
 
-  const totalTickets = ventesDuJour.length;
-  const caTotal = ventesDuJour.reduce((acc, s) => acc + (Number(s.total) || 0), 0);
-  const totalEspeces = ventesDuJour.filter(s => s.paymentMethod !== 'debt').reduce((acc, s) => acc + (Number(s.total) || 0), 0);
-  const totalDettes = ventesDuJour.filter(s => s.paymentMethod === 'debt').reduce((acc, s) => acc + (Number(s.total) || 0), 0);
+  const totalTickets = ventesDuJour.filter(s => s.status !== 'refunded').length;
+  const caTotal = ventesDuJour.reduce((acc, s) => acc + getEffectiveSaleTotal(s), 0) - priorCash.amount;
+  const totalEspeces = ventesDuJour.filter(s => s.paymentMethod !== 'debt').reduce((acc, s) => acc + getEffectiveSaleTotal(s), 0) - priorCash.amount;
+  const totalDettes = ventesDuJour.filter(s => s.paymentMethod === 'debt').reduce((acc, s) => acc + getEffectiveSaleTotal(s), 0);
 
   // Versements de remboursement reçus aujourd'hui (heure locale)
   const versementsDuJour = (db.creditPayments || []).filter(p => {
@@ -750,16 +890,18 @@ function genererBilanDuJourTexte() {
   });
   const totalVersements = versementsDuJour.reduce((acc, p) => acc + (Number(p.amount) || 0), 0);
 
-  // Solde espèces réel estimé encaissé aujourd'hui = ventes espèces + versements de dettes reçus
+  // Solde espèces réel estimé encaissé aujourd'hui = ventes espèces nettes + versements de dettes reçus
   const soldeCaisseEspeces = totalEspeces + totalVersements;
 
-  // Top produit le plus vendu du jour
+  // Top produit le plus vendu du jour (hors articles remboursés)
   const quantitesParProduit = {};
   for (const v of ventesDuJour) {
     if (Array.isArray(v.items)) {
       for (const it of v.items) {
+        const netQty = getEffectiveItemQuantity(v, it);
+        if (netQty <= 0) continue;
         const nom = it.name || it.barcode || 'Article';
-        quantitesParProduit[nom] = (quantitesParProduit[nom] || 0) + (Number(it.quantity) || 1);
+        quantitesParProduit[nom] = (quantitesParProduit[nom] || 0) + netQty;
       }
     }
   }
@@ -767,19 +909,33 @@ function genererBilanDuJourTexte() {
   const produitsTries = Object.entries(quantitesParProduit).sort((a, b) => b[1] - a[1]);
   const top1 = produitsTries[0] ? `${produitsTries[0][0]} (${produitsTries[0][1]} vendus)` : 'Aucun article vendu';
 
+  const refundEvents = getTodayRefundEvents(db.sales, aujourdhuiStr);
+
   const nomBoutique = db.settings.shopName || 'Ma Boutique';
   const telBoutique = db.settings.shopPhone ? `\n☎ Contact : ${db.settings.shopPhone}` : '';
+  const ligneRemboursements = refundMetrics.refundsCount > 0
+    ? `\n↩ *Retours / remboursements déduits :* -${refundMetrics.refundedTotal.toLocaleString('fr-FR')} DA (${refundMetrics.refundsCount})`
+    : '';
+
+  const detailsRetours = refundEvents.length
+    ? '\n\n📋 *Détail des retours du jour :*\n' + refundEvents.slice(0, 8).map(ev => {
+        const hhmm = new Date(ev.timestamp).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        const who = ev.cashierName || 'Caisse';
+        const itemsTxt = (ev.items || []).map(i => `${i.name} ×${i.quantity}`).join(', ');
+        return `• ${hhmm} — ${who} : ${itemsTxt} (-${ev.amount.toLocaleString('fr-FR')} DA)`;
+      }).join('\n')
+    : '';
 
   const message = `📊 *BILAN DE CAISSE (TICKET Z) — ${nomBoutique.toUpperCase()}*${telBoutique}
 📅 *Date :* ${dateLisible} à ${heureLisible}
 
-🧾 *Total des reçus émis :* ${totalTickets} ticket(s)
-💰 *Chiffre d'affaires total :* ${Math.round(caTotal).toLocaleString('fr-FR')} DA
-💵 *Espèces encaissées :* ${Math.round(totalEspeces).toLocaleString('fr-FR')} DA
+🧾 *Total des reçus actifs :* ${totalTickets} ticket(s)
+💰 *Chiffre d'affaires net :* ${Math.round(caTotal).toLocaleString('fr-FR')} DA
+💵 *Espèces encaissées (net) :* ${Math.round(totalEspeces).toLocaleString('fr-FR')} DA
 📝 *Ventes à crédit (Corsi) :* ${Math.round(totalDettes).toLocaleString('fr-FR')} DA
-🤝 *Remboursements dettes reçus :* ${Math.round(totalVersements).toLocaleString('fr-FR')} DA
+🤝 *Remboursements dettes reçus :* ${Math.round(totalVersements).toLocaleString('fr-FR')} DA${ligneRemboursements}
 ━━━━━━━━━━━━━━━━━━
-💼 *TOTAL ENCAISSÉ EN CAISSE :* ${Math.round(soldeCaisseEspeces).toLocaleString('fr-FR')} DA
+💼 *TOTAL ENCAISSÉ EN CAISSE :* ${Math.round(soldeCaisseEspeces).toLocaleString('fr-FR')} DA${detailsRetours}
 
 🏆 *Produit le plus vendu :*
 👉 ${top1}
@@ -794,6 +950,8 @@ function genererBilanDuJourTexte() {
     totalEspeces: Math.round(totalEspeces),
     totalDettes: Math.round(totalDettes),
     totalVersements: Math.round(totalVersements),
+    totalRefunded: refundMetrics.refundedTotal,
+    refundsCount: refundMetrics.refundsCount,
     soldeCaisseEspeces: Math.round(soldeCaisseEspeces),
     topProduit: top1,
     message
@@ -1067,12 +1225,22 @@ const server = http.createServer(async (req, res) => {
         const totalWorkedMs = computeWorkedMs(sessions);
         const todayWorkedMs = computeWorkedMs(todaySessions);
         const todaySales = (db.sales || []).filter(s => s.cashierId === acc.id && isSameLocalDate(s, todayKey));
+        const priorCash = getPriorDayCashRefundsForDate(db.sales, todayKey, acc.id);
+        const refundMetrics = getTodayRefundMetrics(db.sales, todayKey, acc.id);
+        const todaySalesTotal = Math.round(todaySales.reduce((a, s) => a + getEffectiveSaleTotal(s), 0) - priorCash.amount);
         return {
           id: acc.id,
           firstName: acc.firstName,
           lastName: acc.lastName,
           createdAt: acc.createdAt,
-          posLayout: ['layout1','layout2','layout3'].includes(acc.posLayout) ? acc.posLayout : (db.settings.posLayout || 'layout2')
+          isOnline: sessions.some(s => !s.logoutAt),
+          todayWorkedMs,
+          totalWorkedMs,
+          todayTickets: todaySales.filter(s => s.status !== 'refunded').length,
+          todaySalesTotal,
+          todayRefundedTotal: refundMetrics.refundedTotal,
+          sessions: sessions.slice(0, 12),
+          posLayout: ['layout1','layout2','layout3','layout4'].includes(acc.posLayout) ? acc.posLayout : (db.settings.posLayout || 'layout2')
         };
       });
       return sendJson(res, 200, { accounts });
@@ -1154,7 +1322,7 @@ const server = http.createServer(async (req, res) => {
       saveDatabaseSync();
       return sendJson(res, 200, {
         success: true,
-        account: { id: acc.id, firstName: acc.firstName, lastName: acc.lastName, posLayout: ['layout1','layout2','layout3'].includes(acc.posLayout) ? acc.posLayout : (db.settings.posLayout || 'layout2') },
+        account: { id: acc.id, firstName: acc.firstName, lastName: acc.lastName, posLayout: ['layout1','layout2','layout3','layout4'].includes(acc.posLayout) ? acc.posLayout : (db.settings.posLayout || 'layout2') },
         session
       });
     }
@@ -1224,16 +1392,28 @@ const server = http.createServer(async (req, res) => {
       if (!bon || typeof bon !== 'object') {
         return sendJson(res, 400, { error: 'Données du bon invalides.' });
       }
+      const type = bon.type === 'livraison' ? 'livraison' : 'commande';
+      const status = ['pending', 'received', 'paid'].includes(bon.status) ? bon.status : 'pending';
+      const supplier = String(bon.supplier || '').trim();
       const voucherNumber = String(bon.voucherNumber || '').trim();
       const orderNumber = String(bon.orderNumber || '').trim();
-      const itemsText = String(bon.itemsText || '').trim();
+      const rawLines = Array.isArray(bon.lines) ? bon.lines : [];
+      const lines = rawLines
+        .map(l => ({
+          name: String(l?.name || '').trim(),
+          qty: Math.max(1, Number(l?.qty) || 1),
+          unitPrice: Math.max(0, Number(l?.unitPrice) || 0)
+        }))
+        .filter(l => l.name);
+      const computedFromLines = lines.reduce((sum, l) => sum + l.qty * l.unitPrice, 0);
+      const itemsText = String(bon.itemsText || '').trim() || lines.map(l => `${l.qty}x ${l.name}`).join(', ');
       const notes = String(bon.notes || '').trim();
       const hasAmount = bon.amount !== undefined && bon.amount !== null && String(bon.amount).trim() !== '';
-      const amount = hasAmount ? Number(bon.amount) : null;
-      if (hasAmount && (!Number.isFinite(amount) || amount < 0)) {
+      const amount = hasAmount ? Number(bon.amount) : (lines.length && computedFromLines > 0 ? computedFromLines : null);
+      if (amount !== null && (!Number.isFinite(amount) || amount < 0)) {
         return sendJson(res, 400, { error: 'Montant invalide.' });
       }
-      if (!voucherNumber && !orderNumber && !itemsText && !hasAmount && !notes) {
+      if (!voucherNumber && !orderNumber && !supplier && !itemsText && !lines.length && amount === null && !notes) {
         return sendJson(res, 400, { error: 'Veuillez renseigner au moins un champ.' });
       }
       const nowIso = new Date().toISOString();
@@ -1241,8 +1421,12 @@ const server = http.createServer(async (req, res) => {
       if (bon.id) {
         const existing = db.bons.find(b => b.id === bon.id);
         if (!existing) return sendJson(res, 404, { error: 'Bon introuvable.' });
-        existing.voucherNumber = voucherNumber;
+        existing.type = type;
+        existing.status = status;
+        existing.supplier = supplier;
+        existing.voucherNumber = voucherNumber || existing.voucherNumber;
         existing.orderNumber = orderNumber;
+        existing.lines = lines;
         existing.itemsText = itemsText;
         existing.amount = amount;
         existing.date = date;
@@ -1251,8 +1435,12 @@ const server = http.createServer(async (req, res) => {
       } else {
         db.bons.push({
           id: `BON-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+          type,
+          status,
+          supplier,
           voucherNumber: voucherNumber || `B-${String(db.bons.length + 1).padStart(3, '0')}`,
           orderNumber,
+          lines,
           itemsText,
           amount,
           date,
@@ -1262,6 +1450,19 @@ const server = http.createServer(async (req, res) => {
           updatedAt: nowIso
         });
       }
+      saveDatabaseSync();
+      return sendJson(res, 200, { success: true, bons: db.bons.slice().reverse() });
+    }
+
+    if (pathname === '/api/bons/status' && req.method === 'POST') {
+      const { id, status } = await readJsonBody(req);
+      if (!id || !['pending', 'received', 'paid'].includes(status)) {
+        return sendJson(res, 400, { error: 'Statut ou identifiant invalide.' });
+      }
+      const existing = (db.bons || []).find(b => b.id === id);
+      if (!existing) return sendJson(res, 404, { error: 'Bon introuvable.' });
+      existing.status = status;
+      existing.updatedAt = new Date().toISOString();
       saveDatabaseSync();
       return sendJson(res, 200, { success: true, bons: db.bons.slice().reverse() });
     }
@@ -1575,35 +1776,157 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 200, { success: true });
     }
 
-    // 13c. Remboursement / échange
+    // 13c. Remboursement / échange (total ou article par article)
     if (pathname === '/api/sale/refund' && req.method === 'POST') {
-      const { token, saleId, mode, cashierId, cashierName, reason } = await readJsonBody(req);
+      const { token, saleId, mode, cashierId, cashierName, reason, items } = await readJsonBody(req);
       if (token) verifierAdmin(token);
       if (!saleId) return sendJson(res, 400, { error: 'Identifiant de vente manquant.' });
       const sale = db.sales.find(s => s.id === saleId);
       if (!sale) return sendJson(res, 404, { error: 'Vente introuvable.' });
-      if (sale.status === 'refunded') return sendJson(res, 400, { error: 'Cette vente a déjà été remboursée.' });
+      if (sale.status === 'refunded') return sendJson(res, 400, { error: 'Cette vente a déjà été intégralement remboursée.' });
 
-      if (Array.isArray(sale.items)) {
-        for (const item of sale.items) {
+      const saleItems = Array.isArray(sale.items) ? sale.items : [];
+      const safeMode = mode === 'exchange' ? 'exchange' : 'refund';
+      const nowIso = new Date().toISOString();
+      const cleanReason = String(reason || '').trim();
+      const returnedLines = [];
+      let refundAmount = 0;
+
+      if (Array.isArray(items) && items.length > 0) {
+        for (const reqItem of items) {
+          const idx = Number.isInteger(reqItem.itemIndex) ? reqItem.itemIndex : -1;
+          let targetItem = (idx >= 0 && idx < saleItems.length) ? saleItems[idx] : null;
+          if (!targetItem && reqItem.barcode) {
+            const reqCode = normalizeBarcodeServer(reqItem.barcode).toLowerCase();
+            targetItem = saleItems.find(it => {
+              const remaining = (Number(it.quantity) || 0) - (Number(it.refundedQty) || 0);
+              if (remaining <= 0) return false;
+              if (normalizeBarcodeServer(it.barcode || '').toLowerCase() === reqCode) return true;
+              const catalogMatch = findProductByAnyBarcode(db.products, reqCode);
+              return catalogMatch && normalizeBarcodeServer(catalogMatch.barcode).toLowerCase() === normalizeBarcodeServer(it.barcode || '').toLowerCase();
+            });
+          }
+          if (!targetItem) {
+            return sendJson(res, 400, { error: 'Article introuvable sur ce ticket.' });
+          }
+
+          const totalQty = Number(targetItem.quantity) || 0;
+          const alreadyReturned = Math.min(totalQty, Math.max(0, Number(targetItem.refundedQty) || 0));
+          const remainingQty = Math.max(0, totalQty - alreadyReturned);
+          const qtyToReturn = Math.min(remainingQty, Math.max(1, Math.floor(Number(reqItem.quantity) || 1)));
+
+          if (remainingQty <= 0 || qtyToReturn <= 0) {
+            return sendJson(res, 400, { error: `L'article "${targetItem.name || targetItem.barcode}" a déjà été rendu.` });
+          }
+
+          const product = findProductByAnyBarcode(db.products, targetItem.barcode);
+          if (product) {
+            product.stock = (Number(product.stock) || 0) + qtyToReturn;
+          }
+
+          targetItem.refundedQty = alreadyReturned + qtyToReturn;
+          targetItem.lastRefundAt = nowIso;
+          targetItem.lastRefundMode = safeMode;
+          if (!Array.isArray(targetItem.refundEvents)) targetItem.refundEvents = [];
+          targetItem.refundEvents.push({
+            timestamp: nowIso,
+            quantity: qtyToReturn,
+            mode: safeMode,
+            cashierId: cashierId || null,
+            cashierName: cashierName || '',
+            reason: cleanReason
+          });
+
+          const lineAmt = (Number(targetItem.price) || 0) * qtyToReturn;
+          refundAmount += lineAmt;
+          returnedLines.push({
+            barcode: targetItem.barcode,
+            name: targetItem.name,
+            price: Number(targetItem.price) || 0,
+            quantity: qtyToReturn,
+            amount: lineAmt
+          });
+        }
+      } else {
+        for (const item of saleItems) {
+          const totalQty = Number(item.quantity) || 0;
+          const alreadyReturned = Math.min(totalQty, Math.max(0, Number(item.refundedQty) || 0));
+          const remainingQty = Math.max(0, totalQty - alreadyReturned);
+          if (remainingQty <= 0) continue;
+
           const product = findProductByAnyBarcode(db.products, item.barcode);
           if (product) {
-            product.stock = (Number(product.stock) || 0) + (Number(item.quantity) || 0);
+            product.stock = (Number(product.stock) || 0) + remainingQty;
           }
+
+          item.refundedQty = totalQty;
+          item.lastRefundAt = nowIso;
+          item.lastRefundMode = safeMode;
+          if (!Array.isArray(item.refundEvents)) item.refundEvents = [];
+          item.refundEvents.push({
+            timestamp: nowIso,
+            quantity: remainingQty,
+            mode: safeMode,
+            cashierId: cashierId || null,
+            cashierName: cashierName || '',
+            reason: cleanReason
+          });
+
+          const lineAmt = (Number(item.price) || 0) * remainingQty;
+          refundAmount += lineAmt;
+          returnedLines.push({
+            barcode: item.barcode,
+            name: item.name,
+            price: Number(item.price) || 0,
+            quantity: remainingQty,
+            amount: lineAmt
+          });
         }
       }
 
-      sale.status = 'refunded';
-      sale.refund = {
-        mode: mode === 'exchange' ? 'exchange' : 'refund',
-        timestamp: new Date().toISOString(),
+      const saleTotal = Number(sale.total) || 0;
+      const prevRefunded = Math.min(saleTotal, Math.max(0, Number(sale.refundedTotal) || 0));
+      const remainingSaleTotal = Math.max(0, saleTotal - prevRefunded);
+      refundAmount = Math.min(remainingSaleTotal, Math.max(0, refundAmount));
+
+      sale.refundedTotal = Math.min(saleTotal, prevRefunded + refundAmount);
+
+      const refundRecord = {
+        id: `REF-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
+        mode: safeMode,
+        timestamp: nowIso,
         cashierId: cashierId || null,
         cashierName: cashierName || '',
-        reason: String(reason || '').trim()
+        reason: cleanReason,
+        amount: refundAmount,
+        items: returnedLines
       };
-      db.creditDebts = db.creditDebts.filter(d => d.saleId !== saleId);
+
+      if (!Array.isArray(sale.refunds)) sale.refunds = [];
+      sale.refunds.push(refundRecord);
+      sale.refund = refundRecord;
+
+      const allReturned = saleItems.length === 0 || saleItems.every(it => (Number(it.refundedQty) || 0) >= (Number(it.quantity) || 0));
+      sale.status = allReturned ? 'refunded' : 'partial_refund';
+
+      if (allReturned) {
+        db.creditDebts = db.creditDebts.filter(d => d.saleId !== saleId);
+      } else {
+        for (const debt of db.creditDebts) {
+          if (debt.saleId === saleId) {
+            debt.amount = Math.max(0, (Number(debt.amount) || 0) - refundAmount);
+            if (Array.isArray(debt.items)) {
+              debt.items = saleItems
+                .map(it => ({ ...it, quantity: Math.max(0, (Number(it.quantity) || 0) - (Number(it.refundedQty) || 0)) }))
+                .filter(it => it.quantity > 0);
+            }
+          }
+        }
+        db.creditDebts = db.creditDebts.filter(d => d.saleId !== saleId || (Number(d.amount) || 0) > 0);
+      }
+
       saveDatabaseSync();
-      return sendJson(res, 200, { success: true, sale });
+      return sendJson(res, 200, { success: true, sale, refundAmount, refundRecord });
     }
 
     // 14. Ajouter / Sauvegarder un produit
@@ -1738,7 +2061,7 @@ const server = http.createServer(async (req, res) => {
     // 5c. Mise en page POS instantanée
     if (pathname === '/api/settings/pos-layout' && req.method === 'POST') {
       const { layout, accountId } = await readJsonBody(req);
-      const allowed = ['layout1', 'layout2', 'layout3'];
+      const allowed = ['layout1', 'layout2', 'layout3', 'layout4'];
       if (!allowed.includes(layout)) return sendJson(res, 400, { error: 'Mise en page POS invalide.' });
       db.settings.posLayout = layout;
       if (accountId) {
