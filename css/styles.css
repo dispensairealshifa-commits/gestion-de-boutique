@@ -721,9 +721,9 @@ html[dir="rtl"] .pos-layout > * {
   animation: fade-up var(--dur-slow) var(--ease) both;
   transition:
     border-color var(--dur) var(--ease),
-    box-shadow var(--dur) var (--ease),
-    transform var(--dur-fast) var (--ease-spring),
-    background var(--dur) var (--ease);
+    box-shadow var(--dur) var(--ease),
+    transform var(--dur-fast) var(--ease-spring),
+    background var(--dur) var(--ease);
 }
 .product-card:hover:not(:disabled) {
   border-color: #b8b2ff;
@@ -1367,7 +1367,7 @@ html[dir="rtl"] .pos-layout > * {
   background: var(--surface);
   border: 1.5px solid var(--line-light);
   border-radius: var(--r-lg);
-  transition: border-color var(--dur) var (--ease), box-shadow var(--dur) var (--ease), transform var(--dur-fast) var (--ease-spring);
+  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease-spring);
   animation: fade-up .2s var(--ease) both;
 }
 .inventory-row-v2:hover {
@@ -5188,3 +5188,531 @@ body.pos-active.pos-theme-dark .pos-layout-next-btn {
   border-bottom: 1px dashed #e2e8f0;
 }
 .fiche-cashier-row:last-child { border-bottom: none; }
+
+/* ═══════════════════════════════════════════════════════════
+   GLISSER-DÉPOSER DES PRODUITS (Catalogue POS)
+   ═══════════════════════════════════════════════════════════ */
+.catalog-drag-hint {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+#pos.pos-layout-3 .catalog-drag-hint {
+  color: #64748b;
+}
+body.is-dragging-product,
+body.is-dragging-product * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  cursor: grabbing !important;
+}
+#products .product-card {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#products .product-card.is-drag-source {
+  opacity: 0.35;
+  border: 2px dashed #6366f1 !important;
+  background: #eef2ff !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+#pos.pos-layout-3 #products .product-card.is-drag-source {
+  background: #1e293b !important;
+  border-color: #818cf8 !important;
+}
+#products .product-card.is-drag-over {
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.28) !important;
+  transform: scale(1.02) !important;
+}
+.product-drag-ghost {
+  position: fixed !important;
+  z-index: 9999 !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  opacity: 0.96 !important;
+  box-shadow: 0 22px 44px -10px rgba(15, 23, 42, 0.35) !important;
+  border: 2px solid #6366f1 !important;
+  transition: none !important;
+  will-change: transform;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CRÉDIT RAPIDE (Proposition panier vide) & CLIENT BALANCES
+   ═══════════════════════════════════════════════════════════ */
+.credit-proposal-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+}
+.credit-proposal-banner[hidden] {
+  display: none !important;
+}
+.credit-proposal-banner svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #d97706;
+}
+.credit-proposal-banner strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 800;
+  color: #78350f;
+}
+.credit-proposal-banner small {
+  display: block;
+  font-size: 11.5px;
+  color: #92400e;
+  margin-top: 2px;
+}
+.credit-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  padding: 6px 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.credit-client-choice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+.credit-client-owed {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #b91c1c;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HISTORIQUE — SOUS-ONGLET CRÉDITS & AFFICHAGE NÉGATIF
+   ═══════════════════════════════════════════════════════════ */
+.history-subtab-badge.is-credit {
+  background: #fef3c7;
+  color: #92400e;
+}
+.sale-credit-negative {
+  color: #b91c1c !important;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.sale-credit-note {
+  color: #92400e;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.credit-ledger-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #78350f;
+  font-size: 13px;
+  font-weight: 700;
+}
+.credit-neg-total {
+  font-size: 18px;
+  font-weight: 900;
+  color: #b91c1c;
+  font-variant-numeric: tabular-nums;
+}
+.credit-ledger-card {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+.credit-ledger-card.is-refunded {
+  opacity: 0.72;
+  background: #f8fafc;
+}
+.credit-ledger-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 240px;
+  flex: 1;
+}
+.credit-ledger-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.credit-ledger-title strong {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.credit-ledger-phone {
+  font-size: 12px;
+  color: #64748b;
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+.credit-ledger-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+.credit-ledger-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+.credit-item-chip {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #334155;
+  background: #f1f5f9;
+  padding: 3px 9px;
+  border-radius: 6px;
+}
+.credit-ledger-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+  flex-shrink: 0;
+}
+.credit-ledger-amount strong {
+  font-size: 18px;
+  font-weight: 900;
+  color: #b91c1c;
+  font-variant-numeric: tabular-nums;
+}
+.credit-ledger-amount small {
+  font-size: 11px;
+  font-weight: 600;
+  color: #92400e;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GLISSER-DÉPOSER AMÉLIORÉ & DÉPÔT DIRECT AU PANIER
+   ═══════════════════════════════════════════════════════════ */
+#products.is-reordering {
+  touch-action: none !important;
+}
+#products .product-card {
+  cursor: grab;
+  touch-action: pan-y;
+}
+#products .product-card:active:not(:disabled) {
+  cursor: grabbing;
+}
+.product-drag-ghost * {
+  pointer-events: none !important;
+}
+.cart-panel.is-drop-target {
+  position: relative;
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.28), 0 18px 36px -12px rgba(16, 185, 129, 0.35) !important;
+  background: #ecfdf5 !important;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+#pos.pos-layout-3 .cart-panel.is-drop-target {
+  background: #064e3b !important;
+  border-color: #34d399 !important;
+}
+.cart-drop-overlay {
+  position: absolute;
+  inset: 10px;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 14px;
+  border: 2.5px dashed #10b981;
+  background: rgba(236, 253, 245, 0.92);
+  color: #065f46;
+  font-size: 15px;
+  font-weight: 800;
+  text-align: center;
+  padding: 16px;
+  pointer-events: none;
+}
+#pos.pos-layout-3 .cart-drop-overlay {
+  background: rgba(6, 78, 59, 0.92);
+  color: #d1fae5;
+  border-color: #34d399;
+}
+.cart-drop-overlay[hidden] {
+  display: none !important;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PRIX D'ACHAT, MARGE & APERÇU IMAGE PRODUIT
+   ═══════════════════════════════════════════════════════════ */
+.optional-tag {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 10.5px;
+  color: #64748b;
+  margin-inline-start: 4px;
+}
+.product-margin-preview {
+  margin-top: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+.product-margin-preview.is-loss {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+.image-preview {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 12px;
+  color: #334155;
+}
+.image-preview[hidden] {
+  display: none !important;
+}
+.image-preview img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+.inv-price-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.inv-cost-sub {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+.inv-cost-sub.is-profit {
+  color: #047857;
+}
+.inv-cost-sub.is-loss {
+  color: #b91c1c;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   DIALOG AJOUT RAPIDE (CODE-BARRES INCONNU)
+   ═══════════════════════════════════════════════════════════ */
+.quick-add-modal {
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  max-width: 460px;
+  width: calc(100% - 28px);
+  box-shadow: 0 28px 60px -16px rgba(15, 23, 42, 0.35);
+}
+.quick-add-box {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #ffffff;
+  border-radius: 20px;
+}
+.quick-add-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.quick-add-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+}
+.quick-add-grid .quick-add-full {
+  grid-column: 1 / -1;
+}
+.quick-add-grid input {
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+}
+.quick-add-grid input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+}
+.quick-add-grid input[readonly] {
+  background: #f1f5f9;
+  color: #475569;
+  direction: ltr;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HISTORIQUE — SOUS-ONGLET BÉNÉFICES
+   ═══════════════════════════════════════════════════════════ */
+.history-subtab-badge.is-profit {
+  background: #d1fae5;
+  color: #065f46;
+}
+.profits-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.profit-kpi-card {
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.profit-kpi-card small {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748b;
+}
+.profit-kpi-card strong {
+  font-size: 20px;
+  font-weight: 900;
+  color: #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+.profit-kpi-card.is-net {
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdf4 100%);
+  border-color: #6ee7b7;
+}
+.profit-kpi-card.is-net strong {
+  color: #047857;
+}
+.profit-kpi-card.is-loss {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+.profit-kpi-card.is-loss strong {
+  color: #b91c1c;
+}
+.profit-missing-banner {
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 10px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  color: #92400e;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.profits-section-title {
+  margin: 14px 0 8px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #1e293b;
+}
+.profits-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #ffffff;
+}
+.profits-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.profits-table th {
+  text-align: start;
+  padding: 10px 12px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+.profits-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #0f172a;
+}
+.profits-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.profits-table .num {
+  text-align: end;
+  white-space: nowrap;
+}
+.profit-pos {
+  color: #047857 !important;
+  font-weight: 800;
+}
+.profit-neg {
+  color: #b91c1c !important;
+  font-weight: 800;
+}
+.profit-muted {
+  color: #64748b;
+  font-size: 11.5px;
+}
+
+

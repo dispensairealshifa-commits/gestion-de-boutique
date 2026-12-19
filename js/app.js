@@ -304,7 +304,132 @@ const translations = {
     bonsFormSub: 'Saisie rapide commande ou livraison',
     editBonTitle: 'Modifier le bon',
     bonDefaultTitle: 'Bon sans numéro',
-    bonByLabel: 'Par'
+    bonByLabel: 'Par',
+    dragReorderHint: 'Maintenir et glisser pour réorganiser',
+    productOrderSaved: 'Ordre des produits enregistré.',
+    creditsGrantedLabel: 'Crédits',
+    creditsListTab: 'Crédits',
+    noCreditSalesHistory: 'Aucune vente à crédit pour cette sélection.',
+    creditNotCollectedLabel: 'Non encaissé (crédit)',
+    creditProposalTitle: 'Aucun montant saisi — Passer cette vente en crédit ?',
+    creditProposalHelp: 'Sélectionnez le client concerné ci-dessous pour inscrire ce panier sur son compte crédit.',
+    zCreditDetailsTitle: 'Journal des crédits accordés du jour',
+    zColClient: 'Client',
+    zColItems: 'Articles',
+    costPrice: "Prix d'achat (DA)",
+    costPriceHelp: "Prix auquel vous achetez ce produit (pour calculer le bénéfice).",
+    stockOptionalTag: '(facultatif)',
+    stockOptionalHelp: 'Laissez vide si vous ne souhaitez pas suivre le stock.',
+    marginUnitLabel: 'Marge',
+    profitsListTab: 'Bénéfices',
+    profitKpiRevenue: 'Ventes nettes',
+    profitKpiCost: "Coût d'achat",
+    profitKpiNet: 'Bénéfice net',
+    profitKpiMargin: 'Marge moyenne',
+    profitMissingCostHint: "article(s) n'ont pas encore de prix d'achat renseigné. Ajoutez-le dans Produits pour un bénéfice exact.",
+    profitNoSales: 'Aucune vente pour calculer le bénéfice sur cette sélection.',
+    profitByProductTitle: 'Bénéfice par produit',
+    profitBySaleTitle: 'Bénéfice par ticket',
+    profitColProduct: 'Produit',
+    profitColQty: 'Qté',
+    profitColCost: 'Coût',
+    profitColSales: 'Ventes',
+    profitColProfit: 'Bénéfice',
+    profitColTicket: 'Ticket',
+    quickAddEyebrow: 'PRODUIT INCONNU',
+    quickAddTitle: 'Enregistrement rapide',
+    quickAddHelp: "Ce code-barres n'est pas encore enregistré. Ajoutez-le rapidement sans quantité obligatoire.",
+    quickAddNamePlaceholder: "Ex: Jus d'orange 1L...",
+    quickAddSaveAndCart: 'Enregistrer et ajouter au panier',
+    quickAddSaved: 'Produit enregistré et ajouté au panier.',
+    dropToCartHint: 'Déposez ici pour ajouter au panier',
+    addedByDrag: 'Ajouté au panier.',
+    shopInfoCardTitle: 'Coordonnées du commerce',
+    shopInfoCardSub: 'Ces informations apparaissent en haut de chaque ticket et bon imprimé.',
+    mergeJsonBtn: 'Fusionner un catalogue JSON',
+    updateLabel: 'Version',
+    pinSecurityNote: 'Conseil : utilisez un code à 4 chiffres ou plus connu uniquement du gérant.',
+    waStatusChecking: 'Vérification de la connexion WhatsApp...',
+    waStatusCheckingDesc: 'Initialisation du service en cours, veuillez patienter.',
+    waStatusConnected: 'WhatsApp connecté et prêt',
+    waStatusConnectedDesc: 'Votre téléphone est lié : les rapports s’envoient directement sans nouveau scan.',
+    waStatusQrReady: 'En attente du scan du code QR',
+    waStatusQrReadyDesc: 'Scannez ce code avec WhatsApp > Appareils connectés > Associer un appareil.',
+    waStatusConnecting: 'Connexion à WhatsApp en cours...',
+    waStatusConnectingDesc: 'Démarrage de la session sécurisée, le code QR va apparaître.',
+    waStatusError: 'Connexion WhatsApp indisponible',
+    waReconnectBtn: 'Actualiser / Reconnecter',
+    waDisconnectBtn: 'Déconnecter',
+    waDisconnectConfirmTitle: 'Déconnecter WhatsApp',
+    waDisconnectConfirmMsg: 'Voulez-vous vraiment dissocier cet appareil ? Un nouveau scan QR sera nécessaire.',
+    waDisconnectedNotice: 'Appareil déconnecté. Un nouveau code QR va apparaître.',
+    waReconnectingNotice: 'Reconnexion en cours...',
+    waQrAutoRefresh: 'Actualisation automatique',
+    waGuideTitle: 'Associer votre téléphone en 1 seule fois',
+    waGuideStep1: 'Ouvrez WhatsApp sur le téléphone du gérant.',
+    waGuideStep2: 'Allez dans Paramètres → Appareils connectés.',
+    waGuideStep3: 'Appuyez sur Associer un appareil et scannez ce code QR.',
+    waGuideStep4: "C'est prêt : les bilans seront envoyés directement sans nouveau scan.",
+    waConfigTitle: 'Destinataire & Envoi automatique',
+    waConfigSub: "Définissez le numéro qui recevra le rapport et la fréquence d'envoi.",
+    waPhoneHint: 'Format local ou international (ex : 0550123456 ou +213550123456).',
+    saveWaSettingsBtn: 'Enregistrer la configuration',
+    waAutoSub: 'Transmet le bilan automatiquement tant que le serveur est actif.',
+    waPreviewTitle: 'Aperçu du rapport du jour',
+    waPreviewSub: 'Inclut ventes, caissiers, crédits, remboursements et bénéfices chiffrés.',
+    waSendingLabel: 'Envoi en cours...',
+    waSentSuccess: 'Bilan envoyé avec succès sur WhatsApp.',
+    waFallbackOpened: 'WhatsApp n’est pas encore lié : lien WhatsApp ouvert avec le bilan.',
+    waNotConnectedHint: 'Connectez d’abord WhatsApp en scannant le code QR ci-dessus.',
+    waPreviewEmpty: 'Aperçu indisponible pour le moment.',
+    noCostProductsKpi: "Sans prix d'achat",
+    pfilterAll: 'Tous',
+    pfilterNoCost: "Sans prix d'achat",
+    pfilterLow: 'Stock faible',
+    backToPosBtn: 'Retour',
+    addExtraBarcodeTitle: 'Ajouter un autre code-barres',
+    extraBarcodeRowPlaceholder: 'Scanner ou saisir un code-barres',
+    removeExtraBarcodeTitle: 'Supprimer ce code-barres',
+    invPriceHeader: 'Vente / Achat / Marge',
+    addCostQuickBtn: "+ Prix d'achat",
+    costLabelShort: 'Achat',
+    costMissingTag: 'Non chiffré',
+    profitTrackedHint: "article(s) sans prix d'achat sont exclus du calcul pour ne pas fausser votre bénéfice.",
+    fixMissingCostsBtn: "Compléter les prix d'achat",
+    profitUncostedSub: 'Exclus du calcul',
+    extraBarcodesLabel: 'Codes-barres supplémentaires',
+    extraBarcodesHelp: "Scannez ou saisissez d'autres codes-barres pour ce même produit (ex : différents lots ou emballages).",
+    extraBarcodePlaceholder: 'Scanner ou saisir un code puis +',
+    addAliasBtn: 'Ajouter',
+    aliasAlreadyAdded: 'Ce code-barres est déjà dans la liste.',
+    aliasUsedByOther: 'Ce code-barres est déjà utilisé par :',
+    aliasCountBadge: 'codes',
+    salesReportSub: "Suivez votre chiffre d'affaires, vos encaissements, les crédits, les remboursements et le bénéfice réel.",
+    reportRefundsTotal: 'Remboursements',
+    reportProfitTotal: 'Bénéfice net (chiffré)',
+    profitExcludedShort: 'non chiffré(s)',
+    auditCashierFilterLabel: 'Caissier',
+    allCashiersOption: 'Tous',
+    auditTypeFilterLabel: 'Type',
+    auditTypeAll: 'Tous',
+    auditTypeCash: 'Comptant',
+    auditTypeDebt: 'Crédit',
+    auditTypeRefund: 'Avec retour',
+    exportCsvBtn: 'CSV',
+    csvExportedNotice: 'Export CSV téléchargé.',
+    creditKpiActive: 'Clients autorisés actifs',
+    creditKpiTotal: 'Total des dettes dues',
+    creditKpiIndebted: 'Clients avec solde dû',
+    creditLimitPlaceholder: 'Plafond max DA (optionnel)',
+    creditLimitLabel: 'Plafond de crédit max (DA, optionnel)',
+    creditLimitShort: 'Plafond',
+    creditLimitExceeded: 'Plafond dépassé pour ce panier',
+    creditWaReminderBtn: 'Rappel WhatsApp',
+    createAccountSub: "Chaque caissier dispose de son propre code PIN et d'un suivi de caisse séparé.",
+    resetPinBtn: 'Code PIN',
+    resetPinPrompt: 'Nouveau code PIN (4 chiffres min.) :',
+    resetPinSuccess: 'Code PIN réinitialisé avec succès.',
+    newProductEyebrow: 'NOUVEAU CATALOGUE'
   },
   ar: {
     appName: 'صندوق المتجر', pointOfSale: 'نقطة البيع', cashier: 'الصندوق', history: 'سجل المبيعات', settings: 'الإعدادات',
@@ -610,7 +735,132 @@ const translations = {
     bonsFormSub: 'تسجيل سريع لوصل طلب أو تسليم',
     editBonTitle: 'تعديل الوصل',
     bonDefaultTitle: 'وصل بدون رقم',
-    bonByLabel: 'بواسطة'
+    bonByLabel: 'بواسطة',
+    dragReorderHint: 'اضغط مطولاً واسحب لإعادة الترتيب',
+    productOrderSaved: 'تم حفظ ترتيب المنتجات بنجاح.',
+    creditsGrantedLabel: 'الكريدي',
+    creditsListTab: 'الكريدي',
+    noCreditSalesHistory: 'لا توجد مبيعات بالكريدي حالياً.',
+    creditNotCollectedLabel: 'غير مقبوض (كريدي)',
+    creditProposalTitle: 'لم يتم إدخال مبلغ — هل تريد تسجيل البيع بالكريدي ؟',
+    creditProposalHelp: 'اختر اسم الزبون أدناه لتقييد هذه السلة مباشرة في دفتر الديون.',
+    zCreditDetailsTitle: 'سجل مبيعات الكريدي اليومية',
+    zColClient: 'الزبون',
+    zColItems: 'المنتجات',
+    costPrice: 'سعر الشراء (دج)',
+    costPriceHelp: 'سعر شراء المنتج لحساب صافي الفائدة تلقائياً.',
+    stockOptionalTag: '(اختياري)',
+    stockOptionalHelp: 'اتركه فارغاً إذا لم ترغب في تتبع الكمية.',
+    marginUnitLabel: 'الفائدة',
+    profitsListTab: 'الأرباح',
+    profitKpiRevenue: 'صافي المبيعات',
+    profitKpiCost: 'تكلفة الشراء',
+    profitKpiNet: 'صافي الربح',
+    profitKpiMargin: 'نسبة الربح',
+    profitMissingCostHint: 'منتج بدون سعر شراء مسجل بعد. أضف سعر الشراء في قائمة المنتجات لدقة الحساب.',
+    profitNoSales: 'لا توجد مبيعات لحساب الأرباح حالياً.',
+    profitByProductTitle: 'الأرباح حسب المنتج',
+    profitBySaleTitle: 'الأرباح حسب الفاتورة',
+    profitColProduct: 'المنتج',
+    profitColQty: 'الكمية',
+    profitColCost: 'التكلفة',
+    profitColSales: 'البيع',
+    profitColProfit: 'الربح',
+    profitColTicket: 'الفاتورة',
+    quickAddEyebrow: 'منتج غير مسجل',
+    quickAddTitle: 'تسجيل سريع',
+    quickAddHelp: 'هذا الرمز الشريطي غير موجود بعد. سجّله بسرعة دون كمية إجبارية.',
+    quickAddNamePlaceholder: 'مثال: عصير برتقال 1 لتر...',
+    quickAddSaveAndCart: 'حفظ وإضافة إلى السلة',
+    quickAddSaved: 'تم تسجيل المنتج وإضافته إلى السلة.',
+    dropToCartHint: 'أفلت هنا للإضافة إلى السلة',
+    addedByDrag: 'تمت الإضافة إلى السلة.',
+    shopInfoCardTitle: 'بيانات المتجر',
+    shopInfoCardSub: 'تظهر هذه المعلومات أعلى كل فاتورة أو وصل مطبوع.',
+    mergeJsonBtn: 'دمج كتالوج JSON',
+    updateLabel: 'الإصدار',
+    pinSecurityNote: 'نصيحة: اختر رمزاً من 4 أرقام أو أكثر خاصاً بصاحب المتجر فقط.',
+    waStatusChecking: 'جاري التحقق من حالة واتساب...',
+    waStatusCheckingDesc: 'يتم تهيئة الخدمة، يرجى الانتظار لحظة.',
+    waStatusConnected: 'واتساب متصل وجاهز للإرسال',
+    waStatusConnectedDesc: 'هاتفك مرتبط بنجاح: تُرسل التقارير مباشرة دون الحاجة لإعادة المسح.',
+    waStatusQrReady: 'في انتظار مسح رمز QR',
+    waStatusQrReadyDesc: 'امسح الرمز عبر واتساب ← الأجهزة المرتبطة ← ربط جهاز.',
+    waStatusConnecting: 'جاري الاتصال بواتساب...',
+    waStatusConnectingDesc: 'بدء الجلسة الآمنة، سيظهر رمز QR خلال لحظات.',
+    waStatusError: 'تعذر الاتصال بواتساب',
+    waReconnectBtn: 'تحديث / إعادة الربط',
+    waDisconnectBtn: 'إلغاء الربط',
+    waDisconnectConfirmTitle: 'إلغاء ربط واتساب',
+    waDisconnectConfirmMsg: 'هل تريد حقاً فصل هذا الجهاز؟ ستحتاج إلى مسح رمز QR جديد لاحقاً.',
+    waDisconnectedNotice: 'تم فصل الجهاز. سيظهر رمز QR جديد خلال لحظات.',
+    waReconnectingNotice: 'جاري إعادة الاتصال...',
+    waQrAutoRefresh: 'تحديث تلقائي',
+    waGuideTitle: 'اربط هاتفك مرة واحدة فقط',
+    waGuideStep1: 'افتح تطبيق واتساب على هاتف صاحب المتجر.',
+    waGuideStep2: 'اضغط على الإعدادات ← الأجهزة المرتبطة.',
+    waGuideStep3: 'اختر «ربط جهاز» وامسح هذا الرمز بالكاميرا.',
+    waGuideStep4: 'انتهى! سيتم إرسال الحصيلة تلقائياً دون مسح متكرر.',
+    waConfigTitle: 'الرقم المستلم والإرسال التلقائي',
+    waConfigSub: 'حدد رقم الهاتف الذي يصله التقرير ووتيرة الإرسال.',
+    waPhoneHint: 'رقم محلي أو دولي (مثال: 0550123456 أو +213550123456).',
+    saveWaSettingsBtn: 'حفظ الإعدادات',
+    waAutoSub: 'يرسل التقرير تلقائياً طالما أن الخادم قيد التشغيل.',
+    waPreviewTitle: 'معاينة تقرير اليوم',
+    waPreviewSub: 'يشمل المبيعات، الصناديق، الكريدي، المرتجعات والأرباح المحسوبة بدقة.',
+    waSendingLabel: 'جاري الإرسال...',
+    waSentSuccess: 'تم إرسال الحصيلة بنجاح عبر واتساب.',
+    waFallbackOpened: 'واتساب غير مرتبط بعد: تم فتح رابط واتساب مع التقرير.',
+    waNotConnectedHint: 'يرجى ربط واتساب أولاً بمسح رمز QR أعلاه.',
+    waPreviewEmpty: 'المعاينة غير متوفرة حالياً.',
+    noCostProductsKpi: 'بدون سعر شراء',
+    pfilterAll: 'الكل',
+    pfilterNoCost: 'بدون سعر شراء',
+    pfilterLow: 'مخزون منخفض',
+    backToPosBtn: 'رجوع',
+    addExtraBarcodeTitle: 'إضافة رمز شريطي آخر',
+    extraBarcodeRowPlaceholder: 'امسح أو أدخل الرمز الشريطي',
+    removeExtraBarcodeTitle: 'حذف هذا الرمز الشريطي',
+    invPriceHeader: 'البيع / الشراء / الفائدة',
+    addCostQuickBtn: '+ سعر الشراء',
+    costLabelShort: 'الشراء',
+    costMissingTag: 'غير محدد',
+    profitTrackedHint: 'منتجات بدون سعر شراء مستبعدة من الحساب حتى لا يتشوه صافي الربح.',
+    fixMissingCostsBtn: 'إكمال أسعار الشراء',
+    profitUncostedSub: 'مستبعد من الحساب',
+    extraBarcodesLabel: 'رموز شريطية إضافية',
+    extraBarcodesHelp: 'امسح أو أضف رموزاً أخرى لنفس المنتج (مثل اختلاف العلبة أو الدفعة).',
+    extraBarcodePlaceholder: 'امسح أو اكتب الرمز ثم +',
+    addAliasBtn: 'إضافة',
+    aliasAlreadyAdded: 'هذا الرمز مضاف مسبقاً في القائمة.',
+    aliasUsedByOther: 'هذا الرمز مستخدم مسبقاً في المنتج:',
+    aliasCountBadge: 'رموز',
+    salesReportSub: 'تابع رقم الأعمال، المقبوضات النقدية، الكريدي، المرتجعات وصافي الربح الحقيقي.',
+    reportRefundsTotal: 'المرتجعات',
+    reportProfitTotal: 'صافي الربح (المحدد)',
+    profitExcludedShort: 'غير محدد',
+    auditCashierFilterLabel: 'البائع',
+    allCashiersOption: 'الكل',
+    auditTypeFilterLabel: 'النوع',
+    auditTypeAll: 'الكل',
+    auditTypeCash: 'نقداً',
+    auditTypeDebt: 'كريدي',
+    auditTypeRefund: 'بها استرجاع',
+    exportCsvBtn: 'CSV',
+    csvExportedNotice: 'تم تنزيل ملف CSV.',
+    creditKpiActive: 'الزبائن المفعلون',
+    creditKpiTotal: 'إجمالي الديون المستحقة',
+    creditKpiIndebted: 'الزبائن أصحاب الرصيد',
+    creditLimitPlaceholder: 'سقف الدين دج (اختياري)',
+    creditLimitLabel: 'الحد الأقصى للكريدي (دج، اختياري)',
+    creditLimitShort: 'السقف',
+    creditLimitExceeded: 'تجاوز سقف الكريدي لهذه السلة',
+    creditWaReminderBtn: 'تذكير واتساب',
+    createAccountSub: 'لكل بائع رمز PIN خاص به ومتابعة مستقلة لصندوقه.',
+    resetPinBtn: 'تغيير الرمز',
+    resetPinPrompt: 'الرمز السري الجديد (4 أرقام على الأقل):',
+    resetPinSuccess: 'تم تغيير الرمز السري بنجاح.',
+    newProductEyebrow: 'كتالوج جديد'
   }
 };
 
@@ -950,20 +1200,37 @@ function applyLanguage() {
   renderProductList();
   renderBons();
   updateTopbarStatus();
+  if ($('wa-preview-lang')) $('wa-preview-lang').value = language;
+  if (document.getElementById('tab-whatsapp')?.classList.contains('active')) {
+    mettreAJourQRCodeWhatsApp();
+  }
+  if (document.getElementById('tab-historique')?.classList.contains('active')) {
+    window.renderAuditHistory?.();
+  }
+  if (document.getElementById('tab-dettes')?.classList.contains('active')) {
+    window.chargerAdministrationDettes?.();
+  }
+  if (document.getElementById('tab-compte')?.classList.contains('active')) {
+    chargerComptesAdmin();
+  }
 }
 
 let historyScope = 'mine';
 let historySubView = 'sales';
 
 function setHistorySubView(view) {
-  historySubView = view === 'refunded' ? 'refunded' : 'sales';
+  historySubView = ['refunded', 'credits', 'profits'].includes(view) ? view : 'sales';
   document.querySelectorAll('#history-subtabs .history-subtab').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.hview === historySubView);
   });
   const salesEl = $('sales');
   const refundedEl = $('refunded-products-list');
+  const creditsEl = $('credit-sales-list');
+  const profitsEl = $('profits-panel');
   if (salesEl) salesEl.hidden = historySubView !== 'sales';
   if (refundedEl) refundedEl.hidden = historySubView !== 'refunded';
+  if (creditsEl) creditsEl.hidden = historySubView !== 'credits';
+  if (profitsEl) profitsEl.hidden = historySubView !== 'profits';
 }
 
 function activateTab(id) {
@@ -971,7 +1238,12 @@ function activateTab(id) {
   document.querySelectorAll('.view').forEach(view => view.classList.toggle('active', view.id === id));
   document.querySelectorAll('.nav-tab').forEach(button => button.classList.toggle('active', button.dataset.tab === id));
   document.body.classList.toggle('pos-active', id === 'pos');
-  if (id === 'pos') $('barcode').focus();
+  document.body.classList.toggle('view-fullscreen', id !== 'pos');
+  if (id === 'pos') {
+    $('barcode')?.focus();
+  } else {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
   if (id === 'bons') renderBons();
   if (id === 'history') {
     renderHistory();
@@ -1045,41 +1317,235 @@ function renderProducts() {
       txt('strong', money(p.price), 'price'),
       txt('span', p.stock > 0 ? `${t('inStock')} · ${p.stock}` : t('outOfStock'), p.stock > 0 ? 'stock-status' : 'stock-status out')
     );
-    card.addEventListener('click', () => addToCart(p.barcode));
-
-    // ═══ Réordonnancement par appui long (remonte le produit d'un cran) ═══
-    let longPressTimer = null;
-    let longPressTriggered = false;
-    const startLongPress = () => {
-      longPressTriggered = false;
-      longPressTimer = window.setTimeout(() => {
-        longPressTriggered = true;
-        card.classList.add('long-press-active');
-        // Remonter le produit d'un cran dans l'ordre
-        const idx = data.products.findIndex(pr => pr.barcode === p.barcode);
-        if (idx > 0) {
-          [data.products[idx - 1], data.products[idx]] = [data.products[idx], data.products[idx - 1]];
-          const newOrder = data.products.map(pr => pr.barcode);
-          data.productDisplayOrder = newOrder;
-          window.boutique.setProductOrder(newOrder).catch(() => {});
-          renderProducts();
-        }
-      }, 500);
-    };
-    const cancelLongPress = () => {
-      if (longPressTimer) { window.clearTimeout(longPressTimer); longPressTimer = null; }
-      card.classList.remove('long-press-active');
-    };
-    card.addEventListener('mousedown', startLongPress);
-    card.addEventListener('touchstart', startLongPress, { passive: true });
-    card.addEventListener('mouseup', cancelLongPress);
-    card.addEventListener('mouseleave', cancelLongPress);
-    card.addEventListener('touchend', cancelLongPress);
-    card.addEventListener('touchcancel', cancelLongPress);
-    // Empêche le click d'ajouter au panier si un long-press vient d'être déclenché
+    card.dataset.barcode = p.barcode;
     card.addEventListener('click', e => {
-      if (longPressTriggered) { e.stopImmediatePropagation(); }
-    }, true);
+      if (card.dataset.suppressClick === '1') {
+        delete card.dataset.suppressClick;
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      addToCart(p.barcode);
+    });
+
+    // ═══ Glisser-déposer fiable (réorganiser toutes les lignes + déposer dans le panier) ═══
+    card.addEventListener('pointerdown', ev => {
+      if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+      const startX = ev.clientX;
+      const startY = ev.clientY;
+      const pointerId = ev.pointerId;
+      let isDragging = false;
+      let holdTimer = null;
+      let ghost = null;
+      let currentTargetCard = null;
+      let isOverCart = false;
+      let offsetX = 0;
+      let offsetY = 0;
+      let autoScrollRaf = null;
+      let lastClientX = startX;
+      let lastClientY = startY;
+      const cartPanel = document.querySelector('#pos .cart-panel');
+      let cartOverlay = null;
+
+      const ensureCartOverlay = () => {
+        if (!cartPanel) return null;
+        let ov = cartPanel.querySelector('.cart-drop-overlay');
+        if (!ov) {
+          ov = document.createElement('div');
+          ov.className = 'cart-drop-overlay';
+          ov.hidden = true;
+          cartPanel.append(ov);
+        }
+        ov.textContent = t('dropToCartHint');
+        return ov;
+      };
+
+      const clearHighlights = () => {
+        grid.querySelectorAll('.product-card.is-drag-over').forEach(el => el.classList.remove('is-drag-over'));
+      };
+
+      const setCartHighlight = active => {
+        isOverCart = active;
+        if (cartPanel) cartPanel.classList.toggle('is-drop-target', active);
+        if (cartOverlay) cartOverlay.hidden = !active;
+      };
+
+      const pointInCart = (x, y) => {
+        if (!cartPanel) return false;
+        const r = cartPanel.getBoundingClientRect();
+        const pad = 12;
+        return x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad;
+      };
+
+      const findNearestCardInGrid = (x, y) => {
+        const gr = grid.getBoundingClientRect();
+        if (x < gr.left - 18 || x > gr.right + 18 || y < gr.top - 18 || y > gr.bottom + 18) {
+          return null;
+        }
+        // D'abord hit exact (hors ghost qui a pointer-events: none)
+        const exactEl = document.elementFromPoint(x, y)?.closest('#products .product-card');
+        if (exactEl && exactEl !== card) return exactEl;
+        // Sinon (dans les espaces entre lignes / colonnes, surtout sur la 2e ligne), prendre la carte la plus proche
+        const cards = [...grid.querySelectorAll('.product-card')];
+        let best = null;
+        let bestDist = Infinity;
+        for (const c of cards) {
+          const r = c.getBoundingClientRect();
+          if (r.width === 0 || r.height === 0) continue;
+          const cx = r.left + r.width / 2;
+          const cy = r.top + r.height / 2;
+          const d = Math.hypot(x - cx, y - cy);
+          if (d < bestDist) {
+            bestDist = d;
+            best = c;
+          }
+        }
+        return best && best !== card ? best : null;
+      };
+
+      const updateDropState = (x, y) => {
+        if (pointInCart(x, y)) {
+          clearHighlights();
+          currentTargetCard = null;
+          setCartHighlight(true);
+          return;
+        }
+        setCartHighlight(false);
+        const hit = findNearestCardInGrid(x, y);
+        if (hit !== currentTargetCard) {
+          clearHighlights();
+          currentTargetCard = hit;
+          if (currentTargetCard) currentTargetCard.classList.add('is-drag-over');
+        }
+      };
+
+      const stepAutoScroll = () => {
+        if (!isDragging) return;
+        const rect = grid.getBoundingClientRect();
+        const edge = 56;
+        let scrolled = false;
+        if (lastClientY < rect.top + edge && lastClientX >= rect.left - 12 && lastClientX <= rect.right + 12) {
+          const prev = grid.scrollTop;
+          grid.scrollTop -= Math.ceil(((rect.top + edge - lastClientY) / edge) * 14);
+          scrolled = grid.scrollTop !== prev;
+        } else if (lastClientY > rect.bottom - edge && lastClientX >= rect.left - 12 && lastClientX <= rect.right + 12) {
+          const prev = grid.scrollTop;
+          grid.scrollTop += Math.ceil(((lastClientY - (rect.bottom - edge)) / edge) * 14);
+          scrolled = grid.scrollTop !== prev;
+        }
+        if (scrolled) updateDropState(lastClientX, lastClientY);
+        autoScrollRaf = window.requestAnimationFrame(stepAutoScroll);
+      };
+
+      const beginDrag = (clientX, clientY) => {
+        if (isDragging) return;
+        isDragging = true;
+        card.dataset.suppressClick = '1';
+        cartOverlay = ensureCartOverlay();
+        const rect = card.getBoundingClientRect();
+        offsetX = clientX - rect.left;
+        offsetY = clientY - rect.top;
+
+        ghost = card.cloneNode(true);
+        ghost.classList.add('product-drag-ghost');
+        ghost.style.width = `${rect.width}px`;
+        ghost.style.height = `${rect.height}px`;
+        ghost.style.left = '0px';
+        ghost.style.top = '0px';
+        ghost.style.transform = `translate3d(${clientX - offsetX}px, ${clientY - offsetY}px, 0) scale(1.04)`;
+        document.body.append(ghost);
+
+        card.classList.add('is-drag-source');
+        grid.classList.add('is-reordering');
+        document.body.classList.add('is-dragging-product');
+        if (navigator.vibrate) {
+          try { navigator.vibrate(15); } catch {}
+        }
+        autoScrollRaf = window.requestAnimationFrame(stepAutoScroll);
+      };
+
+      const onMove = moveEv => {
+        if (moveEv.pointerId !== pointerId) return;
+        lastClientX = moveEv.clientX;
+        lastClientY = moveEv.clientY;
+        const dx = moveEv.clientX - startX;
+        const dy = moveEv.clientY - startY;
+        if (!isDragging && Math.hypot(dx, dy) >= 8) {
+          if (holdTimer) { window.clearTimeout(holdTimer); holdTimer = null; }
+          if (moveEv.pointerType === 'mouse') {
+            beginDrag(moveEv.clientX, moveEv.clientY);
+          } else {
+            cleanup();
+            return;
+          }
+        }
+        if (!isDragging || !ghost) return;
+        moveEv.preventDefault();
+        ghost.style.transform = `translate3d(${moveEv.clientX - offsetX}px, ${moveEv.clientY - offsetY}px, 0) scale(1.04)`;
+        updateDropState(moveEv.clientX, moveEv.clientY);
+      };
+
+      const cleanup = () => {
+        if (holdTimer) { window.clearTimeout(holdTimer); holdTimer = null; }
+        if (autoScrollRaf) { window.cancelAnimationFrame(autoScrollRaf); autoScrollRaf = null; }
+        window.removeEventListener('pointermove', onMove, { passive: false });
+        window.removeEventListener('pointerup', onUp);
+        window.removeEventListener('pointercancel', onCancel);
+        window.removeEventListener('blur', onCancel);
+        if (ghost) { ghost.remove(); ghost = null; }
+        clearHighlights();
+        setCartHighlight(false);
+        card.classList.remove('is-drag-source');
+        grid.classList.remove('is-reordering');
+        document.body.classList.remove('is-dragging-product');
+      };
+
+      const onUp = upEv => {
+        if (upEv.pointerId !== pointerId) return;
+        const didDrag = isDragging;
+        const droppedInCart = isOverCart || (didDrag && pointInCart(upEv.clientX, upEv.clientY));
+        const dropTarget = didDrag && !droppedInCart
+          ? (currentTargetCard || findNearestCardInGrid(upEv.clientX, upEv.clientY))
+          : null;
+        cleanup();
+        if (didDrag) {
+          window.setTimeout(() => { delete card.dataset.suppressClick; }, 140);
+          if (droppedInCart) {
+            if (addToCart(p.barcode)) {
+              notice(`${p.name} — ${t('addedByDrag')}`);
+            }
+          } else if (dropTarget && dropTarget.dataset.barcode && dropTarget.dataset.barcode !== p.barcode) {
+            const fromIdx = data.products.findIndex(pr => pr.barcode === p.barcode);
+            const toIdx = data.products.findIndex(pr => pr.barcode === dropTarget.dataset.barcode);
+            if (fromIdx !== -1 && toIdx !== -1 && fromIdx !== toIdx) {
+              const [moved] = data.products.splice(fromIdx, 1);
+              data.products.splice(toIdx, 0, moved);
+              const newOrder = data.products.map(pr => pr.barcode);
+              data.productDisplayOrder = newOrder;
+              window.boutique.setProductOrder(newOrder).catch(() => {});
+              renderProducts();
+              notice(t('productOrderSaved'));
+            }
+          }
+        }
+      };
+
+      const onCancel = cancelEv => {
+        if (cancelEv && cancelEv.pointerId !== undefined && cancelEv.pointerId !== pointerId) return;
+        cleanup();
+        delete card.dataset.suppressClick;
+      };
+
+      holdTimer = window.setTimeout(() => {
+        holdTimer = null;
+        beginDrag(startX, startY);
+      }, 190);
+
+      window.addEventListener('pointermove', onMove, { passive: false });
+      window.addEventListener('pointerup', onUp);
+      window.addEventListener('pointercancel', onCancel);
+      window.addEventListener('blur', onCancel);
+    });
 
     grid.append(card);
   }
@@ -1493,9 +1959,13 @@ function extractRefundedEntries(sales, barcodeLower = '', catalogProduct = null)
 function renderHistory() {
   const target = $('sales');
   const refundedTarget = $('refunded-products-list');
+  const creditsTarget = $('credit-sales-list');
+  const profitsTarget = $('profits-panel');
   if (!target) return;
   target.replaceChildren();
   if (refundedTarget) refundedTarget.replaceChildren();
+  if (creditsTarget) creditsTarget.replaceChildren();
+  if (profitsTarget) profitsTarget.replaceChildren();
 
   // Portée caissier connecté vs toute la boutique
   const scopeSwitch = $('history-scope-switch');
@@ -1624,15 +2094,304 @@ function renderHistory() {
   if ($('history-solde-net')) $('history-solde-net').textContent = money(totalCash);
   if ($('history-stat-cash')) $('history-stat-cash').textContent = money(totalCash);
   if ($('history-stat-refunded-amt')) $('history-stat-refunded-amt').textContent = totalRefundedAmt > 0 ? `-${money(totalRefundedAmt)}` : money(0);
+  if ($('history-stat-credit-neg')) $('history-stat-credit-neg').textContent = totalDebt > 0 ? `-${money(totalDebt)}` : money(0);
   if ($('history-stat-count')) $('history-stat-count').textContent = String(totalSalesCount);
   if ($('history-stat-items')) $('history-stat-items').textContent = String(totalItemsSold);
   if ($('history-stat-revenue')) $('history-stat-revenue').textContent = money(totalRevenue);
-  if ($('history-stat-debt')) $('history-stat-debt').textContent = money(totalDebt);
+  if ($('history-stat-debt')) $('history-stat-debt').textContent = totalDebt > 0 ? `-${money(totalDebt)}` : money(0);
 
   // Sous-onglet 2 : Liste des produits remboursés
   const refundedEntries = extractRefundedEntries(filtered, barcode, catalogProduct);
+  // Sous-onglet 3 : Liste des ventes à crédit (Corsi)
+  const creditSales = filtered.filter(s => s.paymentMethod === 'debt');
+  // Sous-onglet 4 : Calcul du bénéfice net UNIQUEMENT sur les articles ayant un prix d'achat (> 0)
+  // Les anciens produits sans prix d'achat sont exclus des totaux pour ne jamais fausser les bénéfices.
+  const productCostMap = new Map(
+    (data.products || []).map(p => [String(p.barcode || '').toLowerCase(), Number(p.costPrice) || 0])
+  );
+  let trackedRev = 0;
+  let trackedCost = 0;
+  let missingCostProductsSet = new Set();
+  let uncostedQtyTotal = 0;
+  const byProductMap = new Map();
+  const bySaleRows = [];
+
+  for (const sale of filtered) {
+    if (sale.status === 'refunded') continue;
+    const itemsArr = Array.isArray(sale.items) ? sale.items : [];
+    let saleTrackedRev = 0;
+    let saleTrackedCost = 0;
+    let saleAllQty = 0;
+    let saleTrackedQty = 0;
+    let saleUncostedQty = 0;
+    for (const it of itemsArr) {
+      const netQty = Math.max(0, (Number(it.quantity) || 0) - getItemReturnedQty(sale, it));
+      if (netQty <= 0) continue;
+      const unitPrice = Number(it.price) || 0;
+      const codeKey = String(it.barcode || '').toLowerCase();
+      const recordedCost = Number(it.costPrice);
+      const unitCost = Number.isFinite(recordedCost) && recordedCost > 0
+        ? recordedCost
+        : (productCostMap.get(codeKey) || 0);
+      const isTracked = unitCost > 0;
+      const rev = unitPrice * netQty;
+      const cost = isTracked ? unitCost * netQty : 0;
+
+      saleAllQty += netQty;
+      if (isTracked) {
+        saleTrackedRev += rev;
+        saleTrackedCost += cost;
+        saleTrackedQty += netQty;
+        trackedRev += rev;
+        trackedCost += cost;
+      } else {
+        missingCostProductsSet.add(it.name || it.barcode || '—');
+        uncostedQtyTotal += netQty;
+        saleUncostedQty += netQty;
+      }
+
+      const pKey = codeKey || (it.name || '—');
+      const agg = byProductMap.get(pKey) || { name: it.name || it.barcode || '—', qty: 0, rev: 0, cost: 0, tracked: isTracked };
+      agg.qty += netQty;
+      agg.rev += rev;
+      if (isTracked) {
+        agg.cost += cost;
+        agg.tracked = true;
+      }
+      byProductMap.set(pKey, agg);
+    }
+    if (saleAllQty > 0) {
+      bySaleRows.push({
+        sale,
+        qty: saleAllQty,
+        trackedQty: saleTrackedQty,
+        uncostedQty: saleUncostedQty,
+        rev: saleTrackedRev,
+        cost: saleTrackedCost,
+        profit: saleTrackedRev - saleTrackedCost
+      });
+    }
+  }
+  const profitNet = trackedRev - trackedCost;
+  const profitMarginPct = trackedRev > 0 ? Math.round((profitNet / trackedRev) * 100) : 0;
+
   if ($('history-count-sales')) $('history-count-sales').textContent = String(filtered.length);
   if ($('history-count-refunded')) $('history-count-refunded').textContent = String(refundedEntries.length);
+  if ($('history-count-credits')) $('history-count-credits').textContent = String(creditSales.length);
+  if ($('history-count-profits')) {
+    $('history-count-profits').textContent = trackedRev > 0
+      ? `${profitNet >= 0 ? '' : '-'}${money(Math.abs(profitNet))}`
+      : t('costMissingTag');
+  }
+
+  if (profitsTarget) {
+    if (!bySaleRows.length) {
+      profitsTarget.append(txt('p', t('profitNoSales'), 'empty-state'));
+    } else {
+      const kpiGrid = document.createElement('div');
+      kpiGrid.className = 'profits-kpi-grid';
+      const mkKpi = (label, value, cls = '') => {
+        const card = document.createElement('div');
+        card.className = `profit-kpi-card${cls ? ` ${cls}` : ''}`;
+        card.append(txt('small', label), txt('strong', value));
+        return card;
+      };
+      kpiGrid.append(
+        mkKpi(t('profitKpiRevenue'), money(trackedRev)),
+        mkKpi(t('profitKpiCost'), money(trackedCost)),
+        mkKpi(t('profitKpiNet'), trackedRev > 0 ? `${profitNet >= 0 ? '+' : '-'}${money(Math.abs(profitNet))}` : '—', trackedRev > 0 ? (profitNet >= 0 ? 'is-net' : 'is-loss') : ''),
+        mkKpi(t('profitKpiMargin'), trackedRev > 0 ? `${profitMarginPct}%` : '—')
+      );
+      profitsTarget.append(kpiGrid);
+
+      if (missingCostProductsSet.size > 0) {
+        const banner = document.createElement('div');
+        banner.className = 'profit-missing-banner';
+        banner.append(
+          txt('span', `${missingCostProductsSet.size} ${t('profitTrackedHint')} (${uncostedQtyTotal})`)
+        );
+        const fixBtn = txt('button', t('fixMissingCostsBtn'), 'profit-fix-btn');
+        fixBtn.type = 'button';
+        fixBtn.addEventListener('click', () => {
+          productFilterMode = 'nocost';
+          document.querySelectorAll('#product-filter-bar .pfilter-btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.pfilter === 'nocost');
+          });
+          if (adminSession) {
+            activateTab('settings');
+            activateSettingsTab('tab-produits');
+          } else {
+            pendingTab = 'settings';
+            pendingSettingsTab = 'tab-produits';
+            $('pin-dialog')?.showModal();
+            $('pin-input')?.focus();
+          }
+        });
+        banner.append(fixBtn);
+        profitsTarget.append(banner);
+      }
+
+      // Tableau par produit
+      profitsTarget.append(txt('h3', t('profitByProductTitle'), 'profits-section-title'));
+      const prodWrap = document.createElement('div');
+      prodWrap.className = 'profits-table-wrap';
+      const prodTable = document.createElement('table');
+      prodTable.className = 'profits-table';
+      const prodThead = document.createElement('thead');
+      const prodTrH = document.createElement('tr');
+      prodTrH.append(
+        txt('th', t('profitColProduct')),
+        txt('th', t('profitColQty'), 'num'),
+        txt('th', t('profitColCost'), 'num'),
+        txt('th', t('profitColSales'), 'num'),
+        txt('th', t('profitColProfit'), 'num')
+      );
+      prodThead.append(prodTrH);
+      prodTable.append(prodThead);
+      const prodTbody = document.createElement('tbody');
+      const sortedProds = [...byProductMap.values()].sort((a, b) => {
+        if (a.tracked !== b.tracked) return a.tracked ? -1 : 1;
+        return (b.rev - b.cost) - (a.rev - a.cost);
+      });
+      for (const pr of sortedProds) {
+        const ben = pr.rev - pr.cost;
+        const tr = document.createElement('tr');
+        if (!pr.tracked) tr.className = 'is-uncosted';
+        tr.append(
+          txt('td', pr.name),
+          txt('td', String(pr.qty), 'num'),
+          txt('td', pr.tracked ? money(pr.cost) : '—', 'num profit-muted'),
+          txt('td', money(pr.rev), 'num'),
+          pr.tracked
+            ? txt('td', `${ben >= 0 ? '+' : '-'}${money(Math.abs(ben))}`, `num ${ben >= 0 ? 'profit-pos' : 'profit-neg'}`)
+            : txt('td', t('costMissingTag'), 'num profit-muted')
+        );
+        prodTbody.append(tr);
+      }
+      prodTable.append(prodTbody);
+      prodWrap.append(prodTable);
+      profitsTarget.append(prodWrap);
+
+      // Tableau par ticket
+      profitsTarget.append(txt('h3', t('profitBySaleTitle'), 'profits-section-title'));
+      const saleWrap = document.createElement('div');
+      saleWrap.className = 'profits-table-wrap';
+      const saleTable = document.createElement('table');
+      saleTable.className = 'profits-table';
+      const saleThead = document.createElement('thead');
+      const saleTrH = document.createElement('tr');
+      saleTrH.append(
+        txt('th', t('profitColTicket')),
+        txt('th', t('profitColQty'), 'num'),
+        txt('th', t('profitColCost'), 'num'),
+        txt('th', t('profitColSales'), 'num'),
+        txt('th', t('profitColProfit'), 'num')
+      );
+      saleThead.append(saleTrH);
+      saleTable.append(saleThead);
+      const saleTbody = document.createElement('tbody');
+      for (const sr of bySaleRows) {
+        const tr = document.createElement('tr');
+        if (sr.trackedQty === 0) tr.className = 'is-uncosted';
+        const tdMeta = document.createElement('td');
+        const modeTag = sr.sale.paymentMethod === 'debt' ? ` · ${t('debtCorsi')}` : '';
+        const uncostedNote = sr.uncostedQty > 0 ? ` · ${sr.uncostedQty} ${t('profitExcludedShort')}` : '';
+        tdMeta.append(
+          txt('strong', `${sr.sale.id}`),
+          txt('div', `${saleDate(sr.sale)}${sr.sale.cashierName ? ` · ${sr.sale.cashierName}` : ''}${modeTag}${uncostedNote}`, 'profit-muted')
+        );
+        tr.append(
+          tdMeta,
+          txt('td', String(sr.qty), 'num'),
+          txt('td', sr.trackedQty > 0 ? money(sr.cost) : '—', 'num profit-muted'),
+          txt('td', sr.trackedQty > 0 ? money(sr.rev) : '—', 'num'),
+          sr.trackedQty > 0
+            ? txt('td', `${sr.profit >= 0 ? '+' : '-'}${money(Math.abs(sr.profit))}`, `num ${sr.profit >= 0 ? 'profit-pos' : 'profit-neg'}`)
+            : txt('td', t('costMissingTag'), 'num profit-muted')
+        );
+        saleTbody.append(tr);
+      }
+      saleTable.append(saleTbody);
+      saleWrap.append(saleTable);
+      profitsTarget.append(saleWrap);
+    }
+  }
+
+  if (creditsTarget) {
+    if (!creditSales.length) {
+      creditsTarget.append(txt('p', t('noCreditSalesHistory'), 'empty-state'));
+    } else {
+      const creditSum = creditSales.reduce((s, sale) => s + getEffectiveSaleTotal(sale), 0);
+      const summaryBar = document.createElement('div');
+      summaryBar.className = 'credit-ledger-summary';
+      summaryBar.append(
+        txt('span', `${t('creditsListTab')} : ${creditSales.length} ${creditSales.length > 1 ? t('ticketPlural') : t('ticketSingular')}`),
+        txt('strong', creditSum > 0 ? `-${money(creditSum)}` : money(0), 'credit-neg-total')
+      );
+      creditsTarget.append(summaryBar);
+
+      for (const sale of creditSales) {
+        const netAmt = getEffectiveSaleTotal(sale);
+        const refAmt = getSaleRefundedTotal(sale);
+        const clientObj = (data.approvedClients || []).find(c => c.id === sale.clientId);
+        const card = document.createElement('article');
+        card.className = `credit-ledger-card${sale.status === 'refunded' ? ' is-refunded' : ''}`;
+
+        const left = document.createElement('div');
+        left.className = 'credit-ledger-main';
+        const titleRow = document.createElement('div');
+        titleRow.className = 'credit-ledger-title';
+        titleRow.append(
+          txt('strong', sale.clientName || (clientObj ? `${clientObj.first_name} ${clientObj.last_name}`.trim() : t('client'))),
+          txt('span', t('debtCorsi'), 'badge-debt')
+        );
+        if (clientObj?.phone) {
+          titleRow.append(txt('span', clientObj.phone, 'credit-ledger-phone'));
+        }
+        if (sale.status === 'refunded') {
+          titleRow.append(txt('span', t('refundedBadge'), 'refund-badge'));
+        } else if (sale.status === 'partial_refund') {
+          titleRow.append(txt('span', t('partialRefundBadge'), 'refund-badge refund-partial-badge'));
+        }
+        left.append(titleRow);
+
+        const metaRow = document.createElement('div');
+        metaRow.className = 'credit-ledger-meta';
+        metaRow.append(txt('span', `${t('receiptId')} ${sale.id} · ${saleDate(sale)}`));
+        if (sale.cashierName) {
+          metaRow.append(txt('span', `${t('cashierNameLabel')}: ${sale.cashierName}`, 'refund-cashier-tag'));
+        }
+        left.append(metaRow);
+
+        const itemsArr = Array.isArray(sale.items) ? sale.items : [];
+        if (itemsArr.length) {
+          const chips = document.createElement('div');
+          chips.className = 'credit-ledger-items';
+          for (const it of itemsArr) {
+            chips.append(txt('span', `${it.name} × ${it.quantity}`, 'credit-item-chip'));
+          }
+          left.append(chips);
+        }
+
+        const right = document.createElement('div');
+        right.className = 'credit-ledger-amount';
+        right.append(
+          txt('strong', netAmt > 0 ? `-${money(netAmt)}` : money(0)),
+          txt('small', t('creditNotCollectedLabel'))
+        );
+        if (refAmt > 0) {
+          right.append(txt('small', `${t('refundedAmountLabel')}: -${money(refAmt)}`));
+        }
+        const reprintBtn = txt('button', t('reprint'), 'sale-reprint-btn');
+        reprintBtn.type = 'button';
+        reprintBtn.addEventListener('click', () => printReceipt(sale));
+        right.append(reprintBtn);
+
+        card.append(left, right);
+        creditsTarget.append(card);
+      }
+    }
+  }
 
   if (refundedTarget) {
     if (!refundedEntries.length) {
@@ -1914,7 +2673,14 @@ function renderHistory() {
 
     const totals = document.createElement('div');
     totals.className = 'sale-totals';
-    totals.append(txt('span', `${t('totalDue')}: ${money(sale.total)}`));
+    if (sale.paymentMethod === 'debt') {
+      totals.append(
+        txt('span', `${t('totalDue')}: -${money(netAmt)}`, 'sale-credit-negative'),
+        txt('span', t('creditNotCollectedLabel'), 'sale-credit-note')
+      );
+    } else {
+      totals.append(txt('span', `${t('totalDue')}: ${money(sale.total)}`));
+    }
     if (refundedAmt > 0) {
       totals.append(txt('span', `${t('refundedAmountLabel')}: -${money(refundedAmt)}`, 'refund-deducted-total'));
       totals.append(txt('span', `${t('netTotalLabel')}: ${money(netAmt)}`, 'refund-net-total'));
@@ -2029,6 +2795,9 @@ function reportBuckets() {
     }
   }
 
+  const productCostLookup = new Map(
+    (data.products || []).map(p => [String(p.barcode || '').toLowerCase(), Number(p.costPrice) || 0])
+  );
   for (const sale of data.history) {
     const date = dateVente(sale);
     if (Number.isNaN(date.getTime())) continue;
@@ -2040,11 +2809,27 @@ function reportBuckets() {
     const bucket = buckets.find(item => item.key === key);
     if (bucket) {
       const saleAmount = getEffectiveSaleTotal(sale);
+      const saleRefund = getSaleRefundedTotal(sale);
       bucket.total += saleAmount;
+      bucket.refunds = (bucket.refunds || 0) + saleRefund;
       if (sale.paymentMethod === 'debt') {
         bucket.debt += saleAmount;
       } else {
         bucket.cash += saleAmount;
+      }
+      if (sale.status !== 'refunded' && Array.isArray(sale.items)) {
+        for (const it of sale.items) {
+          const netQty = Math.max(0, (Number(it.quantity) || 0) - getItemReturnedQty(sale, it));
+          if (netQty <= 0) continue;
+          const unitCost = Number(it.costPrice) > 0
+            ? Number(it.costPrice)
+            : (productCostLookup.get(String(it.barcode || '').toLowerCase()) || 0);
+          if (unitCost > 0) {
+            bucket.profit = (bucket.profit || 0) + ((Number(it.price) || 0) - unitCost) * netQty;
+          } else {
+            bucket.uncostedQty = (bucket.uncostedQty || 0) + netQty;
+          }
+        }
       }
     }
   }
@@ -2131,10 +2916,29 @@ function renderReport() {
   const totalGlobal = buckets.reduce((sum, b) => sum + b.total, 0);
   const totalCash = buckets.reduce((sum, b) => sum + b.cash, 0);
   const totalDebt = buckets.reduce((sum, b) => sum + b.debt, 0);
+  const totalRefunds = buckets.reduce((sum, b) => sum + (b.refunds || 0), 0);
+  const totalProfit = buckets.reduce((sum, b) => sum + (b.profit || 0), 0);
+  const totalUncosted = buckets.reduce((sum, b) => sum + (b.uncostedQty || 0), 0);
 
   $('report-total').textContent = money(totalGlobal);
   if ($('report-cash')) $('report-cash').textContent = money(totalCash);
-  if ($('report-debt')) $('report-debt').textContent = money(totalDebt);
+  if ($('report-debt')) $('report-debt').textContent = totalDebt > 0 ? `-${money(totalDebt)}` : money(0);
+  if ($('report-refunds')) $('report-refunds').textContent = totalRefunds > 0 ? `-${money(totalRefunds)}` : money(0);
+  if ($('report-profit')) {
+    $('report-profit').textContent = totalProfit !== 0
+      ? `${totalProfit > 0 ? '+' : '-'}${money(Math.abs(totalProfit))}`
+      : (totalUncosted > 0 && totalGlobal > 0 ? '—' : money(0));
+  }
+  const profitNoteEl = $('report-profit-note');
+  if (profitNoteEl) {
+    if (totalUncosted > 0) {
+      profitNoteEl.textContent = `${totalUncosted} ${t('profitExcludedShort')}`;
+      profitNoteEl.hidden = false;
+    } else {
+      profitNoteEl.textContent = '';
+      profitNoteEl.hidden = true;
+    }
+  }
 
   const container = $('report-chart');
   container.replaceChildren();
@@ -2499,6 +3303,50 @@ function buildZRefundEventsSection(fiche) {
   return wrap;
 }
 
+function buildZCreditEventsSection(fiche) {
+  const events = Array.isArray(fiche?.creditEvents) ? fiche.creditEvents : [];
+  if (!events.length) return null;
+
+  const wrap = document.createElement('div');
+  wrap.className = 'z-a4-section';
+  wrap.append(txt('div', t('zCreditDetailsTitle'), 'z-a4-section-title'));
+
+  const table = document.createElement('table');
+  table.className = 'z-a4-table';
+  const thead = document.createElement('thead');
+  const hr = document.createElement('tr');
+  hr.append(
+    txt('th', t('zColTime'), 'z-col-num'),
+    txt('th', t('zColClient')),
+    txt('th', t('zColCashier')),
+    txt('th', t('zColItems')),
+    txt('th', t('zColAmount'), 'z-col-amount')
+  );
+  thead.append(hr);
+  table.append(thead);
+
+  const tbody = document.createElement('tbody');
+  const loc = language === 'ar' ? 'ar-DZ' : 'fr-FR';
+  for (const ev of events) {
+    const timeStr = ev.timestamp ? new Date(ev.timestamp).toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' }) : '—';
+    const itemsLabel = Array.isArray(ev.items) && ev.items.length
+      ? ev.items.map(it => `${it.name} ×${it.quantity}`).join(', ')
+      : '—';
+    const tr = document.createElement('tr');
+    tr.append(
+      txt('td', timeStr, 'z-col-num z-tabular'),
+      txt('td', ev.clientName || '—'),
+      txt('td', ev.cashierName || '—'),
+      txt('td', itemsLabel),
+      txt('td', `-${money(ev.amount || 0)}`, 'z-col-amount z-tabular z-val-negative')
+    );
+    tbody.append(tr);
+  }
+  table.append(tbody);
+  wrap.append(table);
+  return wrap;
+}
+
 function getZRefCode(fiche) {
   const key = String(fiche?.dateKey || '').replace(/[^0-9]/g, '');
   return `REF: Z-${key || new Date().toISOString().slice(0, 10).replace(/-/g, '')}`;
@@ -2583,7 +3431,10 @@ function fillZReceipt(fiche) {
   };
   addLedgerRow(t('todayRevenue'), money(fiche.caTotal));
   addLedgerRow(t('todayCash'), money(fiche.totalEspeces), 'z-val-positive');
-  addLedgerRow(t('debtsGrantedToday'), money(fiche.totalDettes), 'z-val-muted');
+  const creditLbl = (fiche.creditCount || 0) > 0
+    ? `${t('debtsGrantedToday')} (${fiche.creditCount})`
+    : t('debtsGrantedToday');
+  addLedgerRow(creditLbl, fiche.totalDettes > 0 ? `-${money(fiche.totalDettes)}` : money(0), fiche.totalDettes > 0 ? 'z-val-negative' : 'z-val-muted');
   addLedgerRow(t('todayRepayments'), money(fiche.totalVersements));
   if ((fiche.refundsCount || 0) > 0) {
     addLedgerRow(`${t('zRefundsDeductedLabel')} (${fiche.refundsCount})`, `-${money(fiche.totalRefunded)}`, 'z-val-negative');
@@ -2618,6 +3469,10 @@ function fillZReceipt(fiche) {
   const breakdown = buildZBreakdownTable(fiche);
   if (breakdown) {
     sheet.append(breakdown);
+  }
+  const creditDetails = buildZCreditEventsSection(fiche);
+  if (creditDetails) {
+    sheet.append(creditDetails);
   }
   const refundDetails = buildZRefundEventsSection(fiche);
   if (refundDetails) {
@@ -2681,7 +3536,12 @@ async function chargerFicheTechniqueDansDialog(accountId = '') {
   $('z-stat-count').textContent = `${fiche.totalTickets} ${fiche.totalTickets > 1 ? t('ticketPlural') : t('ticketSingular')}`;
   $('z-stat-revenue').textContent = money(fiche.caTotal);
   $('z-stat-cash').textContent = money(fiche.totalEspeces);
-  $('z-stat-debt').textContent = money(fiche.totalDettes);
+  if ($('z-stat-debt-label')) {
+    $('z-stat-debt-label').textContent = (fiche.creditCount || 0) > 0
+      ? `${t('debtsGrantedToday')} (${fiche.creditCount})`
+      : t('debtsGrantedToday');
+  }
+  $('z-stat-debt').textContent = fiche.totalDettes > 0 ? `-${money(fiche.totalDettes)}` : money(0);
   $('z-stat-repayments').textContent = money(fiche.totalVersements);
   const zRefRow = $('z-stat-refunds-row');
   if (zRefRow) {
@@ -2701,6 +3561,10 @@ async function chargerFicheTechniqueDansDialog(accountId = '') {
     const breakdown = buildZBreakdownTable(fiche);
     if (breakdown) {
       sessionsBox.append(breakdown);
+    }
+    const creditDetails = buildZCreditEventsSection(fiche);
+    if (creditDetails) {
+      sessionsBox.append(creditDetails);
     }
     const refundDetails = buildZRefundEventsSection(fiche);
     if (refundDetails) {
@@ -2776,20 +3640,210 @@ async function printReceipt(sale) {
   await window.boutique.print();
 }
 
+let productFilterMode = 'all';
+let pendingTab = null;
+let pendingSettingsTab = null;
+
+function createMiniSvg(paths, size = 14) {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('width', String(size));
+  svg.setAttribute('height', String(size));
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const def of paths) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', def.tag || 'path');
+    for (const [k, v] of Object.entries(def)) {
+      if (k !== 'tag') node.setAttribute(k, String(v));
+    }
+    svg.append(node);
+  }
+  return svg;
+}
+
+function updateProductKpis() {
+  const all = data.products || [];
+  const totalProducts = all.length;
+  const totalUnits = all.reduce((sum, p) => sum + Math.max(0, Number(p.stock) || 0), 0);
+  const lowCount = all.filter(p => (Number(p.stock) || 0) <= 5).length;
+  const noCostCount = all.filter(p => !(Number(p.costPrice) > 0)).length;
+  if ($('metric-products')) $('metric-products').textContent = String(totalProducts);
+  if ($('metric-units')) $('metric-units').textContent = String(totalUnits);
+  if ($('metric-low')) $('metric-low').textContent = String(lowCount);
+  if ($('metric-nocost')) $('metric-nocost').textContent = String(noCostCount);
+}
+window.updateProductKpis = updateProductKpis;
+
+function setAliasAlert(msg = '') {
+  const alertEl = $('product-barcode-match');
+  if (!alertEl) return;
+  if (!msg) {
+    alertEl.textContent = '';
+    alertEl.hidden = true;
+    return;
+  }
+  alertEl.textContent = msg;
+  alertEl.hidden = false;
+}
+
+function collectExtraBarcodes() {
+  const stack = $('product-extra-barcodes');
+  if (!stack) return [];
+  const mainLower = normalizeBarcodeInput($('product-barcode')?.value || '').toLowerCase();
+  const seen = new Set(mainLower ? [mainLower] : []);
+  const result = [];
+  stack.querySelectorAll('.extra-barcode-input').forEach(input => {
+    const val = normalizeBarcodeInput(input.value || '');
+    if (!val) return;
+    const key = val.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    result.push(val);
+  });
+  return result;
+}
+
+function syncExtraBarcodesHidden() {
+  if ($('product-barcode-aliases')) {
+    $('product-barcode-aliases').value = collectExtraBarcodes().join(', ');
+  }
+}
+
+function validateExtraBarcodeInput(inputEl) {
+  const val = normalizeBarcodeInput(inputEl?.value || '');
+  if (!val) {
+    setAliasAlert('');
+    return;
+  }
+  const mainCode = normalizeBarcodeInput($('product-barcode')?.value || '');
+  if (mainCode && val.toLowerCase() === mainCode.toLowerCase()) {
+    setAliasAlert(t('aliasAlreadyAdded'));
+    return;
+  }
+  const otherInputs = [...document.querySelectorAll('#product-extra-barcodes .extra-barcode-input')]
+    .filter(el => el !== inputEl);
+  if (otherInputs.some(el => normalizeBarcodeInput(el.value || '').toLowerCase() === val.toLowerCase())) {
+    setAliasAlert(t('aliasAlreadyAdded'));
+    return;
+  }
+  const existing = (data.products || []).find(p =>
+    p.barcode !== editingBarcode && productMatchesCode(p, val.toLowerCase())
+  );
+  if (existing) {
+    setAliasAlert(`${t('aliasUsedByOther')} ${existing.name}`);
+    return;
+  }
+  setAliasAlert('');
+}
+
+function addExtraBarcodeRow(value = '', autoFocus = false) {
+  const stack = $('product-extra-barcodes');
+  if (!stack) return null;
+  const row = document.createElement('div');
+  row.className = 'extra-barcode-row';
+
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.className = 'extra-barcode-input';
+  input.autocomplete = 'off';
+  input.dir = 'ltr';
+  input.value = value || '';
+  input.placeholder = t('extraBarcodeRowPlaceholder');
+
+  input.addEventListener('input', () => {
+    syncExtraBarcodesHidden();
+    validateExtraBarcodeInput(input);
+  });
+  input.addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      event.stopPropagation();
+      validateExtraBarcodeInput(input);
+      if (input.value.trim()) {
+        const rows = [...stack.querySelectorAll('.extra-barcode-input')];
+        if (rows[rows.length - 1] === input) {
+          input.blur();
+        } else {
+          rows[rows.indexOf(input) + 1]?.focus();
+        }
+      }
+    }
+  });
+
+  const removeBtn = document.createElement('button');
+  removeBtn.type = 'button';
+  removeBtn.className = 'extra-barcode-remove';
+  removeBtn.title = t('removeExtraBarcodeTitle');
+  removeBtn.setAttribute('aria-label', t('removeExtraBarcodeTitle'));
+  removeBtn.append(createMiniSvg([{ d: 'M18 6L6 18' }, { d: 'M6 6l12 12' }], 14));
+  removeBtn.addEventListener('click', () => {
+    row.remove();
+    syncExtraBarcodesHidden();
+    setAliasAlert('');
+  });
+
+  row.append(input, removeBtn);
+  stack.append(row);
+  syncExtraBarcodesHidden();
+  if (autoFocus) {
+    requestAnimationFrame(() => input.focus());
+  }
+  return input;
+}
+
+function resetProductExtraBarcodes() {
+  const stack = $('product-extra-barcodes');
+  if (stack) stack.replaceChildren();
+  if ($('product-barcode-aliases')) $('product-barcode-aliases').value = '';
+  setAliasAlert('');
+}
+window.resetProductExtraBarcodes = resetProductExtraBarcodes;
+
+$('product-barcode-add-extra-btn')?.addEventListener('click', () => {
+  addExtraBarcodeRow('', true);
+});
+
+document.querySelectorAll('#product-filter-bar .pfilter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    productFilterMode = btn.dataset.pfilter || 'all';
+    document.querySelectorAll('#product-filter-bar .pfilter-btn').forEach(b => {
+      b.classList.toggle('active', b === btn);
+    });
+    renderProductList();
+  });
+});
+
+$('metric-nocost-card')?.addEventListener('click', () => {
+  productFilterMode = 'nocost';
+  document.querySelectorAll('#product-filter-bar .pfilter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.pfilter === 'nocost');
+  });
+  renderProductList();
+});
+
 function renderProductList() {
   const target = $('product-list');
   if (!target) return;
   target.replaceChildren();
+  updateProductKpis();
 
   const query = ($('admin-product-search')?.value || '').trim().toLocaleLowerCase();
-  const list = data.products.filter(p =>
-    !query ||
-    p.name.toLocaleLowerCase().includes(query) ||
-    p.nameFr.toLocaleLowerCase().includes(query) ||
-    p.nameAr.toLocaleLowerCase().includes(query) ||
-    p.barcode.toLocaleLowerCase().includes(query) ||
-    (Array.isArray(p.barcodes) && p.barcodes.some(b => b.toLocaleLowerCase().includes(query)))
-  );
+  const list = data.products.filter(p => {
+    if (productFilterMode === 'nocost' && Number(p.costPrice) > 0) return false;
+    if (productFilterMode === 'low' && (Number(p.stock) || 0) > 5) return false;
+    if (!query) return true;
+    return (
+      p.name.toLocaleLowerCase().includes(query) ||
+      p.nameFr.toLocaleLowerCase().includes(query) ||
+      p.nameAr.toLocaleLowerCase().includes(query) ||
+      p.barcode.toLocaleLowerCase().includes(query) ||
+      (Array.isArray(p.barcodes) && p.barcodes.some(b => b.toLocaleLowerCase().includes(query)))
+    );
+  });
 
   if (!list.length) {
     const empty = document.createElement('div');
@@ -2817,12 +3871,32 @@ function renderProductList() {
     }
     const texts = document.createElement('div');
     texts.className = 'inv-product-texts';
-    const aliasCount = Array.isArray(p.barcodes) && p.barcodes.length > 1 ? ` (+${p.barcodes.length - 1})` : '';
-    texts.append(txt('strong', p.name), txt('small', `${p.barcode}${aliasCount}`));
+    const metaLine = document.createElement('div');
+    metaLine.className = 'inv-barcode-meta';
+    const codeSpan = txt('small', p.barcode);
+    codeSpan.dir = 'ltr';
+    metaLine.append(codeSpan);
+    if (Array.isArray(p.barcodes) && p.barcodes.length > 1) {
+      metaLine.append(txt('span', `${p.barcodes.length} ${t('aliasCountBadge')}`, 'inv-multi-tag'));
+    }
+    texts.append(txt('strong', p.name), metaLine);
     info.append(texts);
 
-    // Colonne prix
-    const priceEl = txt('span', money(p.price), 'inv-price');
+    // Colonne prix (vente + prix d'achat et marge unitaire ou ajout rapide)
+    const priceWrap = document.createElement('div');
+    priceWrap.className = 'inv-price-wrap';
+    priceWrap.append(txt('span', money(p.price), 'inv-price'));
+    if (Number(p.costPrice) > 0) {
+      const margin = (Number(p.price) || 0) - Number(p.costPrice);
+      priceWrap.append(
+        txt('small', `${t('costLabelShort')}: ${money(p.costPrice)} · ${margin >= 0 ? '+' : '-'}${money(Math.abs(margin))}`, `inv-cost-sub ${margin >= 0 ? 'is-profit' : 'is-loss'}`)
+      );
+    } else {
+      const addCostBtn = txt('button', t('addCostQuickBtn'), 'inv-add-cost-btn');
+      addCostBtn.type = 'button';
+      addCostBtn.addEventListener('click', () => openProductDialogForEdit(p, true));
+      priceWrap.append(addCostBtn);
+    }
 
     // Colonne stock avec ajustement rapide (-1 / +1)
     const stockControl = document.createElement('div');
@@ -2860,23 +3934,42 @@ function renderProductList() {
 
     stockControl.append(decBtn, stockEl, incBtn);
 
-    // Colonne actions
+    // Colonne actions (icônes SVG propres)
     const actions = document.createElement('div');
     actions.className = 'inv-actions';
 
-    const editBtn = txt('button', `✏ ${t('edit')}`, 'btn-edit');
+    const editBtn = document.createElement('button');
     editBtn.type = 'button';
+    editBtn.className = 'btn-edit';
+    editBtn.append(
+      createMiniSvg([
+        { d: 'M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7' },
+        { d: 'M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z' }
+      ], 13),
+      txt('span', t('edit'))
+    );
     editBtn.addEventListener('click', () => openProductDialogForEdit(p));
 
-    const dupBtn = txt('button', '📋', 'btn-edit');
+    const dupBtn = document.createElement('button');
     dupBtn.type = 'button';
+    dupBtn.className = 'btn-edit btn-icon-only';
     dupBtn.title = t('duplicateBtn');
+    dupBtn.setAttribute('aria-label', t('duplicateBtn'));
+    dupBtn.append(
+      createMiniSvg([
+        { tag: 'rect', x: 9, y: 9, width: 13, height: 13, rx: 2, ry: 2 },
+        { d: 'M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1' }
+      ], 13)
+    );
     dupBtn.addEventListener('click', () => {
       editingBarcode = null;
       const dialog = $('product-dialog');
       $('product-form').reset();
-      $('image-preview').replaceChildren();
-      $('image-preview').hidden = true;
+      if ($('image-preview')) {
+        $('image-preview').replaceChildren();
+        $('image-preview').hidden = true;
+      }
+      resetProductExtraBarcodes();
       $('product-dialog-title').textContent = t('addProductTitle');
       $('product-submit-text').textContent = t('saveProduct');
       $('product-barcode').readOnly = false;
@@ -2885,14 +3978,26 @@ function renderProductList() {
       $('product-name-fr').value = p.nameFr || '';
       $('product-name-ar').value = p.nameAr || '';
       $('product-price').value = p.price;
-      $('product-stock').value = p.stock;
+      if ($('product-cost-price')) $('product-cost-price').value = Number(p.costPrice) > 0 ? p.costPrice : '';
+      $('product-stock').value = p.stock || '';
+      updateMarginPreview('product-price', 'product-cost-price', 'product-margin-preview');
       if (!dialog.open) dialog.showModal();
       $('product-barcode').focus();
     });
 
-    const delBtn = txt('button', '🗑', 'btn-delete');
+    const delBtn = document.createElement('button');
     delBtn.type = 'button';
+    delBtn.className = 'btn-delete btn-icon-only';
     delBtn.title = t('deleteProduct');
+    delBtn.setAttribute('aria-label', t('deleteProduct'));
+    delBtn.append(
+      createMiniSvg([
+        { tag: 'polyline', points: '3 6 5 6 21 6' },
+        { d: 'M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6' },
+        { d: 'M10 11v6' },
+        { d: 'M14 11v6' }
+      ], 13)
+    );
     delBtn.addEventListener('click', async () => {
       const ok = await customConfirm(t('deleteProduct'), `${t('confirmDeleteProduct')}\n"${p.name}" (${p.barcode})`);
       if (!ok) return;
@@ -2908,20 +4013,57 @@ function renderProductList() {
     });
 
     actions.append(editBtn, dupBtn, delBtn);
-    row.append(info, priceEl, stockControl, actions);
+    row.append(info, priceWrap, stockControl, actions);
     target.append(row);
   }
 }
 
+function updateMarginPreview(priceInputId, costInputId, previewId) {
+  const preview = $(previewId);
+  if (!preview) return;
+  const price = Number($(priceInputId)?.value);
+  const rawCost = ($(costInputId)?.value || '').trim();
+  const cost = rawCost === '' ? 0 : Number(rawCost);
+  if (!Number.isFinite(price) || price <= 0 || rawCost === '' || !Number.isFinite(cost) || cost < 0) {
+    preview.hidden = true;
+    preview.textContent = '';
+    return;
+  }
+  const diff = price - cost;
+  const pct = Math.round((diff / price) * 100);
+  preview.classList.toggle('is-loss', diff < 0);
+  preview.textContent = `${t('marginUnitLabel')} : ${diff >= 0 ? '+' : '-'}${money(Math.abs(diff))} (${pct}%)`;
+  preview.hidden = false;
+}
+
+function openQuickAddProductDialog(barcode) {
+  const dialog = $('quick-add-product-dialog');
+  const form = $('quick-add-product-form');
+  if (!dialog || !form) return;
+  form.reset();
+  if ($('quick-prod-barcode')) $('quick-prod-barcode').value = barcode;
+  if ($('quick-prod-name')) $('quick-prod-name').value = '';
+  if ($('quick-prod-cost')) $('quick-prod-cost').value = '';
+  if ($('quick-prod-price')) $('quick-prod-price').value = '';
+  if ($('quick-margin-preview')) {
+    $('quick-margin-preview').hidden = true;
+    $('quick-margin-preview').textContent = '';
+  }
+  if (!dialog.open) dialog.showModal();
+  requestAnimationFrame(() => $('quick-prod-name')?.focus());
+}
+
 // Mode édition produit : pré-remplir le dialog avec les données existantes
 let editingBarcode = null;
-function openProductDialogForEdit(p) {
+function openProductDialogForEdit(p, focusCost = false) {
   editingBarcode = p.barcode;
   const dialog = $('product-dialog');
   const form = $('product-form');
   form.reset();
-  $('image-preview').replaceChildren();
-  $('image-preview').hidden = true;
+  if ($('image-preview')) {
+    $('image-preview').replaceChildren();
+    $('image-preview').hidden = true;
+  }
 
   $('product-dialog-title').textContent = t('editProductTitle');
   $('product-submit-text').textContent = t('updateBtn');
@@ -2931,17 +4073,19 @@ function openProductDialogForEdit(p) {
   $('product-name-fr').value = p.nameFr || p.name || '';
   $('product-name-ar').value = p.nameAr || '';
   $('product-price').value = p.price;
-  $('product-stock').value = p.stock;
+  if ($('product-cost-price')) $('product-cost-price').value = Number(p.costPrice) > 0 ? p.costPrice : '';
+  $('product-stock').value = p.stock ?? '';
+  updateMarginPreview('product-price', 'product-cost-price', 'product-margin-preview');
 
-  // Pré-remplir les codes-barres supplémentaires (tous sauf le principal)
-  const aliasInput = $('product-barcode-aliases');
-  if (aliasInput) {
-    const aliases = Array.isArray(p.barcodes) ? p.barcodes.filter(b => b && b.toLowerCase() !== String(p.barcode).toLowerCase()) : [];
-    aliasInput.value = aliases.join(', ');
-  }
+  // Afficher chaque code-barres supplémentaire dans son champ dédié sous le code principal
+  resetProductExtraBarcodes();
+  const extraCodes = Array.isArray(p.barcodes)
+    ? p.barcodes.filter(b => b && b.toLowerCase() !== String(p.barcode).toLowerCase())
+    : [];
+  extraCodes.forEach(code => addExtraBarcodeRow(code, false));
 
   // Afficher l'image actuelle si elle existe
-  if (p.image) {
+  if (p.image && $('image-preview')) {
     const preview = $('image-preview');
     const img = document.createElement('img');
     img.src = p.image;
@@ -2951,6 +4095,9 @@ function openProductDialogForEdit(p) {
   }
 
   if (!dialog.open) dialog.showModal();
+  if (focusCost) {
+    requestAnimationFrame(() => $('product-cost-price')?.focus());
+  }
 }
 
 // Traitement centralisé d'un code-barres scanné ou validé par Entrée
@@ -2982,9 +4129,7 @@ function processBarcodeScan(rawValue, fromSearchInput = false) {
   }
   playScanBeep(false);
   notice(t('unknownBarcode'));
-  if (fromSearchInput) {
-    $('barcode').select();
-  }
+  openQuickAddProductDialog(normalized);
 }
 
 // Recherche et raccourcis
@@ -3357,9 +4502,11 @@ $('pin-form').addEventListener('submit', async event => {
     if (token) {
       adminSession = token;
       $('pin-dialog').close();
+      const targetSubTab = pendingSettingsTab || 'tab-boutique';
+      pendingSettingsTab = null;
       activateTab('settings');
       chargerChampsParametres();
-      activateSettingsTab('tab-boutique');
+      activateSettingsTab(targetSubTab);
       renderProductList();
       renderReport();
       window.renderAuditHistory?.();
@@ -3444,107 +4591,114 @@ function arreterPollingWhatsApp() {
   }
 }
 
-// Mise à jour de l'affichage du QR Code WhatsApp
+// Mise à jour de l'affichage du QR Code WhatsApp & aperçu bilingue du rapport
+let _lastWaStatus = null;
+
+function renderWaReportPreview(status) {
+  const pre = $('wa-report-preview');
+  const langSel = $('wa-preview-lang');
+  if (!pre) return;
+  const chosenLang = langSel?.value || language;
+  const text = chosenLang === 'fr' ? (status?.bilanFr || status?.bilanArabe || '') : (status?.bilanArabe || status?.bilanFr || '');
+  pre.dir = chosenLang === 'ar' ? 'rtl' : 'ltr';
+  pre.textContent = text || t('waPreviewEmpty');
+}
+
+$('wa-preview-lang')?.addEventListener('change', () => {
+  if (_lastWaStatus) renderWaReportPreview(_lastWaStatus);
+});
+
 async function mettreAJourQRCodeWhatsApp() {
   try {
     const status = await window.boutique.getWhatsAppStatus();
+    _lastWaStatus = status;
     const qrSection = $('wa-qr-section');
     const qrImg = $('wa-qr-image');
     const banner = $('wa-connection-banner');
-    const statusDot = $('wa-status-dot');
     const statusTitle = $('wa-status-title');
     const statusDesc = $('wa-status-desc');
+    const statusErr = $('wa-status-error');
     const logoutBtn = $('wa-logout-btn');
 
+    renderWaReportPreview(status);
+
+    if (statusErr) {
+      if (status?.lastError && !status.isConnected) {
+        statusErr.textContent = status.lastError;
+        statusErr.hidden = false;
+      } else {
+        statusErr.textContent = '';
+        statusErr.hidden = true;
+      }
+    }
+
     if (status && status.isConnected) {
-      // ✅ Connecté : afficher la bannière verte, cacher le QR
-      if (banner) {
-        banner.style.background = '#f0fdf4';
-        banner.style.border = '1.5px solid #86efac';
-      }
-      if (statusDot) {
-        statusDot.style.background = '#22c55e';
-        statusDot.style.boxShadow = '0 0 0 3px rgba(34,197,94,0.18)';
-      }
+      if (banner) banner.className = 'wa-status-banner is-connected';
       if (statusTitle) {
         const phone = status.connectedPhone ? ` (${status.connectedPhone})` : '';
-        statusTitle.textContent = `🟢 واتساب مرتبط ومتصل بالمحل${phone}`;
-        statusTitle.style.color = '#166534';
+        statusTitle.textContent = `${t('waStatusConnected')}${phone}`;
       }
-      if (statusDesc) {
-        statusDesc.textContent = 'الجهاز مرتبط بصفة دائمة — سيتم إرسال التقارير تلقائياً بدون أي تدخل.';
-      }
-      if (qrSection) qrSection.style.display = 'none';
-      if (logoutBtn) logoutBtn.style.display = 'inline-flex';
-      // Arrêter le polling une fois connecté
+      if (statusDesc) statusDesc.textContent = t('waStatusConnectedDesc');
+      if (qrSection) qrSection.hidden = true;
+      if (logoutBtn) logoutBtn.hidden = false;
       arreterPollingWhatsApp();
-
     } else if (status && status.status === 'qr_ready' && status.qrDataUrl) {
-      // ⏳ QR Code prêt : afficher le QR Baileys réel
-      if (banner) {
-        banner.style.background = '#fffbeb';
-        banner.style.border = '1.5px solid #fde68a';
-      }
-      if (statusDot) {
-        statusDot.style.background = '#f59e0b';
-        statusDot.style.boxShadow = '0 0 0 3px rgba(245,158,11,0.18)';
-      }
-      if (statusTitle) {
-        statusTitle.textContent = '🟡 في انتظار مسح رمز QR...';
-        statusTitle.style.color = '#92400e';
-      }
-      if (statusDesc) {
-        statusDesc.textContent = 'امسح الرمز من واتساب > الأجهزة المرتبطة > ربط جهاز. لن تحتاج للمسح مجدداً!';
-      }
-      if (qrSection) qrSection.style.display = 'flex';
-      if (qrImg && status.qrDataUrl) qrImg.src = status.qrDataUrl;
-      if (logoutBtn) logoutBtn.style.display = 'none';
-      // Continuer le polling pour détecter le scan
+      if (banner) banner.className = 'wa-status-banner is-qr';
+      if (statusTitle) statusTitle.textContent = t('waStatusQrReady');
+      if (statusDesc) statusDesc.textContent = t('waStatusQrReadyDesc');
+      if (qrSection) qrSection.hidden = false;
+      if (qrImg) qrImg.src = status.qrDataUrl;
+      if (logoutBtn) logoutBtn.hidden = true;
       demarrerPollingWhatsApp();
-
     } else {
-      // 🔄 Connexion en cours / déconnecté
-      if (banner) {
-        banner.style.background = '#f8fafc';
-        banner.style.border = '1.5px solid #e2e8f0';
-      }
-      if (statusDot) {
-        statusDot.style.background = '#94a3b8';
-        statusDot.style.boxShadow = 'none';
-        // Animation de pulsation pour indiquer que ça charge
-        statusDot.style.animation = 'pulse 1.5s ease-in-out infinite';
-      }
-      if (statusTitle) {
-        statusTitle.textContent = '⏳ جاري الاتصال بواتساب...';
-        statusTitle.style.color = '#475569';
-      }
-      if (statusDesc) {
-        statusDesc.textContent = 'يتم تهيئة الخادم تلقائياً، ينتظر لحظات...';
-      }
-      if (qrSection) qrSection.style.display = 'none';
-      if (logoutBtn) logoutBtn.style.display = 'none';
-      // Continuer le polling pour attendre le QR
+      if (banner) banner.className = 'wa-status-banner is-loading';
+      if (statusTitle) statusTitle.textContent = status?.lastError ? t('waStatusError') : t('waStatusConnecting');
+      if (statusDesc) statusDesc.textContent = t('waStatusConnectingDesc');
+      if (qrSection) qrSection.hidden = true;
+      if (logoutBtn) logoutBtn.hidden = true;
       demarrerPollingWhatsApp();
     }
   } catch (e) {
     console.error('[WhatsApp UI]', e);
+    const banner = $('wa-connection-banner');
+    if (banner) banner.className = 'wa-status-banner is-loading';
+    if ($('wa-status-title')) $('wa-status-title').textContent = t('waStatusError');
+    if ($('wa-status-error')) {
+      $('wa-status-error').textContent = e.message || '';
+      $('wa-status-error').hidden = !e.message;
+    }
   }
 }
 
+// Bouton Reconnecter / Actualiser WhatsApp
+$('wa-reconnect-btn')?.addEventListener('click', async () => {
+  const btn = $('wa-reconnect-btn');
+  if (btn) btn.disabled = true;
+  try {
+    if (typeof window.boutique.reconnectWhatsApp === 'function' && adminSession) {
+      await window.boutique.reconnectWhatsApp(adminSession);
+    }
+    notice(t('waReconnectingNotice'));
+    setTimeout(() => mettreAJourQRCodeWhatsApp(), 1200);
+    demarrerPollingWhatsApp();
+  } catch (err) {
+    notice(err.message || t('waStatusError'));
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+});
+
 // Bouton Déconnecter WhatsApp
 $('wa-logout-btn')?.addEventListener('click', async () => {
-  const ok = await customConfirm(
-    'إلغاء ربط الجهاز',
-    'هل أنت متأكد من إلغاء ربط واتساب؟ ستحتاج لمسح رمز جديد بعد ذلك.'
-  );
+  const ok = await customConfirm(t('waDisconnectConfirmTitle'), t('waDisconnectConfirmMsg'));
   if (!ok) return;
   try {
     await window.boutique.logoutWhatsApp(adminSession);
-    notice('تم إلغاء الربط. سيظهر رمز QR جديد خلال لحظات.');
-    setTimeout(() => mettreAJourQRCodeWhatsApp(), 2000);
+    notice(t('waDisconnectedNotice'));
+    setTimeout(() => mettreAJourQRCodeWhatsApp(), 1800);
     demarrerPollingWhatsApp();
   } catch (err) {
-    notice(err.message || 'خطأ أثناء إلغاء الربط.');
+    notice(err.message || t('waStatusError'));
   }
 });
 
@@ -3568,38 +4722,50 @@ $('whatsapp-settings-form')?.addEventListener('submit', async event => {
     await mettreAJourQRCodeWhatsApp();
     notice(t('saved'));
   } catch (err) {
-    notice(err.message || 'Erreur enregistrement WhatsApp.');
+    notice(err.message || t('waStatusError'));
   }
 });
 
-// Test d'envoi WhatsApp immédiat (via Baileys — envoi direct sans ouvrir le navigateur)
+// Envoi immédiat du bilan du jour via WhatsApp (dans la langue choisie)
 $('test-whatsapp-btn')?.addEventListener('click', async () => {
   const phone = $('whatsapp-phone').value.trim() || data.whatsappPhone;
   if (!phone) return notice(t('waNotConfigured'));
+  const lang = $('wa-preview-lang')?.value || language;
+  const btn = $('test-whatsapp-btn');
+  const labelEl = btn?.querySelector('span');
+  const prevLabel = labelEl ? labelEl.textContent : '';
   try {
     const status = await window.boutique.getWhatsAppStatus();
     if (status && status.isConnected) {
-      // ✅ Connecté via Baileys : envoi direct
-      const btn = $('test-whatsapp-btn');
-      if (btn) { btn.disabled = true; btn.textContent = '⏳ جاري الإرسال...'; }
+      if (btn) btn.disabled = true;
+      if (labelEl) labelEl.textContent = t('waSendingLabel');
       try {
-        await window.boutique.sendWhatsAppReport(phone);
-        notice('✅ تم إرسال التقرير بنجاح عبر واتساب !');
+        await window.boutique.sendWhatsAppReport(phone, lang);
+        notice(t('waSentSuccess'));
       } finally {
-        if (btn) { btn.disabled = false; btn.textContent = 'إرسال تقرير تجريبي الآن عبر واتساب'; }
+        if (btn) btn.disabled = false;
+        if (labelEl) labelEl.textContent = prevLabel || t('testWhatsAppBtn');
       }
     } else {
-      // ⚠ Pas encore connecté : fallback wa.me
-      const bilanArabe = status?.bilanArabe || '';
-      if (bilanArabe && status?.waUrl) {
-        window.open(status.waUrl, '_blank');
-        notice('واتساب غير مرتبط بعد — افتح التبويب واتساب وامسح الرمز مرة واحدة.');
+      const bodyText = lang === 'fr' ? (status?.bilanFr || status?.bilanArabe || '') : (status?.bilanArabe || status?.bilanFr || '');
+      const cleanDigits = String(phone).replace(/[^\d]/g, '');
+      const normalized = cleanDigits.startsWith('213') ? cleanDigits : (cleanDigits.startsWith('0') ? `213${cleanDigits.slice(1)}` : cleanDigits);
+      if (bodyText && normalized) {
+        const url = `https://wa.me/${normalized}?text=${encodeURIComponent(bodyText)}`;
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        document.body.append(a);
+        a.click();
+        a.remove();
+        notice(t('waFallbackOpened'));
       } else {
-        notice('الرجاء ربط واتساب أولاً من تبويب WhatsApp في الإعدادات.');
+        notice(t('waNotConnectedHint'));
       }
     }
   } catch (e) {
-    notice(e.message || 'خطأ أثناء إرسال التقرير.');
+    notice(e.message || t('waStatusError'));
   }
 });
 
@@ -3639,33 +4805,45 @@ $('product-form').addEventListener('submit', async event => {
   const nameAr = $('product-name-ar').value.trim();
   const name = language === 'ar' ? (nameAr || nameFr) : (nameFr || nameAr);
   const price = Number($('product-price').value);
-  const stock = Number($('product-stock').value);
+  const rawCost = ($('product-cost-price')?.value || '').trim();
+  const costPrice = rawCost === '' ? 0 : Number(rawCost);
+  const rawStock = ($('product-stock').value || '').trim();
+  const stock = rawStock === '' ? 0 : Number(rawStock);
   const isEditing = Boolean(editingBarcode);
 
-  if (!barcode || (!nameFr && !nameAr) || !Number.isFinite(price) || price <= 0 || !Number.isInteger(stock) || stock < 0) {
+  if (!barcode || (!nameFr && !nameAr) || !Number.isFinite(price) || price <= 0 || !Number.isFinite(costPrice) || costPrice < 0 || !Number.isInteger(stock) || stock < 0) {
     return notice(!nameFr && !nameAr ? t('nameRequired') : t('checkProduct'));
   }
 
-  // Construire la liste des codes-barres (code principal + alias)
-  const aliasRaw = ($('product-barcode-aliases')?.value || '').trim();
-  const aliasList = aliasRaw
-    .split(/[\s,;]+/)
-    .map(a => normalizeBarcodeInput(a))
-    .filter(Boolean);
-  const allCodes = Array.from(new Set([barcode, ...aliasList]));
+  // Rassembler le code principal et tous les codes-barres supplémentaires saisis dans les champs '+'
+  const extraBarcodes = collectExtraBarcodes();
+  const allCodes = [];
+  const seenCodes = new Set();
+  for (const raw of [barcode, ...extraBarcodes]) {
+    const clean = normalizeBarcodeInput(raw);
+    if (!clean) continue;
+    const key = clean.toLocaleLowerCase();
+    if (seenCodes.has(key)) continue;
+    seenCodes.add(key);
+    allCodes.push(clean);
+  }
 
-  // Détection de doublon (code principal ou alias déjà utilisés)
-  if (!isEditing) {
-    for (const code of allCodes) {
-      const existing = data.products.find(p => productMatchesCode(p, code.toLocaleLowerCase()));
-      if (existing) {
-        const open = await customConfirm(t('duplicateBarcodeTitle'), `${t('duplicateBarcodeMessage')}\n\n« ${existing.name} »`, '🔁');
+  // Détection de doublon (code principal ou alias déjà utilisés par un AUTRE produit)
+  for (const code of allCodes) {
+    const existing = data.products.find(p =>
+      (!isEditing || p.barcode !== editingBarcode) && productMatchesCode(p, code.toLocaleLowerCase())
+    );
+    if (existing) {
+      if (!isEditing) {
+        const open = await customConfirm(t('duplicateBarcodeTitle'), `${t('duplicateBarcodeMessage')}\n\n« ${existing.name} »`);
         if (open) {
           editingBarcode = null;
           openProductDialogForEdit(existing);
         }
-        return;
+      } else {
+        notice(`${t('aliasUsedByOther')} ${existing.name}`);
       }
+      return;
     }
   }
 
@@ -3677,7 +4855,7 @@ $('product-form').addEventListener('submit', async event => {
   }
 
   try {
-    const payload = { barcode, name, nameFr, nameAr, price, stock, image, barcodes: allCodes };
+    const payload = { barcode, name, nameFr, nameAr, price, costPrice, stock, image, barcodes: allCodes };
     if (isEditing) {
       await window.boutique.updateProduct(payload, adminSession);
       notice(t('productUpdated'));
@@ -3689,11 +4867,16 @@ $('product-form').addEventListener('submit', async event => {
     return notice(err.message || 'Erreur lors de l’enregistrement du produit.');
   }
 
-  // Réinitialiser le mode édition
+  // Réinitialiser le mode édition & champs codes-barres supplémentaires
   editingBarcode = null;
   $('product-barcode').readOnly = false;
   $('product-barcode').style.opacity = '';
-  if ($('product-barcode-aliases')) $('product-barcode-aliases').value = '';
+  resetProductExtraBarcodes();
+  if ($('product-cost-price')) $('product-cost-price').value = '';
+  if ($('product-margin-preview')) {
+    $('product-margin-preview').hidden = true;
+    $('product-margin-preview').textContent = '';
+  }
   $('product-dialog-title').textContent = t('addProductTitle');
   $('product-submit-text').textContent = t('saveProduct');
 
@@ -3703,10 +4886,63 @@ $('product-form').addEventListener('submit', async event => {
   $('product-dialog').close();
 });
 
+// Écouteurs aperçu marge unitaire en direct + formulaire d'enregistrement rapide
+['product-price', 'product-cost-price'].forEach(id => {
+  $(id)?.addEventListener('input', () => updateMarginPreview('product-price', 'product-cost-price', 'product-margin-preview'));
+});
+['quick-prod-price', 'quick-prod-cost'].forEach(id => {
+  $(id)?.addEventListener('input', () => updateMarginPreview('quick-prod-price', 'quick-prod-cost', 'quick-margin-preview'));
+});
+$('close-quick-add')?.addEventListener('click', () => $('quick-add-product-dialog')?.close());
+$('cancel-quick-add')?.addEventListener('click', () => $('quick-add-product-dialog')?.close());
+$('quick-add-product-form')?.addEventListener('submit', async event => {
+  event.preventDefault();
+  const barcode = ($('quick-prod-barcode')?.value || '').trim();
+  const name = ($('quick-prod-name')?.value || '').trim();
+  const rawCost = ($('quick-prod-cost')?.value || '').trim();
+  const costPrice = rawCost === '' ? 0 : Number(rawCost);
+  const price = Number($('quick-prod-price')?.value);
+  if (!barcode || !name || !Number.isFinite(price) || price <= 0 || !Number.isFinite(costPrice) || costPrice < 0) {
+    return notice(t('checkProduct'));
+  }
+  const btn = $('quick-prod-submit');
+  if (btn) btn.disabled = true;
+  try {
+    const res = await window.boutique.quickAddProduct({
+      barcode,
+      name,
+      nameFr: language === 'ar' ? '' : name,
+      nameAr: language === 'ar' ? name : '',
+      price,
+      costPrice,
+      stock: 0
+    });
+    await refreshData();
+    renderProducts();
+    renderProductList();
+    $('quick-add-product-dialog')?.close();
+    $('barcode').value = '';
+    $('suggestions').hidden = true;
+    const savedCode = res?.product?.barcode || barcode;
+    addToCart(savedCode);
+    notice(t('quickAddSaved'));
+  } catch (err) {
+    notice(err.message || 'Erreur enregistrement rapide.');
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+});
+
 async function validerVenteComptant() {
   if (!cart.length) return notice(t('emptyCartError'));
   const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  const received = Number($('received').value);
+  const rawReceived = ($('received')?.value || '').trim();
+  const received = rawReceived === '' ? 0 : Number(rawReceived);
+  // Si aucun montant n'est saisi (vide ou 0), proposer directement l'enregistrement en crédit ("Corsi")
+  if ((rawReceived === '' || received === 0) && data.debtEnabled && typeof window.ouvrirCarnetDettes === 'function') {
+    window.ouvrirCarnetDettes({ fromEmptyCheckout: true });
+    return;
+  }
   if (!Number.isFinite(received) || received < total) {
     return notice(t('insufficient'));
   }
@@ -3907,19 +5143,84 @@ $('print-report')?.addEventListener('click', demanderImpressionGraphique);
 
 // Archives sécurisées administrateur intégrées dans l'onglet tab-historique
 function initHistoriqueSecurise() {
+  let lastFiltered = [];
+
+  const populateCashiers = () => {
+    const sel = $('audit-cashier-filter');
+    if (!sel) return;
+    const prev = sel.value;
+    const names = new Set();
+    (data.accounts || []).forEach(a => {
+      const n = `${a.firstName || ''} ${a.lastName || ''}`.trim();
+      if (n) names.add(n);
+    });
+    (data.history || []).forEach(s => {
+      if (s.cashierName) names.add(String(s.cashierName).trim());
+    });
+    sel.replaceChildren();
+    const allOpt = document.createElement('option');
+    allOpt.value = '';
+    allOpt.textContent = t('allCashiersOption');
+    sel.append(allOpt);
+    [...names].sort().forEach(n => {
+      const opt = document.createElement('option');
+      opt.value = n;
+      opt.textContent = n;
+      sel.append(opt);
+    });
+    if ([...names].includes(prev)) sel.value = prev;
+  };
+
   const filtrer = () => {
+    populateCashiers();
     const debut = $('audit-from')?.value;
     const fin = $('audit-to')?.value;
+    const cashierVal = $('audit-cashier-filter')?.value || '';
+    const typeVal = $('audit-type-filter')?.value || 'all';
+
     const ventes = (data.history || []).filter(vente => {
       const d = dateVente(vente);
       if (Number.isNaN(d.getTime())) return false;
       const jour = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      return (!debut || jour >= debut) && (!fin || jour <= fin);
+      if ((debut && jour < debut) || (fin && jour > fin)) return false;
+      if (cashierVal && String(vente.cashierName || '').trim() !== cashierVal) return false;
+      if (typeVal === 'cash' && vente.paymentMethod === 'debt') return false;
+      if (typeVal === 'debt' && vente.paymentMethod !== 'debt') return false;
+      if (typeVal === 'refund' && getSaleRefundedTotal(vente) <= 0) return false;
+      return true;
     });
+    lastFiltered = ventes;
 
-    if ($('audit-total')) {
-      $('audit-total').textContent = money(ventes.reduce((s, v) => s + getEffectiveSaleTotal(v), 0));
+    const totalNet = ventes.reduce((s, v) => s + getEffectiveSaleTotal(v), 0);
+    const totalCash = ventes.filter(v => v.paymentMethod !== 'debt').reduce((s, v) => s + getEffectiveSaleTotal(v), 0);
+    const totalDebt = ventes.filter(v => v.paymentMethod === 'debt').reduce((s, v) => s + getEffectiveSaleTotal(v), 0);
+    const costLookup = new Map((data.products || []).map(p => [String(p.barcode || '').toLowerCase(), Number(p.costPrice) || 0]));
+    let trackedProfit = 0;
+    let hasTracked = false;
+    for (const v of ventes) {
+      if (v.status === 'refunded' || !Array.isArray(v.items)) continue;
+      for (const it of v.items) {
+        const netQty = Math.max(0, (Number(it.quantity) || 0) - getItemReturnedQty(v, it));
+        if (netQty <= 0) continue;
+        const unitCost = Number(it.costPrice) > 0
+          ? Number(it.costPrice)
+          : (costLookup.get(String(it.barcode || '').toLowerCase()) || 0);
+        if (unitCost > 0) {
+          hasTracked = true;
+          trackedProfit += ((Number(it.price) || 0) - unitCost) * netQty;
+        }
+      }
     }
+
+    if ($('audit-total')) $('audit-total').textContent = money(totalNet);
+    if ($('audit-cash')) $('audit-cash').textContent = money(totalCash);
+    if ($('audit-debt')) $('audit-debt').textContent = totalDebt > 0 ? `-${money(totalDebt)}` : money(0);
+    if ($('audit-profit')) {
+      $('audit-profit').textContent = hasTracked
+        ? `${trackedProfit >= 0 ? '+' : '-'}${money(Math.abs(trackedProfit))}`
+        : '—';
+    }
+
     const zone = $('audit-sales');
     if (!zone) return;
     zone.replaceChildren();
@@ -3938,7 +5239,7 @@ function initHistoriqueSecurise() {
       const titreLigne = document.createElement('div');
       titreLigne.className = 'audit-record-header';
       titreLigne.append(
-        txt('strong', `${t('receiptId')} ${vente.id} · ${saleDate(vente)}`),
+        txt('strong', `${t('receiptId')} ${vente.id} · ${saleDate(vente)}${vente.cashierName ? ` · ${vente.cashierName}` : ''}`),
         txt('span', vente.paymentMethod === 'debt' ? `${t('debtCorsi')} · ${vente.clientName || t('client')}` : (language === 'ar' ? 'نقداً' : 'Comptant'), vente.paymentMethod === 'debt' ? 'badge-debt' : 'badge-cash')
       );
       if (vente.status === 'refunded') {
@@ -3962,10 +5263,15 @@ function initHistoriqueSecurise() {
         : `${t('totalDue')} : ${money(vente.total)}`;
       ligne.append(txt('strong', totalLineText, 'audit-record-total'));
 
-      const cancelBtn = txt('button', `↺ ${t('cancelSaleBtn')}`, 'cancel-sale-btn');
+      const cancelBtn = document.createElement('button');
       cancelBtn.type = 'button';
+      cancelBtn.className = 'cancel-sale-btn';
+      cancelBtn.append(
+        createMiniSvg([{ tag: 'polyline', points: '1 4 1 10 7 10' }, { d: 'M3.51 15a9 9 0 1 0 2.13-9.36L1 10' }], 13),
+        txt('span', t('cancelSaleBtn'))
+      );
       cancelBtn.addEventListener('click', async () => {
-        const ok = await customConfirm(t('cancelSaleBtn'), `${t('confirmCancelSale')}\n(${vente.id} · ${money(vente.total)})`, '⚠');
+        const ok = await customConfirm(t('cancelSaleBtn'), `${t('confirmCancelSale')}\n(${vente.id} · ${money(vente.total)})`);
         if (!ok) return;
         try {
           await window.boutique.cancelSale(adminSession, vente.id);
@@ -3989,6 +5295,36 @@ function initHistoriqueSecurise() {
   if ($('filter-audit')) $('filter-audit').onclick = filtrer;
   if ($('audit-from')) $('audit-from').onchange = filtrer;
   if ($('audit-to')) $('audit-to').onchange = filtrer;
+  if ($('audit-cashier-filter')) $('audit-cashier-filter').onchange = filtrer;
+  if ($('audit-type-filter')) $('audit-type-filter').onchange = filtrer;
+  if ($('audit-export-csv')) {
+    $('audit-export-csv').onclick = () => {
+      if (!lastFiltered.length) return notice(t('emptyPeriod'));
+      const csvEsc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      const header = ['Ticket', 'Date', 'Cashier', 'Type', 'Client', 'GrossTotal', 'Refunded', 'NetTotal'];
+      const rows = lastFiltered.map(s => [
+        s.id,
+        saleDate(s),
+        s.cashierName || '',
+        s.paymentMethod === 'debt' ? 'debt' : 'cash',
+        s.clientName || '',
+        Number(s.total) || 0,
+        getSaleRefundedTotal(s),
+        getEffectiveSaleTotal(s)
+      ].map(csvEsc).join(';'));
+      const csv = '\uFEFF' + [header.map(csvEsc).join(';'), ...rows].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `archives-ventes-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.append(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      notice(t('csvExportedNotice'));
+    };
+  }
   if ($('print-audit')) {
     $('print-audit').onclick = () => {
       filtrer();
@@ -4009,16 +5345,19 @@ function activateSettingsTab(tabId) {
     arreterPollingWhatsApp();
   } else if (tabId === 'tab-whatsapp') {
     chargerChampsParametres();
+    if ($('wa-preview-lang')) $('wa-preview-lang').value = language;
     mettreAJourQRCodeWhatsApp();
-    // Le polling se lance automatiquement si QR en attente ou connexion en cours
   } else if (tabId === 'tab-dettes') {
     arreterPollingWhatsApp();
     window.chargerAdministrationDettes?.();
   } else if (tabId === 'tab-historique') {
+    arreterPollingWhatsApp();
     window.renderAuditHistory?.();
   } else if (tabId === 'tab-rapport') {
+    arreterPollingWhatsApp();
     renderReport();
   } else if (tabId === 'tab-produits') {
+    arreterPollingWhatsApp();
     renderProductList();
     $('admin-product-search')?.focus();
   } else if (tabId === 'tab-compte') {
@@ -4201,30 +5540,68 @@ async function chargerComptesAdmin() {
       const head = document.createElement('div');
       head.className = 'account-admin-head';
       const titleBox = document.createElement('div');
+      titleBox.className = 'account-title-block';
+      const nameRow = document.createElement('div');
+      nameRow.className = 'account-name-row';
+      const dot = document.createElement('span');
+      dot.className = `acc-dot${acc.isOnline ? ' is-online' : ''}`;
+      nameRow.append(dot, txt('strong', `${acc.firstName} ${acc.lastName}`.trim()));
       titleBox.append(
-        txt('strong', `${acc.firstName} ${acc.lastName}`.trim()),
-        txt('small', acc.isOnline ? `🟢 ${t('onlineStatus')}` : `⚪ ${t('offlineStatus')}`, acc.isOnline ? 'acc-status online' : 'acc-status')
+        nameRow,
+        txt('small', acc.isOnline ? t('onlineStatus') : t('offlineStatus'), acc.isOnline ? 'acc-status online' : 'acc-status')
       );
+
       const statsBox = document.createElement('div');
       statsBox.className = 'account-admin-stats';
+      const mkStat = (svgDefs, text) => {
+        const chip = document.createElement('span');
+        chip.className = 'acc-stat-pill';
+        chip.append(createMiniSvg(svgDefs, 13), txt('span', text));
+        return chip;
+      };
       statsBox.append(
-        txt('span', `⏱ ${formatDurationHMS(acc.todayWorkedMs)}`),
-        txt('span', `🎫 ${acc.todayTickets}`),
-        txt('span', money(acc.todaySalesTotal))
+        mkStat([{ tag: 'circle', cx: 12, cy: 12, r: 10 }, { tag: 'polyline', points: '12 6 12 12 16 14' }], formatDurationHMS(acc.todayWorkedMs)),
+        mkStat([{ tag: 'path', d: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z' }, { tag: 'polyline', points: '14 2 14 8 20 8' }], `${acc.todayTickets}`),
+        txt('span', money(acc.todaySalesTotal), 'acc-sales-total')
       );
       head.append(titleBox, statsBox);
 
       const actions = document.createElement('div');
       actions.className = 'account-admin-actions';
 
-      const ficheBtn = txt('button', t('printFicheBtn'), 'btn-edit');
+      const ficheBtn = document.createElement('button');
       ficheBtn.type = 'button';
+      ficheBtn.className = 'btn-edit';
+      ficheBtn.append(
+        createMiniSvg([{ tag: 'polyline', points: '6 9 6 2 18 2 18 9' }, { d: 'M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2' }, { tag: 'rect', x: 6, y: 14, width: 12, height: 8 }], 13),
+        txt('span', t('printFicheBtn'))
+      );
       ficheBtn.addEventListener('click', () => ouvrirClotureJournee(acc.id));
 
-      const delBtn = txt('button', `🗑 ${t('delete')}`, 'btn-delete');
+      const resetPinBtn = document.createElement('button');
+      resetPinBtn.type = 'button';
+      resetPinBtn.className = 'btn-edit';
+      resetPinBtn.append(
+        createMiniSvg([{ tag: 'rect', x: 3, y: 11, width: 18, height: 11, rx: 2, ry: 2 }, { d: 'M7 11V7a5 5 0 0 1 10 0v4' }], 13),
+        txt('span', t('resetPinBtn'))
+      );
+      resetPinBtn.addEventListener('click', () => {
+        const inlineBox = card.querySelector('.acc-reset-pin-box');
+        if (inlineBox) {
+          inlineBox.hidden = !inlineBox.hidden;
+          if (!inlineBox.hidden) inlineBox.querySelector('input')?.focus();
+        }
+      });
+
+      const delBtn = document.createElement('button');
       delBtn.type = 'button';
+      delBtn.className = 'btn-delete';
+      delBtn.append(
+        createMiniSvg([{ tag: 'polyline', points: '3 6 5 6 21 6' }, { d: 'M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6' }], 13),
+        txt('span', t('delete'))
+      );
       delBtn.addEventListener('click', async () => {
-        const ok = await customConfirm(t('delete'), `${acc.firstName} ${acc.lastName}`, '🗑');
+        const ok = await customConfirm(t('delete'), `${acc.firstName} ${acc.lastName}`);
         if (!ok) return;
         try {
           await window.boutique.deleteAccount(adminSession, acc.id);
@@ -4235,7 +5612,33 @@ async function chargerComptesAdmin() {
           notice(err.message);
         }
       });
-      actions.append(ficheBtn, delBtn);
+      actions.append(ficheBtn, resetPinBtn, delBtn);
+
+      const resetBox = document.createElement('form');
+      resetBox.className = 'acc-reset-pin-box';
+      resetBox.hidden = true;
+      const pinInput = document.createElement('input');
+      pinInput.type = 'password';
+      pinInput.inputMode = 'numeric';
+      pinInput.minLength = 4;
+      pinInput.required = true;
+      pinInput.placeholder = t('resetPinPrompt');
+      const savePinBtn = txt('button', t('updateBtn'), 'primary');
+      savePinBtn.type = 'submit';
+      resetBox.append(pinInput, savePinBtn);
+      resetBox.addEventListener('submit', async ev => {
+        ev.preventDefault();
+        const newPin = pinInput.value.trim();
+        if (newPin.length < 4) return;
+        try {
+          await window.boutique.resetAccountPin(adminSession, acc.id, newPin);
+          pinInput.value = '';
+          resetBox.hidden = true;
+          notice(t('resetPinSuccess'));
+        } catch (err) {
+          notice(err.message || t('incorrectPassword'));
+        }
+      });
 
       const sesWrap = document.createElement('div');
       sesWrap.className = 'account-sessions-log';
@@ -4250,7 +5653,7 @@ async function chargerComptesAdmin() {
         }
       }
 
-      card.append(head, actions, sesWrap);
+      card.append(head, actions, resetBox, sesWrap);
       listEl.append(card);
     }
   } catch (err) {
@@ -4954,6 +6357,9 @@ window.addEventListener('beforeunload', () => {
     $('shop-title').textContent = data.shopName;
     initHistoriqueSecurise();
     initSettingsTabs();
+    ['history-back-btn', 'bons-back-btn', 'settings-back-btn'].forEach(btnId => {
+      $(btnId)?.addEventListener('click', () => activateTab('pos'));
+    });
 
     $('history-search')?.addEventListener('input', renderHistory);
     $('history-type-filter')?.addEventListener('change', renderHistory);

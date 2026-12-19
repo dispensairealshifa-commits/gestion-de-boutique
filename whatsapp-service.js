@@ -34,6 +34,7 @@ class WhatsAppService {
     this.stopped = false;
     this.lastAutoSentSlot = '';
     this.isSendingAuto = false;
+    this.lastError = '';
     this.getDatabase = null;
     this.onStatusChange = null;
   }
@@ -113,6 +114,7 @@ class WhatsAppService {
         if (connection === 'open') {
           this.status = 'connected';
           this.qrDataUrl = null;
+          this.lastError = '';
           this.connectedJid = this.sock.user?.id || '';
           this.connectedPhone = (this.connectedJid || '').split(':')[0].replace(/[^0-9]/g, '');
           console.log(`[WhatsApp] Connecté avec succès ! Appareil lié : ${this.connectedPhone}`);
@@ -146,10 +148,27 @@ class WhatsAppService {
     } catch (err) {
       console.error('[WhatsApp] Erreur initialisation Baileys:', err.message);
       this.status = 'disconnected';
+      this.lastError = err.message || 'Initialisation impossible';
       if (!this.stopped) {
         this.reconnectTimer = setTimeout(() => this.connect(), 10000);
       }
     }
+  }
+
+  reconnect() {
+    this.lastError = '';
+    if (this.reconnectTimer) {
+      clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = null;
+    }
+    try {
+      this.sock?.end?.();
+    } catch {}
+    this.sock = null;
+    this.qrDataUrl = null;
+    this.status = 'connecting';
+    this.connect();
+    return this.getStatus();
   }
 
   async logout() {
@@ -159,6 +178,7 @@ class WhatsAppService {
       }
       this.status = 'disconnected';
       this.qrDataUrl = null;
+      this.lastError = '';
       this.connectedJid = null;
       this.connectedPhone = null;
       fs.rmSync(this.sessionDir, { recursive: true, force: true });
@@ -175,7 +195,8 @@ class WhatsAppService {
       status: this.status, // 'connected' | 'qr_ready' | 'connecting' | 'disconnected'
       isConnected: this.status === 'connected',
       qrDataUrl: this.qrDataUrl,
-      connectedPhone: this.connectedPhone
+      connectedPhone: this.connectedPhone,
+      lastError: this.lastError || ''
     };
   }
 
@@ -194,18 +215,20 @@ class WhatsAppService {
     return `${clean}@s.whatsapp.net`;
   }
 
-  // Génération du bilan journalier EN ARABE PAR DÉFAUT
-  genererBilanArabe() {
+  // Génération du bilan journalier (AR ou FR) avec bénéfices fiables (hors produits sans prix d'achat)
+  genererBilan(lang = 'ar') {
+    const isFr = lang === 'fr';
+    const cur = isFr ? 'DA' : 'دج';
+    const locale = isFr ? 'fr-FR' : 'ar-DZ';
     const db = this.getDatabase ? this.getDatabase() : null;
     if (!db) return '';
 
     const now = new Date();
     const aujourdhuiStr = getLocalDateKey(now);
+    const fmt = n => Math.round(Number(n) || 0).toLocaleString('fr-FR');
 
-    // Date en Arabe
-    const optionsDate = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    const dateLisibleAr = now.toLocaleDateString('ar-DZ', optionsDate);
-    const heureLisibleAr = now.toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' });
+    const dateLisible = now.toLocaleDateString(locale, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    const heureLisible = now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
 
     const isSameDay = (item, targetKey) => {
       if (item?.timestamp) {
@@ -215,8 +238,7 @@ class WhatsAppService {
       if (item?.date && typeof item.date === 'string') {
         const match = item.date.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
         if (match) {
-          const dStr = `${match[3]}-${match[2].padStart(2, '0')}-${match[1].padStart(2, '0')}`;
-          return dStr === targetKey;
+          return `${match[3]}-${match[2].padStart(2, '0')}-${match[1].padStart(2, '0')}` === targetKey;
         }
       }
       return false;
@@ -236,10 +258,9 @@ class WhatsAppService {
       return Math.max(0, qty - ret);
     };
 
-    // Ventes du jour (en heure locale)
     const ventesDuJour = (db.sales || []).filter(s => isSameDay(s, aujourdhuiStr));
+    const costMap = new Map((db.products || []).map(p => [String(p.barcode || '').toLowerCase(), Number(p.costPrice) || 0]));
 
-    // Remboursements effectués aujourd'hui (y compris retours de ventes d'un jour précédent)
     let priorCashRefunds = 0;
     let totalRefundedToday = 0;
     let refundsCountToday = 0;
@@ -257,15 +278,13 @@ class WhatsAppService {
           const amt = Number(ev.amount) || 0;
           totalRefundedToday += amt;
           refundsCountToday++;
-          if (!sameDaySale && s.paymentMethod !== 'debt') {
-            priorCashRefunds += amt;
-          }
-          const hhmm = d.toLocaleTimeString('ar-DZ', { hour: '2-digit', minute: '2-digit' });
-          const who = ev.cashierName || s.cashierName || 'الصندوق';
+          if (!sameDaySale && s.paymentMethod !== 'debt') priorCashRefunds += amt;
+          const hhmm = d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+          const who = ev.cashierName || s.cashierName || (isFr ? 'Caisse' : 'الصندوق');
           const names = Array.isArray(ev.items) && ev.items.length
-            ? ev.items.map(i => `${i.name || i.barcode} ×${i.quantity || 1}`).join('، ')
+            ? ev.items.map(i => `${i.name || i.barcode} x${i.quantity || 1}`).join(isFr ? ', ' : '، ')
             : (s.id || '');
-          refundDetailsList.push({ ts: d.getTime(), line: `• ${hhmm} — ${who} : ${names} (-${Math.round(amt).toLocaleString('fr-FR')} دج)` });
+          refundDetailsList.push({ ts: d.getTime(), line: `- ${hhmm} | ${who} : ${names} (-${fmt(amt)} ${cur})` });
         }
       } else if (s.status === 'refunded' && sameDaySale) {
         totalRefundedToday += Number(s.total) || 0;
@@ -278,7 +297,45 @@ class WhatsAppService {
     const totalEspeces = ventesDuJour.filter(s => s.paymentMethod !== 'debt').reduce((acc, s) => acc + getEffectiveSaleTotal(s), 0) - priorCashRefunds;
     const totalDettes = ventesDuJour.filter(s => s.paymentMethod === 'debt').reduce((acc, s) => acc + getEffectiveSaleTotal(s), 0);
 
-    // Versements de dettes reçus aujourd'hui (en heure locale)
+    // Calcul du bénéfice net UNIQUEMENT sur les articles ayant un prix d'achat renseigné
+    let trackedRev = 0;
+    let trackedCost = 0;
+    let uncostedQty = 0;
+    const byCashier = new Map();
+    const quantitesParProduit = {};
+
+    for (const v of ventesDuJour) {
+      const cName = v.cashierName || (isFr ? 'Caisse principale' : 'الصندوق الرئيسي');
+      const cAgg = byCashier.get(cName) || { tickets: 0, cash: 0, credit: 0 };
+      if (v.status !== 'refunded') cAgg.tickets++;
+      const eff = getEffectiveSaleTotal(v);
+      if (v.paymentMethod === 'debt') cAgg.credit += eff;
+      else cAgg.cash += eff;
+      byCashier.set(cName, cAgg);
+
+      if (v.status === 'refunded' || !Array.isArray(v.items)) continue;
+      for (const it of v.items) {
+        const netQty = getEffectiveItemQty(v, it);
+        if (netQty <= 0) continue;
+        const nom = isFr
+          ? (it.nameFr || it.name || it.barcode || 'Article')
+          : (it.nameAr || it.name || it.barcode || 'سلعة');
+        quantitesParProduit[nom] = (quantitesParProduit[nom] || 0) + netQty;
+
+        const recCost = Number(it.costPrice);
+        const unitCost = Number.isFinite(recCost) && recCost > 0
+          ? recCost
+          : (costMap.get(String(it.barcode || '').toLowerCase()) || 0);
+        if (unitCost > 0) {
+          trackedRev += (Number(it.price) || 0) * netQty;
+          trackedCost += unitCost * netQty;
+        } else {
+          uncostedQty += netQty;
+        }
+      }
+    }
+    const trackedProfit = trackedRev - trackedCost;
+
     const versementsDuJour = (db.creditPayments || []).filter(p => {
       if (p.timestamp) {
         const d = new Date(p.timestamp);
@@ -288,67 +345,113 @@ class WhatsAppService {
       return false;
     });
     const totalVersements = versementsDuJour.reduce((acc, p) => acc + (Number(p.amount) || 0), 0);
-
-    // Total en caisse
     const soldeCaisseEspeces = totalEspeces + totalVersements;
 
-    // Produit le plus vendu (hors articles retournés)
-    const quantitesParProduit = {};
-    for (const v of ventesDuJour) {
-      if (Array.isArray(v.items)) {
-        for (const it of v.items) {
-          const netQty = getEffectiveItemQty(v, it);
-          if (netQty <= 0) continue;
-          const nom = it.nameAr || it.name || it.barcode || 'سلعة';
-          quantitesParProduit[nom] = (quantitesParProduit[nom] || 0) + netQty;
-        }
-      }
-    }
     const produitsTries = Object.entries(quantitesParProduit).sort((a, b) => b[1] - a[1]);
-    const top1 = produitsTries[0] ? `${produitsTries[0][0]} (${produitsTries[0][1]} قطعة)` : 'لا توجد مبيعات حتى الآن';
+    const top1 = produitsTries[0]
+      ? `${produitsTries[0][0]} (${produitsTries[0][1]} ${isFr ? 'u.' : 'قطعة'})`
+      : (isFr ? 'Aucune vente' : 'لا توجد مبيعات حتى الآن');
 
-    const nomBoutique = db.settings.shopName || 'المتجر';
-    const telBoutique = db.settings.shopPhone ? `\n☎ هاتف المحل : ${db.settings.shopPhone}` : '';
-    const ligneRemboursements = refundsCountToday > 0
-      ? `\n↩ *المرتجعات والاستردادات المخصومة :* -${Math.round(totalRefundedToday).toLocaleString('fr-FR')} دج (${refundsCountToday})`
+    const nomBoutique = db.settings.shopName || (isFr ? 'Boutique' : 'المتجر');
+    const telBoutique = db.settings.shopPhone
+      ? `\n${isFr ? 'Tél' : 'الهاتف'} : ${db.settings.shopPhone}`
+      : '';
+
+    const creditDetailsList = ventesDuJour
+      .filter(v => v.paymentMethod === 'debt' && v.status !== 'refunded')
+      .map(v => {
+        const dt = v.timestamp ? new Date(v.timestamp) : null;
+        const hhmm = dt && !Number.isNaN(dt.getTime())
+          ? dt.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+          : '';
+        const client = v.clientName || (isFr ? 'Client' : 'زبون');
+        const cashierPart = v.cashierName ? ` (${v.cashierName})` : '';
+        const amt = getEffectiveSaleTotal(v);
+        return {
+          ts: dt ? dt.getTime() : 0,
+          line: `- ${hhmm ? hhmm + ' | ' : ''}${client}${cashierPart} : -${fmt(amt)} ${cur}`
+        };
+      })
+      .sort((a, b) => b.ts - a.ts);
+
+    const cashierLines = [...byCashier.entries()].map(([name, st]) =>
+      isFr
+        ? `- ${name} : ${st.tickets} ticket(s) | ${fmt(st.cash)} ${cur}${st.credit > 0 ? ` | Crédit -${fmt(st.credit)} ${cur}` : ''}`
+        : `- ${name} : ${st.tickets} فاتورة | ${fmt(st.cash)} ${cur}${st.credit > 0 ? ` | كريدي -${fmt(st.credit)} ${cur}` : ''}`
+    );
+
+    const profitLine = trackedRev > 0
+      ? (isFr
+          ? `\n*Bénéfice estimé (articles chiffrés) :* ${trackedProfit >= 0 ? '+' : '-'}${fmt(Math.abs(trackedProfit))} ${cur}${uncostedQty > 0 ? ` (${uncostedQty} sans prix d'achat exclus)` : ''}`
+          : `\n*الربح الصافي (المواد المسعّر شراؤها) :* ${trackedProfit >= 0 ? '+' : '-'}${fmt(Math.abs(trackedProfit))} ${cur}${uncostedQty > 0 ? ` (${uncostedQty} بدون سعر شراء مستثناة)` : ''}`)
+      : '';
+
+    const refundLine = refundsCountToday > 0
+      ? (isFr
+          ? `\n*Remboursements déduits :* -${fmt(totalRefundedToday)} ${cur} (${refundsCountToday})`
+          : `\n*المرتجعات المخصومة :* -${fmt(totalRefundedToday)} ${cur} (${refundsCountToday})`)
+      : '';
+
+    const detailsCashiers = cashierLines.length > 1 || (cashierLines.length === 1 && !byCashier.has(isFr ? 'Caisse principale' : 'الصندوق الرئيسي'))
+      ? `\n\n*${isFr ? 'Détail par caissier' : 'تفاصيل حسب البائع'} :*\n${cashierLines.join('\n')}`
+      : '';
+    const detailsCredits = creditDetailsList.length
+      ? `\n\n*${isFr ? 'Crédits accordés aujourd\'hui' : 'تفاصيل مبيعات الكريدي اليوم'} :*\n${creditDetailsList.slice(0, 12).map(c => c.line).join('\n')}`
       : '';
     const detailsRetours = refundDetailsList.length
-      ? '\n\n📋 *تفاصيل المرتجعات اليوم :*\n' + refundDetailsList.sort((a, b) => b.ts - a.ts).slice(0, 8).map(r => r.line).join('\n')
+      ? `\n\n*${isFr ? 'Retours du jour' : 'تفاصيل المرتجعات اليوم'} :*\n${refundDetailsList.sort((a, b) => b.ts - a.ts).slice(0, 10).map(r => r.line).join('\n')}`
       : '';
 
-    return `📊 *تقرير وحصيلة الصندوق — ${nomBoutique}*${telBoutique}
-📅 *التاريخ :* ${dateLisibleAr} على الساعة ${heureLisibleAr}
+    if (isFr) {
+      return `*CLOTURE DE JOURNEE — ${nomBoutique}*${telBoutique}
+*Date :* ${dateLisible} à ${heureLisible}
 
-🧾 *عدد الفواتير الصالحة اليوم :* ${totalTickets} فاتورة
-💰 *صافي المبيعات (المدخول الصافي) :* ${Math.round(caTotal).toLocaleString('fr-FR')} دج
-💵 *المقبوض نقداً (الصافي) :* ${Math.round(totalEspeces).toLocaleString('fr-FR')} دج
-📝 *المبيعات المقيدة بالكريدي (الديون) :* ${Math.round(totalDettes).toLocaleString('fr-FR')} دج
-🤝 *دفعات سداد الديون المستلمة :* ${Math.round(totalVersements).toLocaleString('fr-FR')} دج${ligneRemboursements}
-━━━━━━━━━━━━━━━━━━━━━━
-💼 *إجمالي النقدية المتوفرة في الصندوق :* ${Math.round(soldeCaisseEspeces).toLocaleString('fr-FR')} دج${detailsRetours}
+*Tickets valides :* ${totalTickets}
+*Chiffre d'affaires net :* ${fmt(caTotal)} ${cur}
+*Encaissé espèces (net) :* ${fmt(totalEspeces)} ${cur}
+*Ventes à crédit (Corsi) :* ${totalDettes > 0 ? '-' : ''}${fmt(totalDettes)} ${cur} (${creditDetailsList.length})
+*Règlements de dettes reçus :* ${fmt(totalVersements)} ${cur}${refundLine}${profitLine}
+----------------------
+*Solde espèces en caisse :* ${fmt(soldeCaisseEspeces)} ${cur}${detailsCashiers}${detailsCredits}${detailsRetours}
 
-🏆 *السلعة الأكثر طلباً ومبيعاً اليوم :*
-👉 ${top1}
+*Meilleure vente :* ${top1}`;
+    }
 
-🤲 نسأل الله أن يبارك لكم في رزقكم وتجارتكم وأهلكم.
-✅ تم إرسال هذا التقرير تلقائياً وبأمان من برنامج الصندوق.`;
+    return `*تقرير وحصيلة الصندوق — ${nomBoutique}*${telBoutique}
+*التاريخ :* ${dateLisible} على الساعة ${heureLisible}
+
+*عدد الفواتير الصالحة اليوم :* ${totalTickets} فاتورة
+*صافي المبيعات :* ${fmt(caTotal)} ${cur}
+*المقبوض نقداً (الصافي) :* ${fmt(totalEspeces)} ${cur}
+*المبيعات بالكريدي (الديون) :* ${totalDettes > 0 ? '-' : ''}${fmt(totalDettes)} ${cur} (${creditDetailsList.length})
+*دفعات سداد الديون المستلمة :* ${fmt(totalVersements)} ${cur}${refundLine}${profitLine}
+----------------------
+*إجمالي النقدية في الصندوق :* ${fmt(soldeCaisseEspeces)} ${cur}${detailsCashiers}${detailsCredits}${detailsRetours}
+
+*السلعة الأكثر مبيعاً اليوم :* ${top1}`;
+  }
+
+  genererBilanArabe() {
+    return this.genererBilan('ar');
   }
 
   // Envoi d'un message direct via Baileys
-  async sendReportTo(phone) {
+  async sendReportTo(phone, lang = 'ar') {
     if (!this.sock || this.status !== 'connected') {
-      throw new Error('WhatsApp n’est pas connecté sur la caisse. Veuillez associer un appareil une seule fois.');
+      throw new Error(lang === 'fr'
+        ? 'WhatsApp n’est pas encore connecté. Scannez le QR code dans Paramètres > WhatsApp.'
+        : 'واتساب غير متصل حالياً. يرجى مسح رمز QR من الإعدادات > واتساب.');
     }
 
     const jid = this.formatJid(phone);
     if (!jid) {
-      throw new Error('Numéro de téléphone WhatsApp invalide.');
+      throw new Error(lang === 'fr' ? 'Numéro de téléphone WhatsApp invalide.' : 'رقم واتساب غير صالح.');
     }
 
-    const message = this.genererBilanArabe();
+    const message = this.genererBilan(lang === 'fr' ? 'fr' : 'ar');
     await this.sock.sendMessage(jid, { text: message });
-    console.log(`[WhatsApp] Bilan envoyé avec succès au ${jid}`);
-    return { success: true, message: 'Rapport WhatsApp envoyé avec succès.' };
+    console.log(`[WhatsApp] Bilan (${lang}) envoyé avec succès au ${jid}`);
+    return { success: true, message: lang === 'fr' ? 'Rapport WhatsApp envoyé avec succès.' : 'تم إرسال التقرير عبر واتساب بنجاح.' };
   }
 
   // Minuteur automatique sans doublons (1 seul envoi par créneau horaire)

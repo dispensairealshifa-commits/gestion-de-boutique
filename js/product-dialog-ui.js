@@ -4,9 +4,11 @@ const imagePreview = document.getElementById('image-preview');
 let previewUrl = '';
 
 function resetProductDialog() {
-  productForm.reset();
-  imagePreview.replaceChildren();
-  imagePreview.hidden = true;
+  productForm?.reset();
+  if (imagePreview) {
+    imagePreview.replaceChildren();
+    imagePreview.hidden = true;
+  }
   if (previewUrl) URL.revokeObjectURL(previewUrl);
   previewUrl = '';
   // Réinitialiser le mode édition
@@ -15,6 +17,25 @@ function resetProductDialog() {
   if (barcodeInput) {
     barcodeInput.readOnly = false;
     barcodeInput.style.opacity = '';
+  }
+  const costInput = document.getElementById('product-cost-price');
+  if (costInput) costInput.value = '';
+  const marginEl = document.getElementById('product-margin-preview');
+  if (marginEl) {
+    marginEl.textContent = '';
+    marginEl.hidden = true;
+  }
+  const aliasHidden = document.getElementById('product-barcode-aliases');
+  if (aliasHidden) aliasHidden.value = '';
+  const extraStack = document.getElementById('product-extra-barcodes');
+  if (extraStack) extraStack.replaceChildren();
+  const aliasAlert = document.getElementById('product-barcode-match');
+  if (aliasAlert) {
+    aliasAlert.textContent = '';
+    aliasAlert.hidden = true;
+  }
+  if (typeof window.resetProductExtraBarcodes === 'function') {
+    window.resetProductExtraBarcodes();
   }
   const titleEl = document.getElementById('product-dialog-title');
   if (titleEl) titleEl.textContent = window.t ? window.t('addProductTitle') : 'Ajouter un produit';
@@ -55,7 +76,8 @@ productDialog.addEventListener('click', event => {
 });
 productDialog.addEventListener('close', resetProductDialog);
 
-document.getElementById('product-image').addEventListener('change', event => {
+document.getElementById('product-image')?.addEventListener('change', event => {
+  if (!imagePreview) return;
   imagePreview.replaceChildren();
   const file = event.target.files[0];
   if (!file) { imagePreview.hidden = true; return; }
@@ -77,6 +99,10 @@ new MutationObserver(() => {
 // Métriques inventaire (utilise la nouvelle classe CSS inventory-row-v2)
 const productList = document.getElementById('product-list');
 function updateInventoryMetrics() {
+  if (typeof window.updateProductKpis === 'function') {
+    window.updateProductKpis();
+    return;
+  }
   const rows = [...productList.querySelectorAll('.inventory-row-v2')];
   const stockValues = rows.map(row => {
     const stockEl = row.querySelector('.inv-stock');

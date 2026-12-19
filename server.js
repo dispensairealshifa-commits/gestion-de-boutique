@@ -27,10 +27,12 @@ function normalizeProductRecord(p) {
   const primary = normalizeBarcodeServer(p.barcode);
   const aliasList = Array.isArray(p.barcodes) ? p.barcodes.map(normalizeBarcodeServer).filter(Boolean) : [];
   const allCodes = Array.from(new Set([primary, ...aliasList].filter(Boolean)));
+  const parsedCost = Number(p.costPrice);
   return {
     ...p,
     barcode: primary,
     barcodes: allCodes,
+    costPrice: Number.isFinite(parsedCost) && parsedCost >= 0 ? parsedCost : 0,
     displayOrder: Number.isFinite(Number(p.displayOrder)) ? Number(p.displayOrder) : null
   };
 }
@@ -399,13 +401,46 @@ function getFullData() {
   const debtEnabled = db.settings.debt_enabled === '1';
 
   const approvedClients = debtEnabled
-    ? db.creditClients.filter(c => c.active).map(c => ({
-        id: c.id,
-        first_name: c.firstName,
-        last_name: c.lastName,
-        phone: c.phone
-      }))
+    ? db.creditClients.filter(c => c.active).map(c => {
+        const totalBorrowed = (db.creditDebts || [])
+          .filter(d => d.clientId === c.id)
+          .reduce((s, d) => s + (Number(d.amount) || 0), 0);
+        const totalRepaid = (db.creditPayments || [])
+          .filter(p => p.clientId === c.id)
+          .reduce((s, p) => s + (Number(p.amount) || 0), 0);
+        return {
+          id: c.id,
+          first_name: c.firstName,
+          last_name: c.lastName,
+          phone: c.phone,
+          credit_limit: Number(c.creditLimit) > 0 ? Number(c.creditLimit) : 0,
+          total_owed: Math.max(0, totalBorrowed - totalRepaid)
+        };
+      })
     : [];
+
+  const orderArr = Array.isArray(db.settings.productDisplayOrder) ? db.settings.productDisplayOrder : [];
+  const orderRank = new Map(orderArr.map((bc, idx) => [String(bc || '').toLowerCase(), idx]));
+  const sortedProducts = db.products.map(p => ({
+      barcode: p.barcode,
+      barcodes: Array.isArray(p.barcodes) && p.barcodes.length ? p.barcodes : [p.barcode],
+      name: p.nameFr || p.name,
+      nameFr: p.nameFr || p.name,
+      nameAr: p.nameAr || '',
+      price: Number(p.price) || 0,
+      costPrice: Number.isFinite(Number(p.costPrice)) && Number(p.costPrice) >= 0 ? Number(p.costPrice) : 0,
+      stock: Number(p.stock) || 0,
+      image: p.image || '',
+      displayOrder: Number.isFinite(Number(p.displayOrder)) ? Number(p.displayOrder) : 0
+    }));
+  if (orderArr.length) {
+    sortedProducts.sort((a, b) => {
+      const ra = orderRank.has(a.barcode.toLowerCase()) ? orderRank.get(a.barcode.toLowerCase()) : 1e6;
+      const rb = orderRank.has(b.barcode.toLowerCase()) ? orderRank.get(b.barcode.toLowerCase()) : 1e6;
+      if (ra !== rb) return ra - rb;
+      return a.displayOrder - b.displayOrder;
+    });
+  }
 
   return {
     appVersion: APP_VERSION,
@@ -420,20 +455,10 @@ function getFullData() {
     allowZeroStock: db.settings.allowZeroStock !== '0',
     scanBeep: db.settings.scanBeep !== '0',
     posLayout: ['layout1','layout2','layout3','layout4'].includes(db.settings.posLayout) ? db.settings.posLayout : 'layout2',
-    productDisplayOrder: Array.isArray(db.settings.productDisplayOrder) ? db.settings.productDisplayOrder : [],
+    productDisplayOrder: orderArr,
     pin: db.settings.pin || '2002',
     debtEnabled,
-    products: db.products.map(p => ({
-      barcode: p.barcode,
-      barcodes: Array.isArray(p.barcodes) && p.barcodes.length ? p.barcodes : [p.barcode],
-      name: p.nameFr || p.name,
-      nameFr: p.nameFr || p.name,
-      nameAr: p.nameAr || '',
-      price: Number(p.price) || 0,
-      stock: Number(p.stock) || 0,
-      image: p.image || '',
-      displayOrder: Number.isFinite(Number(p.displayOrder)) ? Number(p.displayOrder) : 0
-    })),
+    products: sortedProducts,
     history: db.sales.slice().reverse(),
     approvedClients,
     accounts: (db.accounts || []).map(a => ({
@@ -628,6 +653,38 @@ function getTodayRefundEvents(sales, targetDateKey, accountId = '') {
   return list.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
 }
 
+function getTodayCreditEvents(sales, targetDateKey, accountId = '') {
+  const list = [];
+  for (const s of (sales || [])) {
+    if (s.paymentMethod !== 'debt') continue;
+    if (!isSameLocalDate(s, targetDateKey)) continue;
+    if (accountId && s.cashierId !== accountId) continue;
+    const netAmount = getEffectiveSaleTotal(s);
+    if (netAmount <= 0 && s.status === 'refunded') continue;
+    const client = (db.creditClients || []).find(c => c.id === s.clientId);
+    list.push({
+      saleId: s.id,
+      timestamp: s.timestamp || new Date().toISOString(),
+      date: s.date || '',
+      clientId: s.clientId || null,
+      clientName: s.clientName || (client ? `${client.firstName} ${client.lastName}`.trim() : 'Client'),
+      clientPhone: client ? client.phone : '',
+      cashierId: s.cashierId || null,
+      cashierName: s.cashierName || '',
+      amount: Math.round(netAmount),
+      originalAmount: Math.round(Number(s.total) || 0),
+      items: (Array.isArray(s.items) ? s.items : [])
+        .map(it => ({
+          name: it.name || it.barcode || 'Article',
+          quantity: getEffectiveItemQuantity(s, it),
+          price: Number(it.price) || 0
+        }))
+        .filter(it => it.quantity > 0)
+    });
+  }
+  return list.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+}
+
 function buildFicheTechnique(accountId = '', dateKey = getLocalDateKey()) {
   const now = new Date();
   const targetDate = dateKey || getLocalDateKey(now);
@@ -640,6 +697,7 @@ function buildFicheTechnique(accountId = '', dateKey = getLocalDateKey()) {
   const priorCash = getPriorDayCashRefundsForDate(db.sales, targetDate, accountId);
   const refundMetrics = getTodayRefundMetrics(db.sales, targetDate, accountId);
   const refundEvents = getTodayRefundEvents(db.sales, targetDate, accountId);
+  const creditEvents = getTodayCreditEvents(db.sales, targetDate, accountId);
 
   const totalTickets = filteredSales.filter(s => s.status !== 'refunded').length;
   const caTotal = filteredSales.reduce((acc, s) => acc + getEffectiveSaleTotal(s), 0) - priorCash.amount;
@@ -709,6 +767,8 @@ function buildFicheTechnique(accountId = '', dateKey = getLocalDateKey()) {
     caTotal: Math.round(caTotal),
     totalEspeces: Math.round(totalEspeces),
     totalDettes: Math.round(totalDettes),
+    creditCount: creditEvents.length,
+    creditEvents,
     totalVersements: Math.round(totalVersements),
     totalRefunded: refundMetrics.refundedTotal,
     refundsCount: refundMetrics.refundsCount,
@@ -761,6 +821,9 @@ function mergeDatabasePayload(rawInput) {
         if (!existing.nameFr && incoming.nameFr) existing.nameFr = incoming.nameFr;
         if (!existing.nameAr && incoming.nameAr) existing.nameAr = incoming.nameAr;
         if (!existing.image && incoming.image) existing.image = incoming.image;
+        if ((!Number(existing.costPrice) || Number(existing.costPrice) <= 0) && Number(incoming.costPrice) > 0) {
+          existing.costPrice = Number(incoming.costPrice);
+        }
         summary.productsUpdated++;
       } else {
         db.products.push({
@@ -770,6 +833,7 @@ function mergeDatabasePayload(rawInput) {
           nameFr: incoming.nameFr || incoming.name || '',
           nameAr: incoming.nameAr || '',
           price: Number(incoming.price) > 0 ? Number(incoming.price) : 1,
+          costPrice: Number.isFinite(Number(incoming.costPrice)) && Number(incoming.costPrice) >= 0 ? Number(incoming.costPrice) : 0,
           stock: Number.isInteger(Number(incoming.stock)) && Number(incoming.stock) >= 0 ? Number(incoming.stock) : 0,
           image: incoming.image || ''
         });
@@ -910,11 +974,21 @@ function genererBilanDuJourTexte() {
   const top1 = produitsTries[0] ? `${produitsTries[0][0]} (${produitsTries[0][1]} vendus)` : 'Aucun article vendu';
 
   const refundEvents = getTodayRefundEvents(db.sales, aujourdhuiStr);
+  const creditEvents = getTodayCreditEvents(db.sales, aujourdhuiStr);
 
   const nomBoutique = db.settings.shopName || 'Ma Boutique';
   const telBoutique = db.settings.shopPhone ? `\n☎ Contact : ${db.settings.shopPhone}` : '';
   const ligneRemboursements = refundMetrics.refundsCount > 0
     ? `\n↩ *Retours / remboursements déduits :* -${refundMetrics.refundedTotal.toLocaleString('fr-FR')} DA (${refundMetrics.refundsCount})`
+    : '';
+
+  const detailsCredits = creditEvents.length
+    ? '\n\n📝 *Détail des crédits du jour :*\n' + creditEvents.slice(0, 10).map(ev => {
+        const hhmm = new Date(ev.timestamp).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+        const who = ev.cashierName ? ` · par ${ev.cashierName}` : '';
+        const itemsTxt = (ev.items || []).map(i => `${i.name} ×${i.quantity}`).join(', ');
+        return `• ${hhmm} — ${ev.clientName}${who} : ${itemsTxt} (-${ev.amount.toLocaleString('fr-FR')} DA)`;
+      }).join('\n')
     : '';
 
   const detailsRetours = refundEvents.length
@@ -932,10 +1006,10 @@ function genererBilanDuJourTexte() {
 🧾 *Total des reçus actifs :* ${totalTickets} ticket(s)
 💰 *Chiffre d'affaires net :* ${Math.round(caTotal).toLocaleString('fr-FR')} DA
 💵 *Espèces encaissées (net) :* ${Math.round(totalEspeces).toLocaleString('fr-FR')} DA
-📝 *Ventes à crédit (Corsi) :* ${Math.round(totalDettes).toLocaleString('fr-FR')} DA
+📝 *Ventes à crédit (Corsi) :* ${totalDettes > 0 ? '-' : ''}${Math.round(totalDettes).toLocaleString('fr-FR')} DA (${creditEvents.length})
 🤝 *Remboursements dettes reçus :* ${Math.round(totalVersements).toLocaleString('fr-FR')} DA${ligneRemboursements}
 ━━━━━━━━━━━━━━━━━━
-💼 *TOTAL ENCAISSÉ EN CAISSE :* ${Math.round(soldeCaisseEspeces).toLocaleString('fr-FR')} DA${detailsRetours}
+💼 *TOTAL ENCAISSÉ EN CAISSE :* ${Math.round(soldeCaisseEspeces).toLocaleString('fr-FR')} DA${detailsCredits}${detailsRetours}
 
 🏆 *Produit le plus vendu :*
 👉 ${top1}
@@ -949,6 +1023,8 @@ function genererBilanDuJourTexte() {
     caTotal: Math.round(caTotal),
     totalEspeces: Math.round(totalEspeces),
     totalDettes: Math.round(totalDettes),
+    creditCount: creditEvents.length,
+    creditEvents,
     totalVersements: Math.round(totalVersements),
     totalRefunded: refundMetrics.refundedTotal,
     refundsCount: refundMetrics.refundsCount,
@@ -974,6 +1050,7 @@ function getCreditAdminData() {
       first_name: c.firstName,
       last_name: c.lastName,
       phone: c.phone,
+      credit_limit: Number(c.creditLimit) > 0 ? Number(c.creditLimit) : 0,
       active: c.active ? 1 : 0,
       total_borrowed: totalBorrowed,
       total_repaid: totalRepaid,
@@ -1509,11 +1586,14 @@ const server = http.createServer(async (req, res) => {
     // 5d. Statut WhatsApp Baileys (Appareils Connectés)
     if (pathname === '/api/whatsapp/status' && req.method === 'GET') {
       const waInfo = whatsappService.getStatus();
-      const bilanArabe = whatsappService.genererBilanArabe();
+      const bilanArabe = whatsappService.genererBilan('ar');
+      const bilanFr = whatsappService.genererBilan('fr');
       const phoneClean = (db.settings.whatsappPhone || '').replace(/[^0-9+]/g, '');
-      const waUrl = phoneClean
-        ? `https://wa.me/${phoneClean.startsWith('+') ? phoneClean.slice(1) : (phoneClean.startsWith('0') ? '213' + phoneClean.slice(1) : phoneClean)}?text=${encodeURIComponent(bilanArabe)}`
+      const waBase = phoneClean
+        ? `https://wa.me/${phoneClean.startsWith('+') ? phoneClean.slice(1) : (phoneClean.startsWith('0') ? '213' + phoneClean.slice(1) : phoneClean)}`
         : '';
+      const waUrl = waBase ? `${waBase}?text=${encodeURIComponent(bilanArabe)}` : '';
+      const waUrlFr = waBase ? `${waBase}?text=${encodeURIComponent(bilanFr)}` : '';
 
       return sendJson(res, 200, {
         configured: Boolean(db.settings.whatsappPhone),
@@ -1521,19 +1601,21 @@ const server = http.createServer(async (req, res) => {
         autoSend: db.settings.whatsappAutoSend !== '0',
         intervalHours: parseIntervalHours(db.settings.whatsappIntervalHours, 4),
         bilanArabe,
+        bilanFr,
         waUrl,
+        waUrlFr,
         ...waInfo
       });
     }
 
     // 5e. Envoi direct automatique via Baileys (sans rescanner)
     if (pathname === '/api/whatsapp/send-now' && req.method === 'POST') {
-      const { phone } = await readJsonBody(req);
+      const { phone, lang } = await readJsonBody(req);
       const target = phone || db.settings.whatsappPhone;
       if (!target) return sendJson(res, 400, { error: 'Aucun numéro WhatsApp configuré.' });
 
       try {
-        const result = await whatsappService.sendReportTo(target);
+        const result = await whatsappService.sendReportTo(target, lang === 'fr' ? 'fr' : 'ar');
         return sendJson(res, 200, result);
       } catch (err) {
         return sendJson(res, 500, { error: err.message || 'Échec de l’envoi WhatsApp.' });
@@ -1545,6 +1627,14 @@ const server = http.createServer(async (req, res) => {
       const { token } = await readJsonBody(req);
       verifierAdmin(token);
       const result = await whatsappService.logout();
+      return sendJson(res, 200, result);
+    }
+
+    // 5f-bis. Actualiser / reconnecter le QR WhatsApp
+    if (pathname === '/api/whatsapp/reconnect' && req.method === 'POST') {
+      const { token } = await readJsonBody(req);
+      verifierAdmin(token);
+      const result = whatsappService.reconnect();
       return sendJson(res, 200, result);
     }
 
@@ -1563,11 +1653,13 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 400, { error: 'Champs client obligatoires manquants.' });
       }
       const nextId = db.creditClients.reduce((max, c) => Math.max(max, c.id || 0), 0) + 1;
+      const limitVal = Number(client.creditLimit);
       db.creditClients.push({
         id: nextId,
         firstName: client.firstName.trim(),
         lastName: client.lastName.trim(),
         phone: client.phone.trim(),
+        creditLimit: Number.isFinite(limitVal) && limitVal > 0 ? limitVal : 0,
         active: true
       });
       saveDatabaseSync();
@@ -1583,9 +1675,11 @@ const server = http.createServer(async (req, res) => {
       }
       const target = db.creditClients.find(c => c.id === client.id);
       if (!target) return sendJson(res, 404, { error: 'Client introuvable.' });
+      const limitVal = Number(client.creditLimit);
       target.firstName = client.firstName.trim();
       target.lastName = client.lastName.trim();
       target.phone = client.phone.trim();
+      target.creditLimit = Number.isFinite(limitVal) && limitVal > 0 ? limitVal : 0;
       saveDatabaseSync();
       return sendJson(res, 200, { success: true });
     }
@@ -1670,19 +1764,34 @@ const server = http.createServer(async (req, res) => {
         }
       }
 
-      // Décrémenter le stock (jamais en dessous de 0)
-      for (const it of sale.items) {
+      // Décrémenter le stock (jamais en dessous de 0) et figer le prix d'achat au moment de la vente
+      const enrichedItems = sale.items.map(it => {
         const prod = findProductByAnyBarcode(db.products, it.barcode);
         if (prod) prod.stock = Math.max(0, (Number(prod.stock) || 0) - (Number(it.quantity) || 0));
-      }
+        const itemCost = Number.isFinite(Number(it.costPrice)) && Number(it.costPrice) > 0
+          ? Number(it.costPrice)
+          : (prod && Number.isFinite(Number(prod.costPrice)) && Number(prod.costPrice) >= 0 ? Number(prod.costPrice) : 0);
+        return { ...it, costPrice: itemCost };
+      });
 
-      const total = sale.items.reduce((s, it) => s + Number(it.price) * Number(it.quantity), 0);
+      const total = enrichedItems.reduce((s, it) => s + Number(it.price) * Number(it.quantity), 0);
+      const clientLimit = Number(client.creditLimit) || 0;
+      if (clientLimit > 0) {
+        const borrowed = (db.creditDebts || []).filter(d => d.clientId === client.id).reduce((s, d) => s + (Number(d.amount) || 0), 0);
+        const repaid = (db.creditPayments || []).filter(p => p.clientId === client.id).reduce((s, p) => s + (Number(p.amount) || 0), 0);
+        const owed = Math.max(0, borrowed - repaid);
+        if (owed + total > clientLimit) {
+          return sendJson(res, 400, {
+            error: `Plafond crédit dépassé (${Math.round(clientLimit)} DA). Solde actuel : ${Math.round(owed)} DA.`
+          });
+        }
+      }
       const timestamp = sale.timestamp || new Date().toISOString();
 
       db.sales.push({
         id: sale.id,
         date: sale.date,
-        items: sale.items,
+        items: enrichedItems,
         total,
         received: 0,
         change: 0,
@@ -1728,16 +1837,20 @@ const server = http.createServer(async (req, res) => {
         }
       }
 
-      // Décrémenter le stock (jamais en dessous de 0)
-      for (const it of sale.items) {
+      // Décrémenter le stock (jamais en dessous de 0) et figer le prix d'achat au moment de la vente
+      const enrichedItems = sale.items.map(it => {
         const prod = findProductByAnyBarcode(db.products, it.barcode);
         if (prod) prod.stock = Math.max(0, (Number(prod.stock) || 0) - (Number(it.quantity) || 0));
-      }
+        const itemCost = Number.isFinite(Number(it.costPrice)) && Number(it.costPrice) > 0
+          ? Number(it.costPrice)
+          : (prod && Number.isFinite(Number(prod.costPrice)) && Number(prod.costPrice) >= 0 ? Number(prod.costPrice) : 0);
+        return { ...it, costPrice: itemCost };
+      });
 
       db.sales.push({
         id: sale.id,
         date: sale.date,
-        items: sale.items,
+        items: enrichedItems,
         total: sale.total,
         received: sale.received,
         change: sale.change,
@@ -1938,10 +2051,12 @@ const server = http.createServer(async (req, res) => {
       const nameAr = product.nameAr?.trim() || '';
       const name = nameFr || nameAr;
       const price = Number(product.price);
-      const stock = Number(product.stock);
+      const rawCost = product.costPrice === '' || product.costPrice === undefined || product.costPrice === null ? 0 : Number(product.costPrice);
+      const rawStock = product.stock === '' || product.stock === undefined || product.stock === null ? 0 : Number(product.stock);
+      const stock = Math.max(0, Number.isFinite(rawStock) ? Math.floor(rawStock) : 0);
 
-      if (!barcode || !name || !Number.isFinite(price) || price <= 0 || !Number.isInteger(stock) || stock < 0) {
-        return sendJson(res, 400, { error: 'Vérifiez le code, le nom, le prix et le stock.' });
+      if (!barcode || !name || !Number.isFinite(price) || price <= 0 || !Number.isFinite(rawCost) || rawCost < 0 || !Number.isInteger(stock) || stock < 0) {
+        return sendJson(res, 400, { error: 'Vérifiez le code, le nom, le prix de vente et le prix d’achat.' });
       }
 
       let imagePath = '';
@@ -1957,6 +2072,7 @@ const server = http.createServer(async (req, res) => {
           nameFr,
           nameAr,
           price,
+          costPrice: rawCost,
           stock,
           barcodes,
           image: imagePath || existing.image || ''
@@ -1970,6 +2086,7 @@ const server = http.createServer(async (req, res) => {
           nameFr,
           nameAr,
           price,
+          costPrice: rawCost,
           stock,
           image: imagePath || ''
         });
@@ -1977,6 +2094,43 @@ const server = http.createServer(async (req, res) => {
 
       saveDatabaseSync();
       return sendJson(res, 200, { success: true });
+    }
+
+    // 14b. Enregistrement rapide depuis la caisse (code-barres inconnu, sans PIN ni quantité obligatoire)
+    if (pathname === '/api/product/quick-add' && req.method === 'POST') {
+      const product = await readJsonBody(req);
+      const barcode = normalizeBarcodeServer(product.barcode);
+      const nameFr = product.nameFr?.trim() || product.name?.trim() || '';
+      const nameAr = product.nameAr?.trim() || '';
+      const name = nameFr || nameAr;
+      const price = Number(product.price);
+      const rawCost = product.costPrice === '' || product.costPrice === undefined || product.costPrice === null ? 0 : Number(product.costPrice);
+      const rawStock = product.stock === '' || product.stock === undefined || product.stock === null ? 0 : Number(product.stock);
+      const stock = Math.max(0, Number.isFinite(rawStock) ? Math.floor(rawStock) : 0);
+
+      if (!barcode || !name || !Number.isFinite(price) || price <= 0 || !Number.isFinite(rawCost) || rawCost < 0) {
+        return sendJson(res, 400, { error: 'Vérifiez le code, le nom, le prix de vente et le prix d’achat.' });
+      }
+
+      const existing = findProductByAnyBarcode(db.products, barcode);
+      if (existing) {
+        return sendJson(res, 409, { error: 'Ce code-barres existe déjà.', product: existing });
+      }
+
+      const created = {
+        barcode,
+        barcodes: [barcode],
+        name,
+        nameFr,
+        nameAr,
+        price,
+        costPrice: rawCost,
+        stock,
+        image: ''
+      };
+      db.products.push(created);
+      saveDatabaseSync();
+      return sendJson(res, 200, { success: true, product: created });
     }
 
     // 15. Modifier un produit existant
@@ -1988,10 +2142,12 @@ const server = http.createServer(async (req, res) => {
       const nameAr = product.nameAr?.trim() || '';
       const name = nameFr || nameAr;
       const price = Number(product.price);
-      const stock = Number(product.stock);
+      const rawCost = product.costPrice === '' || product.costPrice === undefined || product.costPrice === null ? 0 : Number(product.costPrice);
+      const rawStock = product.stock === '' || product.stock === undefined || product.stock === null ? 0 : Number(product.stock);
+      const stock = Math.max(0, Number.isFinite(rawStock) ? Math.floor(rawStock) : 0);
 
-      if (!barcode || !name || !Number.isFinite(price) || price <= 0 || !Number.isInteger(stock) || stock < 0) {
-        return sendJson(res, 400, { error: 'Vérifiez le code, le nom, le prix et le stock.' });
+      if (!barcode || !name || !Number.isFinite(price) || price <= 0 || !Number.isFinite(rawCost) || rawCost < 0 || !Number.isInteger(stock) || stock < 0) {
+        return sendJson(res, 400, { error: 'Vérifiez le code, le nom, le prix de vente et le prix d’achat.' });
       }
 
       const existingIndex = db.products.findIndex(p => p.barcode.toLowerCase() === barcode.toLowerCase());
@@ -2016,8 +2172,10 @@ const server = http.createServer(async (req, res) => {
         nameFr,
         nameAr,
         price,
+        costPrice: rawCost,
         stock,
-        image: imagePath || existing.image || ''
+        image: imagePath || existing.image || '',
+        displayOrder: existing.displayOrder
       };
 
       saveDatabaseSync();

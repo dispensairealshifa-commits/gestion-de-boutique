@@ -150,7 +150,11 @@
       <div class="pos-layout">
         <section class="catalog panel">
           <div class="panel-heading">
-            <div><span class="eyebrow" data-i18n="catalogEyebrow">CATALOGUE</span><h2 data-i18n="products">Produits</h2></div>
+            <div>
+              <span class="eyebrow" data-i18n="catalogEyebrow">CATALOGUE</span>
+              <h2 data-i18n="products">Produits</h2>
+              <small class="catalog-drag-hint" data-i18n="dragReorderHint">Maintenir et glisser pour réorganiser</small>
+            </div>
             <span class="product-count" id="product-count">0</span>
           </div>
           <div class="search-wrap">
@@ -198,11 +202,16 @@
 
     <!-- ═══════════ VUE UNIFIÉE : HISTORIQUE DES VENTES & REMBOURSEMENTS ═══════════ -->
     <section id="history" class="view">
-      <div class="page-heading history-page-heading">
-        <div>
-          <span class="eyebrow" data-i18n="historyRefundEyebrow">CAISSE &amp; RETOURS</span>
-          <h1 data-i18n="historyRefundTitle">Historique des ventes &amp; Remboursements</h1>
-          <p data-i18n="historyRefundHelp">Consultez les ventes du caissier connecté, scannez un article retourné pour le rembourser et suivez votre solde net.</p>
+      <div class="view-fullscreen-bar history-fullscreen-bar">
+        <div class="view-fullscreen-start">
+          <button type="button" id="history-back-btn" class="view-back-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <span data-i18n="backToPosBtn">Retour</span>
+          </button>
+          <div class="view-fullscreen-titles">
+            <span class="eyebrow" data-i18n="historyRefundEyebrow">CAISSE &amp; RETOURS</span>
+            <h1 data-i18n="historyRefundTitle">Historique des ventes &amp; Remboursements</h1>
+          </div>
         </div>
         <div class="history-scope-switch" id="history-scope-switch">
           <button type="button" class="history-scope-btn active" data-scope="mine" id="scope-mine-btn">
@@ -215,6 +224,8 @@
           </button>
         </div>
       </div>
+      <div class="view-fullscreen-body history-fullscreen-body">
+      <p class="view-subtitle-lead" data-i18n="historyRefundHelp">Consultez les ventes du caissier connecté, scannez un article retourné pour le rembourser et suivez votre solde net.</p>
 
       <!-- Tableau de bord Solde & Indicateurs Clés -->
       <div class="history-balance-grid">
@@ -227,6 +238,7 @@
           <div class="history-solde-sub">
             <span><small data-i18n="cashTotal">Comptant</small> : <b id="history-stat-cash">0 DA</b></span>
             <span><small data-i18n="refundedAmountLabel">Déduit (remboursé)</small> : <b id="history-stat-refunded-amt" class="is-neg">0 DA</b></span>
+            <span><small data-i18n="creditsGrantedLabel">Crédits</small> : <b id="history-stat-credit-neg" class="is-neg">0 DA</b></span>
           </div>
         </div>
         <div class="history-stats-bar">
@@ -273,19 +285,37 @@
           <span data-i18n="refundedListTab">Produits remboursés</span>
           <span class="history-subtab-badge is-refund" id="history-count-refunded">0</span>
         </button>
+        <button type="button" class="history-subtab" data-hview="credits">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/><circle cx="12" cy="8.5" r="2.2"/><path d="M8.5 14a3.5 3.5 0 0 1 7 0"/></svg>
+          <span data-i18n="creditsListTab">Crédits</span>
+          <span class="history-subtab-badge is-credit" id="history-count-credits">0</span>
+        </button>
+        <button type="button" class="history-subtab" data-hview="profits">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          <span data-i18n="profitsListTab">Bénéfices</span>
+          <span class="history-subtab-badge is-profit" id="history-count-profits">0 DA</span>
+        </button>
       </div>
 
       <div id="sales" class="sales-list panel"></div>
       <div id="refunded-products-list" class="sales-list panel" hidden></div>
+      <div id="credit-sales-list" class="sales-list panel" hidden></div>
+      <div id="profits-panel" class="sales-list panel" hidden></div>
+      </div>
     </section>
 
     <!-- ═══════════ VUE LES BONS (GESTIONNAIRE DE BONS & COMMANDES) ═══════════ -->
     <section id="bons" class="view">
-      <div class="bons-hero-header">
-        <div class="bons-hero-title">
-          <span class="eyebrow" data-i18n="bonsEyebrow">APPROVISIONNEMENT &amp; COMMANDES</span>
-          <h1 data-i18n="bonsTitle">Les Bons</h1>
-          <p data-i18n="bonsHelp">Créez vos bons de commande ou de livraison avec détail des articles, suivi de statut et aperçu prêt à imprimer.</p>
+      <div class="view-fullscreen-bar bons-fullscreen-bar">
+        <div class="view-fullscreen-start">
+          <button type="button" id="bons-back-btn" class="view-back-btn">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+            <span data-i18n="backToPosBtn">Retour</span>
+          </button>
+          <div class="view-fullscreen-titles">
+            <span class="eyebrow" data-i18n="bonsEyebrow">APPROVISIONNEMENT &amp; COMMANDES</span>
+            <h1 data-i18n="bonsTitle">Les Bons</h1>
+          </div>
         </div>
         <div class="bons-hero-actions">
           <button type="button" id="bon-new-btn" class="primary bons-new-cta">
@@ -294,6 +324,8 @@
           </button>
         </div>
       </div>
+      <div class="view-fullscreen-body bons-fullscreen-body">
+      <p class="view-subtitle-lead" data-i18n="bonsHelp">Créez vos bons de commande ou de livraison avec détail des articles, suivi de statut et aperçu prêt à imprimer.</p>
 
       <div class="bons-kpi-bar">
         <div class="bons-kpi-tile">
@@ -444,35 +476,81 @@
           </div>
         </section>
       </div>
+      </div>
     </section>
 
     <!-- ═══════════ VUE PARAMÈTRES AVEC ONGLETS ═══════════ -->
     <section id="settings" class="view">
       <div class="settings-shell">
-        <!-- Barre latérale des onglets -->
-        <nav class="settings-sidebar">
-          <div class="settings-sidebar-header">
-            <span class="eyebrow" data-i18n="controlEyebrow">ESPACE GÉRANT</span>
-            <h2 data-i18n="shopSettings">Paramètres</h2>
+        <!-- En-tête plein écran avec bouton Retour et barre d'onglets horizontale -->
+        <div class="settings-topbar">
+          <div class="settings-topbar-row">
+            <div class="view-fullscreen-start">
+              <button type="button" id="settings-back-btn" class="view-back-btn">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                <span data-i18n="backToPosBtn">Retour</span>
+              </button>
+              <div class="view-fullscreen-titles">
+                <span class="eyebrow" data-i18n="controlEyebrow">ESPACE GÉRANT</span>
+                <h1 data-i18n="shopSettings">Paramètres</h1>
+              </div>
+            </div>
           </div>
-          <button class="stab active" data-stab="tab-boutique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span data-i18n="tabShop">Boutique</span></button>
-          <button class="stab" data-stab="tab-whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg><span data-i18n="tabWhatsApp">WhatsApp</span></button>
-          <button class="stab" data-stab="tab-produits"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 7V5a4 4 0 0 0-8 0v2"/></svg><span data-i18n="tabProducts">Produits</span></button>
-          <button class="stab" data-stab="tab-rapport"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span data-i18n="tabReport">Rapport</span></button>
-          <button class="stab" data-stab="tab-historique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><span data-i18n="tabHistory">Archives</span></button>
-          <button class="stab" data-stab="tab-dettes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="tabDebts">Dettes</span></button>
-          <button class="stab" data-stab="tab-compte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg><span data-i18n="tabAccounts">Compte</span></button>
-        </nav>
+          <nav class="settings-sidebar settings-tabbar" aria-label="Navigation des paramètres">
+            <button type="button" class="stab active" data-stab="tab-boutique">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+              <span data-i18n="tabShop">Boutique</span>
+            </button>
+            <button type="button" class="stab" data-stab="tab-whatsapp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              <span data-i18n="tabWhatsApp">WhatsApp</span>
+            </button>
+            <button type="button" class="stab" data-stab="tab-produits">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+              <span data-i18n="tabProducts">Produits</span>
+            </button>
+            <button type="button" class="stab" data-stab="tab-rapport">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+              <span data-i18n="tabReport">Rapport</span>
+            </button>
+            <button type="button" class="stab" data-stab="tab-historique">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <span data-i18n="tabHistory">Archives</span>
+            </button>
+            <button type="button" class="stab" data-stab="tab-dettes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span data-i18n="tabDebts">Dettes</span>
+            </button>
+            <button type="button" class="stab" data-stab="tab-compte">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" width="17" height="17" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>
+              <span data-i18n="tabAccounts">Compte</span>
+            </button>
+          </nav>
+        </div>
 
         <!-- Contenu des onglets -->
         <div class="settings-content">
-          <!-- Onglet Boutique -->
+          <!-- ── 1. Onglet Boutique ── -->
           <div class="settings-tab-panel active" id="tab-boutique">
-            <div class="stab-header"><h2 data-i18n="shopIdentity">Identité de la boutique</h2><p data-i18n="settingsHelp">Gérez votre boutique, vos coordonnées imprimées sur le ticket et vos résultats.</p></div>
+            <div class="stab-header">
+              <div class="stab-header-main">
+                <h2 data-i18n="shopIdentity">Identité de la boutique</h2>
+                <p data-i18n="settingsHelp">Gérez votre boutique, vos coordonnées imprimées sur le ticket et vos préférences de caisse.</p>
+              </div>
+            </div>
             <div class="stab-body">
               <div class="stab-card">
-                <form id="shop-identity-form" class="shop-details-form">
-                  <label>
+                <div class="stab-card-head">
+                  <div class="stab-card-icon indigo">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  </div>
+                  <div>
+                    <h3 data-i18n="shopInfoCardTitle">Coordonnées du commerce</h3>
+                    <p class="stab-desc" data-i18n="shopInfoCardSub">Ces informations apparaissent en haut de chaque ticket et bon imprimé.</p>
+                  </div>
+                </div>
+                <form id="shop-identity-form" class="shop-details-form settings-form-grid">
+                  <label class="span-full">
                     <span data-i18n="shopName">Nom de la boutique</span>
                     <input id="shop-name" data-i18n-placeholder="shopNamePlaceholder" placeholder="Nom de la boutique...">
                   </label>
@@ -484,17 +562,28 @@
                     <span data-i18n="shopAddress">Adresse de la boutique</span>
                     <input id="shop-address" data-i18n-placeholder="shopAddressPlaceholder" placeholder="Ex: Centre-ville, Alger">
                   </label>
-                  <div style="margin-top: 10px;">
-                    <button type="submit" id="save-shop-info" class="primary" data-i18n="saveShopInfoBtn">Enregistrer les coordonnées</button>
+                  <div class="span-full form-submit-row">
+                    <button type="submit" id="save-shop-info" class="primary">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                      <span data-i18n="saveShopInfoBtn">Enregistrer les coordonnées</span>
+                    </button>
                   </div>
                 </form>
               </div>
+
               <div class="stab-card">
-                <h3 data-i18n="posOptionsTitle">Options de caisse &amp; Imprimante</h3>
-                <p class="stab-desc" data-i18n="posOptionsHelp">Configurez l'impression des tickets, le lecteur code-barres et la gestion du stock.</p>
+                <div class="stab-card-head">
+                  <div class="stab-card-icon slate">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  </div>
+                  <div>
+                    <h3 data-i18n="posOptionsTitle">Options de caisse &amp; Imprimante</h3>
+                    <p class="stab-desc" data-i18n="posOptionsHelp">Configurez l'impression des tickets, le lecteur code-barres et la gestion du stock.</p>
+                  </div>
+                </div>
                 <div class="pos-toggles-list">
                   <label class="debt-toggle pos-option-row">
-                    <div>
+                    <div class="pos-option-copy">
                       <span class="toggle-state-label" data-i18n="noPrinterLabel">Mode sans imprimante (vendre sans imprimer)</span>
                       <small class="pos-option-sub" data-i18n="noPrinterSub">Enregistre la vente sans ouvrir la fenêtre d'impression.</small>
                     </div>
@@ -502,7 +591,7 @@
                     <span class="debt-switch"></span>
                   </label>
                   <label class="debt-toggle pos-option-row">
-                    <div>
+                    <div class="pos-option-copy">
                       <span class="toggle-state-label" data-i18n="allowZeroStockLabel">Autoriser la vente même si le stock atteint 0</span>
                       <small class="pos-option-sub" data-i18n="allowZeroStockSub">Ne bloque jamais la caisse lors des scans répétés.</small>
                     </div>
@@ -510,7 +599,7 @@
                     <span class="debt-switch"></span>
                   </label>
                   <label class="debt-toggle pos-option-row">
-                    <div>
+                    <div class="pos-option-copy">
                       <span class="toggle-state-label" data-i18n="scanBeepLabel">Bip sonore au scan d'un produit</span>
                       <small class="pos-option-sub" data-i18n="scanBeepSub">Émet un bip discret à chaque article scanné.</small>
                     </div>
@@ -519,122 +608,242 @@
                   </label>
                 </div>
               </div>
-              <div class="stab-card">
-                <h3 data-i18n="backupAndCatalogTitle">Sauvegarde &amp; Produits de base</h3>
-                <p class="stab-desc" data-i18n="backupAndCatalogHelp">Exportez vos données sur clé USB pour ne rien perdre, ou ajoutez les articles de base manquants.</p>
-                <div class="backup-actions-row">
-                  <button type="button" id="export-backup-btn" class="primary"><span>💾</span> <span data-i18n="exportBackupBtn">Exporter une sauvegarde</span></button>
-                  <button type="button" id="import-backup-btn" class="pin-change-btn"><span>📂</span> <span data-i18n="importBackupBtn">Restaurer une sauvegarde</span></button>
-                  <button type="button" id="open-json-merge-btn" class="pin-change-btn"><span>🔄</span> <span data-i18n="mergeJsonBtn">Importer / Fusionner JSON</span></button>
-                  <input id="import-backup-file" type="file" accept=".json,application/json" hidden>
-                  <button type="button" id="import-starters-btn" class="pin-change-btn"><span>📦</span> <span data-i18n="importStartersBtn">Ajouter produits de base manquants</span></button>
+
+              <div class="settings-two-col">
+                <div class="stab-card">
+                  <div class="stab-card-head">
+                    <div class="stab-card-icon emerald">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    </div>
+                    <div>
+                      <h3 data-i18n="backupAndCatalogTitle">Sauvegarde &amp; Données</h3>
+                      <p class="stab-desc" data-i18n="backupAndCatalogHelp">Exportez vos données pour ne rien perdre, restaurez une archive ou ajoutez les articles de base.</p>
+                    </div>
+                  </div>
+                  <div class="backup-actions-grid">
+                    <button type="button" id="export-backup-btn" class="settings-action-btn is-primary">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                      <span data-i18n="exportBackupBtn">Exporter une sauvegarde</span>
+                    </button>
+                    <button type="button" id="import-backup-btn" class="settings-action-btn">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                      <span data-i18n="importBackupBtn">Restaurer une sauvegarde</span>
+                    </button>
+                    <button type="button" id="open-json-merge-btn" class="settings-action-btn">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                      <span data-i18n="mergeJsonBtn">Fusionner un catalogue JSON</span>
+                    </button>
+                    <button type="button" id="import-starters-btn" class="settings-action-btn">
+                      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                      <span data-i18n="importStartersBtn">Ajouter produits de base</span>
+                    </button>
+                    <input id="import-backup-file" type="file" accept=".json,application/json" hidden>
+                  </div>
+                  <div class="app-version-bar" id="app-version-bar">
+                    <span data-i18n="updateLabel">Version</span> · <strong id="app-version-text">v2.0.0</strong>
+                  </div>
                 </div>
-                <div class="app-version-bar" id="app-version-bar">
-                  <span data-i18n="updateLabel">Mise à jour</span> · <strong id="app-version-text">v2.0.0</strong>
-                </div>
-              </div>
-              <div class="stab-card">
-                <h3 data-i18n="securityPin">Code PIN de sécurité</h3>
-                <p class="stab-desc" data-i18n="pinChangeHelp">Modifiez le code PIN d'accès aux paramètres.</p>
-                <button type="button" id="open-change-pin" class="pin-change-btn"><span>🔑</span><span data-i18n="changePin">Modifier le code PIN</span></button>
-              </div>
-              <div class="stab-card">
-                <h3 data-i18n="stockOverview">Vue d'ensemble du stock</h3>
-                <div class="stock-metrics">
-                  <article class="metric-card"><span class="metric-icon violet">▦</span><div><small data-i18n="registeredProducts">Produits enregistrés</small><strong id="metric-products">0</strong></div></article>
-                  <article class="metric-card"><span class="metric-icon mint">▤</span><div><small data-i18n="unitsInStock">Unités en stock</small><strong id="metric-units">0</strong></div></article>
-                  <article class="metric-card"><span class="metric-icon amber">!</span><div><small data-i18n="lowStock">Stock faible</small><strong id="metric-low">0</strong></div></article>
+
+                <div class="stab-card security-pin-card">
+                  <div class="stab-card-head">
+                    <div class="stab-card-icon amber">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                    </div>
+                    <div>
+                      <h3 data-i18n="securityPin">Code PIN de sécurité</h3>
+                      <p class="stab-desc" data-i18n="pinChangeHelp">Protège l'accès aux paramètres, aux bénéfices, aux dettes et aux comptes.</p>
+                    </div>
+                  </div>
+                  <p class="security-pin-note" data-i18n="pinSecurityNote">Conseil : utilisez un code à 4 chiffres ou plus connu uniquement du gérant.</p>
+                  <button type="button" id="open-change-pin" class="settings-action-btn">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></svg>
+                    <span data-i18n="changePin">Modifier le code PIN</span>
+                  </button>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Onglet WhatsApp & Rapports Automatiques (Sécurisé par Code PIN) -->
+          <!-- ── 2. Onglet WhatsApp & Rapports Automatiques ── -->
           <div class="settings-tab-panel" id="tab-whatsapp">
             <div class="stab-header">
-              <h2 data-i18n="whatsappTitle">Intégration WhatsApp & Rapports</h2>
-              <p data-i18n="whatsappHelp">Recevez automatiquement le récapitulatif des ventes sur votre téléphone.</p>
+              <div class="stab-header-main">
+                <h2 data-i18n="whatsappTitle">Intégration WhatsApp &amp; Rapports</h2>
+                <p data-i18n="whatsappHelp">Connectez votre téléphone une seule fois pour envoyer le bilan détaillé de la journée automatiquement ou en un clic.</p>
+              </div>
             </div>
             <div class="stab-body">
-              <!-- Carte de Connexion Permanente (1 seul scan) -->
+              <!-- Carte de Connexion -->
               <div class="stab-card">
-                <div id="wa-connection-banner" style="padding: 12px 16px; border-radius: 12px; margin-bottom: 14px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; background: #f8fafc; border: 1.5px solid #e2e8f0;">
-                  <div style="display: flex; align-items: center; gap: 10px;">
-                    <span id="wa-status-dot" style="width: 12px; height: 12px; border-radius: 50%; background: #f59e0b; display: inline-block;"></span>
+                <div id="wa-connection-banner" class="wa-status-banner is-loading">
+                  <div class="wa-status-left">
+                    <span id="wa-status-dot" class="wa-status-dot"></span>
                     <div>
-                      <strong id="wa-status-title" style="font-size: 14px; color: #0f172a; display: block;">جاري فحص حالة واتساب...</strong>
-                      <small id="wa-status-desc" style="color: #64748b; font-size: 12px;">امسح الرمز لمرة واحدة فقط لربط الجهاز بصفة دائمة.</small>
+                      <strong id="wa-status-title" data-i18n="waStatusChecking">Vérification de la connexion WhatsApp...</strong>
+                      <small id="wa-status-desc" data-i18n="waStatusCheckingDesc">Initialisation du service en cours, veuillez patienter.</small>
+                      <small id="wa-status-error" class="wa-status-error" hidden></small>
                     </div>
                   </div>
-                  <button type="button" id="wa-logout-btn" class="cancel-btn" style="display: none; height: 34px; padding: 0 12px; font-size: 12px;">إلغاء الربط (Déconnecter)</button>
+                  <div class="wa-banner-actions">
+                    <button type="button" id="wa-reconnect-btn" class="settings-action-btn is-sm">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                      <span data-i18n="waReconnectBtn">Actualiser / Reconnecter</span>
+                    </button>
+                    <button type="button" id="wa-logout-btn" class="settings-action-btn is-danger is-sm" hidden>
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                      <span data-i18n="waDisconnectBtn">Déconnecter</span>
+                    </button>
+                  </div>
                 </div>
 
-                <!-- Zone QR Code Baileys (Visible si non connecté) -->
-                <div id="wa-qr-section" style="display: flex; align-items: center; gap: 24px; flex-wrap: wrap; margin-top: 14px; padding: 14px; background: #f0fdf4; border: 1px dashed #22c55e; border-radius: 14px;">
-                  <div id="wa-qr-box" class="wa-qr-box" style="background: #ffffff; padding: 10px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); text-align: center;">
-                    <img id="wa-qr-image" src="" alt="QR Code WhatsApp" style="width: 180px; height: 180px; display: block; object-fit: contain;">
-                    <small style="display: block; margin-top: 4px; font-size: 11px; color: #64748b;">يتحدث تلقائياً</small>
+                <!-- Zone QR Code -->
+                <div id="wa-qr-section" class="wa-qr-panel" hidden>
+                  <div id="wa-qr-box" class="wa-qr-box">
+                    <img id="wa-qr-image" src="" alt="QR Code WhatsApp">
+                    <small data-i18n="waQrAutoRefresh">Actualisation automatique</small>
                   </div>
-                  <div style="max-width: 420px;">
-                    <h4 style="margin: 0 0 8px; color: #166534; font-size: 15px;">📲 طريقة الربط الدائم لمرة واحدة :</h4>
-                    <ol style="margin: 0; padding-right: 20px; padding-left: 20px; font-size: 13px; color: #1e293b; line-height: 1.6;">
-                      <li>افتح تطبيق واتساب على هاتف صاحب المحل.</li>
-                      <li>اضغط على <strong>الإعدادات (Paramètres)</strong> ثم <strong>الأجهزة المرتبطة (Appareils connectés)</strong>.</li>
-                      <li>اضغط على <strong>«ربط جهاز» (Associer un appareil)</strong> ووجّه الكاميرا نحو هذا الرمز.</li>
-                      <li><strong>انتهى !</strong> لن تحتاج لمسح الرمز مجدداً وسيتم إرسال الحصيلة تلقائياً.</li>
+                  <div class="wa-qr-guide">
+                    <h4 data-i18n="waGuideTitle">Associer votre téléphone en 1 seule fois</h4>
+                    <ol>
+                      <li data-i18n="waGuideStep1">Ouvrez WhatsApp sur le téléphone du gérant.</li>
+                      <li data-i18n="waGuideStep2">Allez dans Paramètres → Appareils connectés.</li>
+                      <li data-i18n="waGuideStep3">Appuyez sur Associer un appareil et scannez ce code QR.</li>
+                      <li data-i18n="waGuideStep4">C'est prêt : les bilans seront envoyés directement sans nouveau scan.</li>
                     </ol>
                   </div>
                 </div>
               </div>
 
-              <!-- Paramètres du destinataire et fréquence -->
-              <div class="stab-card">
-                <form id="whatsapp-settings-form" class="shop-details-form">
-                  <label>
-                    <span data-i18n="whatsappPhoneLabel">رقم واتساب المستلم للتقرير</span>
-                    <small style="color: #64748b; font-size: 11px;">أدخل رقم الهاتف الذي ستصل إليه الرسائل (مثال : 0550123456 أو 213550123456)</small>
-                    <input id="whatsapp-phone" type="tel" data-i18n-placeholder="whatsappPhonePlaceholder" placeholder="Ex: 0550123456">
-                  </label>
-                  <label>
-                    <span data-i18n="whatsappIntervalLabel">وتيرة إرسال التقرير التلقائي</span>
-                    <select id="whatsapp-interval">
-                      <option value="4" data-i18n="whatsappInterval4h">كل 4 ساعات</option>
-                      <option value="8" data-i18n="whatsappInterval8h">كل 8 ساعات</option>
-                      <option value="0" data-i18n="whatsappIntervalDaily">عند إغلاق اليوم فقط (21:00)</option>
-                    </select>
-                  </label>
-                  <label class="debt-toggle" style="margin: 10px 0;">
-                    <span class="toggle-state-label" data-i18n="whatsappAutoEnable">تفعيل الإرسال التلقائي دون تدخل يدوي</span>
-                    <input id="whatsapp-auto-send" type="checkbox" checked>
-                    <span class="debt-switch"></span>
-                  </label>
-                  <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px;">
-                    <button type="submit" id="save-whatsapp-btn" class="primary" data-i18n="saveName">حفظ الإعدادات</button>
-                    <button type="button" id="test-whatsapp-btn" class="pin-change-btn" data-i18n="testWhatsAppBtn">إرسال تقرير تجريبي الآن عبر واتساب</button>
+              <!-- Grille configuration + aperçu du rapport -->
+              <div class="settings-two-col wa-bottom-grid">
+                <div class="stab-card">
+                  <div class="stab-card-head">
+                    <div class="stab-card-icon emerald">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    </div>
+                    <div>
+                      <h3 data-i18n="waConfigTitle">Destinataire &amp; Envoi automatique</h3>
+                      <p class="stab-desc" data-i18n="waConfigSub">Définissez le numéro qui recevra le rapport et la fréquence d'envoi.</p>
+                    </div>
                   </div>
-                </form>
+                  <form id="whatsapp-settings-form" class="shop-details-form">
+                    <label>
+                      <span data-i18n="whatsappPhoneLabel">Numéro WhatsApp du destinataire</span>
+                      <small class="field-hint" data-i18n="waPhoneHint">Format local ou international (ex : 0550123456 ou +213550123456).</small>
+                      <input id="whatsapp-phone" type="tel" dir="ltr" data-i18n-placeholder="whatsappPhonePlaceholder" placeholder="Ex: 0550123456">
+                    </label>
+                    <label>
+                      <span data-i18n="whatsappIntervalLabel">Fréquence d'envoi automatique</span>
+                      <select id="whatsapp-interval">
+                        <option value="4" data-i18n="whatsappInterval4h">Toutes les 4 heures</option>
+                        <option value="8" data-i18n="whatsappInterval8h">Toutes les 8 heures</option>
+                        <option value="0" data-i18n="whatsappIntervalDaily">À la clôture uniquement (21:00)</option>
+                      </select>
+                    </label>
+                    <label class="debt-toggle pos-option-row wa-auto-toggle">
+                      <div class="pos-option-copy">
+                        <span class="toggle-state-label" data-i18n="whatsappAutoEnable">Activer l'envoi automatique</span>
+                        <small class="pos-option-sub" data-i18n="waAutoSub">Transmet le bilan automatiquement tant que le serveur est actif.</small>
+                      </div>
+                      <input id="whatsapp-auto-send" type="checkbox" checked>
+                      <span class="debt-switch"></span>
+                    </label>
+                    <div class="wa-form-actions">
+                      <button type="submit" id="save-whatsapp-btn" class="primary" data-i18n="saveWaSettingsBtn">Enregistrer la configuration</button>
+                      <button type="button" id="test-whatsapp-btn" class="settings-action-btn is-wa">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                        <span data-i18n="testWhatsAppBtn">Envoyer le bilan du jour</span>
+                      </button>
+                    </div>
+                  </form>
+                </div>
+
+                <div class="stab-card wa-preview-card">
+                  <div class="wa-preview-head">
+                    <div>
+                      <h3 data-i18n="waPreviewTitle">Aperçu du rapport du jour</h3>
+                      <p class="stab-desc" data-i18n="waPreviewSub">Inclut ventes, caissiers, crédits, remboursements et bénéfices chiffrés.</p>
+                    </div>
+                    <select id="wa-preview-lang" class="wa-preview-lang" aria-label="Langue du rapport">
+                      <option value="fr">FR</option>
+                      <option value="ar">AR</option>
+                    </select>
+                  </div>
+                  <pre id="wa-report-preview" class="wa-report-preview"></pre>
+                </div>
               </div>
             </div>
           </div>
 
-          <!-- Onglet Produits (CRUD) -->
+          <!-- ── 3. Onglet Produits (CRUD & Multi-codes-barres) ── -->
           <div class="settings-tab-panel" id="tab-produits">
             <div class="stab-header">
-              <h2 data-i18n="manageProducts">Gestion des produits</h2>
-              <p data-i18n="manageProductsHelp">Ajoutez un article en scannant son code-barres, puis renseignez son nom, son prix et son stock.</p>
+              <div class="stab-header-main">
+                <h2 data-i18n="manageProducts">Gestion des produits</h2>
+                <p data-i18n="manageProductsHelp">Ajoutez vos articles avec plusieurs codes-barres, prix d'achat pour les bénéfices et suivi du stock.</p>
+              </div>
             </div>
             <div class="stab-body">
+              <div class="settings-kpi-grid cols-4">
+                <article class="settings-kpi-card">
+                  <span class="settings-kpi-icon indigo">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                  </span>
+                  <div>
+                    <small data-i18n="registeredProducts">Produits enregistrés</small>
+                    <strong id="metric-products">0</strong>
+                  </div>
+                </article>
+                <article class="settings-kpi-card">
+                  <span class="settings-kpi-icon emerald">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                  <div>
+                    <small data-i18n="unitsInStock">Unités en stock</small>
+                    <strong id="metric-units">0</strong>
+                  </div>
+                </article>
+                <article class="settings-kpi-card">
+                  <span class="settings-kpi-icon amber">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                  </span>
+                  <div>
+                    <small data-i18n="lowStock">Stock faible (≤ 5)</small>
+                    <strong id="metric-low">0</strong>
+                  </div>
+                </article>
+                <article class="settings-kpi-card is-clickable" id="metric-nocost-card" role="button" tabindex="0">
+                  <span class="settings-kpi-icon slate">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  </span>
+                  <div>
+                    <small data-i18n="noCostProductsKpi">Sans prix d'achat</small>
+                    <strong id="metric-nocost">0</strong>
+                  </div>
+                </article>
+              </div>
+
               <div class="stab-card">
                 <div class="products-toolbar">
                   <div class="admin-product-search-wrap">
-                    <span class="search-icon">⌕</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                     <input id="admin-product-search" autocomplete="off" data-i18n-placeholder="adminProductSearchPlaceholder" placeholder="Rechercher ou scanner un produit pour le modifier…">
                   </div>
-                  <button id="add-product" class="primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg> <span data-i18n="addProduct">Ajouter un produit</span></button>
+                  <button type="button" id="add-product" class="primary">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" width="16" height="16" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                    <span data-i18n="addProduct">Ajouter un produit</span>
+                  </button>
                 </div>
+
+                <div class="product-filter-bar" id="product-filter-bar" role="tablist">
+                  <button type="button" class="pfilter-btn active" data-pfilter="all" data-i18n="pfilterAll">Tous</button>
+                  <button type="button" class="pfilter-btn" data-pfilter="nocost" data-i18n="pfilterNoCost">Sans prix d'achat</button>
+                  <button type="button" class="pfilter-btn" data-pfilter="low" data-i18n="pfilterLow">Stock faible</button>
+                </div>
+
                 <div class="inventory-header">
                   <span data-i18n="productLabel">Produit</span>
-                  <span data-i18n="price">Prix</span>
+                  <span data-i18n="invPriceHeader">Vente / Achat / Marge</span>
                   <span data-i18n="stockQuantity">Stock</span>
                   <span data-i18n="actions">Actions</span>
                 </div>
@@ -643,10 +852,13 @@
             </div>
           </div>
 
-          <!-- Onglet Rapport -->
+          <!-- ── 4. Onglet Rapport ── -->
           <div class="settings-tab-panel" id="tab-rapport">
             <div class="stab-header">
-              <h2 data-i18n="salesReport">Rapport des ventes & Crédits</h2>
+              <div class="stab-header-main">
+                <h2 data-i18n="salesReport">Rapport des ventes &amp; Crédits</h2>
+                <p data-i18n="salesReportSub">Suivez votre chiffre d'affaires, vos encaissements, les crédits, les remboursements et le bénéfice réel.</p>
+              </div>
             </div>
             <div class="stab-body">
               <div class="stab-card">
@@ -658,22 +870,31 @@
                     <button type="button" class="report-period" data-period="year" data-i18n="year">Année</button>
                   </div>
                   <select id="report-range" hidden><option value="day">day</option><option value="week">week</option><option value="month">month</option><option value="year">year</option></select>
-                  <button id="print-report" data-i18n="printReport">Imprimer</button>
+                  <button type="button" id="print-report" class="settings-action-btn is-sm">
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    <span data-i18n="printReport">Imprimer</span>
+                  </button>
                 </div>
-                <div class="report-summary-combined">
-                  <div class="report-metric"><small data-i18n="reportPeriodTotal">Total de la période</small><strong id="report-total">0 DA</strong></div>
+
+                <div class="report-summary-combined cols-5">
+                  <div class="report-metric"><small data-i18n="reportPeriodTotal">Total net période</small><strong id="report-total">0 DA</strong></div>
                   <div class="report-metric cash"><small data-i18n="reportCashTotal">Encaissé (Comptant)</small><strong id="report-cash">0 DA</strong></div>
-                  <div class="report-metric debt"><small data-i18n="reportDebtTotal">À Crédit (Dettes)</small><strong id="report-debt">0 DA</strong></div>
+                  <div class="report-metric debt"><small data-i18n="reportDebtTotal">À crédit (Dettes)</small><strong id="report-debt">0 DA</strong></div>
+                  <div class="report-metric refunds"><small data-i18n="reportRefundsTotal">Remboursements</small><strong id="report-refunds">0 DA</strong></div>
+                  <div class="report-metric profit"><small data-i18n="reportProfitTotal">Bénéfice net (chiffré)</small><strong id="report-profit">0 DA</strong><span id="report-profit-note" class="report-metric-note" hidden></span></div>
                 </div>
+
                 <div class="chart-legend">
                   <div class="legend-item"><span class="legend-dot cash"></span><span data-i18n="legendCash">Comptant</span></div>
-                  <div class="legend-item"><span class="legend-dot debt"></span><span data-i18n="legendDebt">Dette ("Corsi")</span></div>
+                  <div class="legend-item"><span class="legend-dot debt"></span><span data-i18n="legendDebt">Crédit ("Corsi")</span></div>
                 </div>
                 <div id="report-chart" class="chart" aria-label="Graphique combiné des ventes et dettes"></div>
-                <!-- Analyse intelligente du marché et de l'activité commerciale -->
+
                 <div class="market-analysis-card" id="market-analysis-box">
                   <div class="market-analysis-head">
-                    <span class="analysis-icon">📊</span>
+                    <span class="analysis-svg-icon">
+                      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+                    </span>
                     <h4 data-i18n="marketAnalysisTitle">Analyse intelligente de l'activité commerciale</h4>
                   </div>
                   <p id="market-analysis-text" class="market-analysis-text"></p>
@@ -682,61 +903,133 @@
             </div>
           </div>
 
-          <!-- Onglet Archives/Historique Sécurisé -->
+          <!-- ── 5. Onglet Archives / Historique Sécurisé ── -->
           <div class="settings-tab-panel" id="tab-historique">
             <div class="stab-header">
-              <h2 data-i18n="secureArchives">Archives sécurisées</h2>
-              <p data-i18n="archivesHelp">Consultez l'ensemble des ventes, filtrez par dates et imprimez en toute sécurité.</p>
+              <div class="stab-header-main">
+                <h2 data-i18n="secureArchives">Archives sécurisées</h2>
+                <p data-i18n="archivesHelp">Consultez l'ensemble des ventes, filtrez par dates, caissier ou type, et exportez en CSV ou imprimez.</p>
+              </div>
             </div>
             <div class="stab-body">
               <div class="stab-card">
                 <div class="audit-toolbar">
                   <label><span data-i18n="fromDate">Du</span><input id="audit-from" type="date"></label>
                   <label><span data-i18n="toDate">Au</span><input id="audit-to" type="date"></label>
-                  <button id="filter-audit" type="button" class="primary" data-i18n="filterBtn">Filtrer</button>
-                  <button id="print-audit" type="button" data-i18n="printHistory">Imprimer</button>
+                  <label>
+                    <span data-i18n="auditCashierFilterLabel">Caissier</span>
+                    <select id="audit-cashier-filter"><option value="" data-i18n="allCashiersOption">Tous</option></select>
+                  </label>
+                  <label>
+                    <span data-i18n="auditTypeFilterLabel">Type</span>
+                    <select id="audit-type-filter">
+                      <option value="all" data-i18n="auditTypeAll">Tous</option>
+                      <option value="cash" data-i18n="auditTypeCash">Comptant</option>
+                      <option value="debt" data-i18n="auditTypeDebt">Crédit</option>
+                      <option value="refund" data-i18n="auditTypeRefund">Avec retour</option>
+                    </select>
+                  </label>
+                  <div class="audit-toolbar-btns">
+                    <button id="filter-audit" type="button" class="primary" data-i18n="filterBtn">Filtrer</button>
+                    <button id="audit-export-csv" type="button" class="settings-action-btn is-sm">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                      <span data-i18n="exportCsvBtn">CSV</span>
+                    </button>
+                    <button id="print-audit" type="button" class="settings-action-btn is-sm">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                      <span data-i18n="printHistory">Imprimer</span>
+                    </button>
+                  </div>
                 </div>
-                <div class="audit-summary">
-                  <span data-i18n="filteredTotal">Total des ventes filtrées</span>
-                  <strong id="audit-total">0 DA</strong>
+
+                <div class="settings-kpi-grid cols-4 audit-kpi-grid">
+                  <div class="audit-kpi-box"><small data-i18n="filteredTotal">Total net filtré</small><strong id="audit-total">0 DA</strong></div>
+                  <div class="audit-kpi-box is-cash"><small data-i18n="reportCashTotal">Encaissé</small><strong id="audit-cash">0 DA</strong></div>
+                  <div class="audit-kpi-box is-debt"><small data-i18n="reportDebtTotal">Crédits</small><strong id="audit-debt">0 DA</strong></div>
+                  <div class="audit-kpi-box is-profit"><small data-i18n="reportProfitTotal">Bénéfice chiffré</small><strong id="audit-profit">0 DA</strong></div>
                 </div>
+
                 <div id="audit-sales" class="audit-sales"></div>
               </div>
             </div>
           </div>
 
-          <!-- Onglet Dettes (géré dynamiquement par dettes.js) -->
+          <!-- ── 6. Onglet Dettes (Clients autorisés au crédit) ── -->
           <div class="settings-tab-panel" id="tab-dettes">
             <div class="stab-header">
-              <h2 data-i18n="debtManagement">Gestion du crédit</h2>
-              <p data-i18n="debtManagementHelp">Autorisez les clients, inscrivez des remboursements et suivez les dettes.</p>
+              <div class="stab-header-main">
+                <h2 data-i18n="debtManagement">Gestion du crédit</h2>
+                <p data-i18n="debtManagementHelp">Autorisez les clients, fixez un plafond optionnel, encaissez les versements et envoyez un rappel WhatsApp.</p>
+              </div>
             </div>
             <div class="stab-body">
               <div id="debt-admin-content" class="debt-admin-panel">
-                <div class="debt-admin-head">
-                  <div>
-                    <span class="eyebrow" data-i18n="creditEyebrow">SYSTÈME DE CRÉDIT</span>
-                    <h3 data-i18n="debtSwitchTitle">Autorisation des ventes à crédit ("Corsi")</h3>
-                    <p data-i18n="debtSwitchHelp">Active ou désactive le bouton carnet de crédit sur l'écran du caissier.</p>
-                  </div>
-                  <label class="debt-toggle">
-                    <span class="toggle-state-label" id="debt-status-text">Activé</span>
-                    <input id="debt-enabled-toggle" type="checkbox" aria-label="Activer le carnet de dettes" checked>
-                    <span class="debt-switch"></span>
-                  </label>
+                <div class="settings-kpi-grid cols-3">
+                  <article class="settings-kpi-card">
+                    <span class="settings-kpi-icon indigo">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+                    </span>
+                    <div>
+                      <small data-i18n="creditKpiActive">Clients autorisés actifs</small>
+                      <strong id="credit-kpi-active">0</strong>
+                    </div>
+                  </article>
+                  <article class="settings-kpi-card">
+                    <span class="settings-kpi-icon red">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                    </span>
+                    <div>
+                      <small data-i18n="creditKpiTotal">Total des dettes dues</small>
+                      <strong id="credit-kpi-total">0 DA</strong>
+                    </div>
+                  </article>
+                  <article class="settings-kpi-card">
+                    <span class="settings-kpi-icon amber">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                    </span>
+                    <div>
+                      <small data-i18n="creditKpiIndebted">Clients avec solde dû</small>
+                      <strong id="credit-kpi-indebted">0</strong>
+                    </div>
+                  </article>
                 </div>
+
+                <div class="stab-card debt-switch-card">
+                  <div class="debt-admin-head">
+                    <div>
+                      <span class="eyebrow" data-i18n="creditEyebrow">SYSTÈME DE CRÉDIT</span>
+                      <h3 data-i18n="debtSwitchTitle">Autorisation des ventes à crédit ("Corsi")</h3>
+                      <p data-i18n="debtSwitchHelp">Active ou désactive le carnet de crédit sur l'écran du caissier.</p>
+                    </div>
+                    <label class="debt-toggle">
+                      <span class="toggle-state-label" id="debt-status-text">Activé</span>
+                      <input id="debt-enabled-toggle" type="checkbox" aria-label="Activer le carnet de dettes" checked>
+                      <span class="debt-switch"></span>
+                    </label>
+                  </div>
+                </div>
+
                 <div class="debt-admin-grid">
                   <section class="debt-admin-box">
                     <h3 data-i18n="addClientTitle">Ajouter un client autorisé</h3>
                     <form id="credit-client-form" class="credit-client-form">
                       <input name="firstName" placeholder="Prénom" required data-i18n-placeholder="firstNamePlaceholder">
                       <input name="lastName" placeholder="Nom" required data-i18n-placeholder="lastNamePlaceholder">
-                      <input name="phone" type="tel" placeholder="Numéro de téléphone" required data-i18n-placeholder="phonePlaceholder">
-                      <button class="primary" type="submit" data-i18n="addClientBtn">Ajouter le client</button>
+                      <input name="phone" type="tel" dir="ltr" placeholder="Numéro de téléphone" required data-i18n-placeholder="phonePlaceholder">
+                      <input name="creditLimit" type="number" min="0" step="100" placeholder="Plafond max DA (optionnel)" data-i18n-placeholder="creditLimitPlaceholder">
+                      <button class="primary credit-add-submit" type="submit">
+                        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        <span data-i18n="addClientBtn">Ajouter le client</span>
+                      </button>
                     </form>
-                    <h3 style="margin-top: 18px;" data-i18n="clientAccountsTitle">Comptes clients &amp; Règlements</h3>
+
+                    <div class="credit-list-head">
+                      <h3 data-i18n="clientAccountsTitle">Comptes clients &amp; Règlements</h3>
+                      <input id="credit-admin-search" type="search" class="credit-admin-search" data-i18n-placeholder="filterClientPlaceholder" placeholder="Filtrer par nom ou tél...">
+                    </div>
                     <div id="credit-client-list" class="credit-client-list"></div>
                   </section>
+
                   <section class="debt-admin-box">
                     <h3 data-i18n="debtChartTitle">Évolution cumulée des dettes</h3>
                     <div id="debt-evolution-chart" class="debt-evolution-chart"></div>
@@ -748,15 +1041,25 @@
             </div>
           </div>
 
-          <!-- Onglet Compte (Profils Caissiers & Historique des connexions) -->
+          <!-- ── 7. Onglet Compte (Profils Caissiers) ── -->
           <div class="settings-tab-panel" id="tab-compte">
             <div class="stab-header">
-              <h2 data-i18n="accountsTitle">Comptes &amp; Profils</h2>
-              <p data-i18n="accountsHelp">Créez des profils caissiers, suivez le temps travaillé et l'historique des connexions/déconnexions.</p>
+              <div class="stab-header-main">
+                <h2 data-i18n="accountsTitle">Comptes &amp; Profils caissiers</h2>
+                <p data-i18n="accountsHelp">Créez des profils caissiers, suivez leurs ventes, le temps travaillé et l'historique des connexions.</p>
+              </div>
             </div>
             <div class="stab-body">
               <div class="stab-card">
-                <h3 data-i18n="createAccountTitle">Créer un nouveau profil</h3>
+                <div class="stab-card-head">
+                  <div class="stab-card-icon indigo">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+                  </div>
+                  <div>
+                    <h3 data-i18n="createAccountTitle">Créer un nouveau profil</h3>
+                    <p class="stab-desc" data-i18n="createAccountSub">Chaque caissier dispose de son propre code PIN et d'un suivi de caisse séparé.</p>
+                  </div>
+                </div>
                 <form id="create-account-form" class="account-create-form">
                   <label>
                     <span data-i18n="firstName">Prénom</span>
@@ -862,15 +1165,25 @@
         <span class="scanner-status" data-i18n="scannerReady">PRÊT</span>
       </div>
       <div class="product-form-grid">
+        <div class="barcode-field-group">
+          <label for="product-barcode" class="barcode-field-label">
+            <span data-i18n="barcode">Code-barres</span>
+            <small data-i18n="barcodeHelp">Scannez le code dans ce champ ou saisissez-le.</small>
+          </label>
+          <div class="barcode-primary-row">
+            <input id="product-barcode" required autocomplete="off" dir="ltr">
+            <button type="button" id="product-barcode-add-extra-btn" class="barcode-plus-btn" data-i18n-title="addExtraBarcodeTitle" title="Ajouter un autre code-barres" aria-label="Ajouter un autre code-barres">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </button>
+          </div>
+          <div id="product-extra-barcodes" class="extra-barcodes-stack"></div>
+          <input id="product-barcode-aliases" type="hidden" value="">
+          <div id="product-barcode-match" class="barcode-match-alert" hidden></div>
+        </div>
         <label>
-          <span data-i18n="barcode">Code-barres</span>
-          <small data-i18n="barcodeHelp">Scannez le code dans ce champ ou saisissez-le.</small>
-          <input id="product-barcode" required autocomplete="off">
-        </label>
-        <label>
-          <span data-i18n="stockQuantity">Quantité en stock</span>
-          <small data-i18n="stockHelp">Stock actuellement disponible en boutique.</small>
-          <input id="product-stock" type="number" min="0" step="1" required>
+          <span><span data-i18n="stockQuantity">Quantité en stock</span> <em class="optional-tag" data-i18n="stockOptionalTag">(facultatif)</em></span>
+          <small data-i18n="stockOptionalHelp">Laissez vide si vous ne souhaitez pas suivre le stock.</small>
+          <input id="product-stock" type="number" min="0" step="1" placeholder="0">
         </label>
         <label class="bilingual-name">
           <span data-i18n="nameFr">Nom du produit — Français</span>
@@ -883,9 +1196,15 @@
           <input id="product-name-ar" dir="auto" autocomplete="off">
         </label>
         <label>
-          <span data-i18n="price">Prix (DA)</span>
+          <span><span data-i18n="costPrice">Prix d'achat (DA)</span> <em class="optional-tag" data-i18n="stockOptionalTag">(facultatif)</em></span>
+          <small data-i18n="costPriceHelp">Prix auquel vous achetez ce produit (pour calculer le bénéfice).</small>
+          <input id="product-cost-price" type="number" min="0" step="0.01" placeholder="0">
+        </label>
+        <label>
+          <span data-i18n="price">Prix de vente (DA)</span>
           <small data-i18n="priceHelp">Prix de vente par unité.</small>
           <input id="product-price" type="number" min="0.01" step="0.01" required>
+          <div id="product-margin-preview" class="product-margin-preview" hidden></div>
         </label>
         <label class="image-upload">
           <span data-i18n="productImage">Image du produit</span>
@@ -896,17 +1215,52 @@
             <small data-i18n="imageFormats">PNG, JPG ou WEBP — 2 Mo maximum</small>
             <input id="product-image" type="file" accept="image/png,image/jpeg,image/webp">
           </span>
-        </label>
-        <label>
-          <span>Codes-barres supplémentaires</span>
-          <small>Séparez plusieurs codes par des espaces ou des virgules.</small>
-          <input id="product-barcode-aliases" autocomplete="off" placeholder="Ex. 5901234123457, 1234567890123">
-          <div id="product-barcode-match" class="barcode-match-alert" hidden></div>
+          <div id="image-preview" class="image-preview" hidden></div>
         </label>
       </div>
       <div class="form-actions">
         <button type="button" id="cancel-product" data-i18n="cancel">Annuler</button>
         <button class="primary" type="submit"><span>✓</span><span id="product-submit-text" data-i18n="saveProduct">Enregistrer le produit</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Dialog Ajout Rapide (Produit inconnu scanné à la caisse) -->
+  <dialog id="quick-add-product-dialog" class="custom-modal quick-add-modal">
+    <form id="quick-add-product-form" class="quick-add-box">
+      <div class="product-dialog-heading">
+        <div>
+          <span class="eyebrow" data-i18n="quickAddEyebrow">PRODUIT INCONNU</span>
+          <h2 data-i18n="quickAddTitle">Enregistrement rapide</h2>
+          <p data-i18n="quickAddHelp">Ce code-barres n'est pas encore enregistré. Ajoutez-le en quelques secondes sans quantité obligatoire.</p>
+        </div>
+        <button type="button" class="dialog-close" id="close-quick-add" aria-label="Fermer">×</button>
+      </div>
+      <div class="quick-add-grid">
+        <label class="quick-add-full">
+          <span data-i18n="barcode">Code-barres</span>
+          <input id="quick-prod-barcode" readonly autocomplete="off">
+        </label>
+        <label class="quick-add-full">
+          <span data-i18n="productName">Nom du produit</span>
+          <input id="quick-prod-name" required autocomplete="off" data-i18n-placeholder="quickAddNamePlaceholder" placeholder="Ex: Jus d'orange 1L...">
+        </label>
+        <label>
+          <span><span data-i18n="costPrice">Prix d'achat (DA)</span> <em class="optional-tag" data-i18n="stockOptionalTag">(facultatif)</em></span>
+          <input id="quick-prod-cost" type="number" min="0" step="0.01" placeholder="0" autocomplete="off">
+        </label>
+        <label>
+          <span data-i18n="price">Prix de vente (DA)</span>
+          <input id="quick-prod-price" type="number" min="0.01" step="0.01" required placeholder="0" autocomplete="off">
+        </label>
+      </div>
+      <div id="quick-margin-preview" class="product-margin-preview" hidden></div>
+      <div class="form-actions">
+        <button type="button" id="cancel-quick-add" data-i18n="cancel">Annuler</button>
+        <button type="submit" id="quick-prod-submit" class="primary">
+          <span>+</span>
+          <span data-i18n="quickAddSaveAndCart">Enregistrer et ajouter au panier</span>
+        </button>
       </div>
     </form>
   </dialog>
@@ -936,6 +1290,13 @@
       </div>
       <button type="button" id="close-credit-dialog" class="close-dialog-btn" data-i18n="close">Fermer</button>
     </div>
+    <div id="credit-proposal-banner" class="credit-proposal-banner" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>
+        <strong data-i18n="creditProposalTitle">Aucun montant saisi — Passer cette vente en crédit ?</strong>
+        <small data-i18n="creditProposalHelp">Sélectionnez le client concerné ci-dessous pour inscrire ce panier sur son compte crédit.</small>
+      </div>
+    </div>
     <div class="debt-workflow">
       <section>
         <h3 data-i18n="selectClient">1. Sélectionner le client autorisé</h3>
@@ -944,6 +1305,10 @@
       </section>
       <section>
         <h3 data-i18n="saleCart">2. Panier de la vente</h3>
+        <div id="credit-meta-bar" class="credit-meta-bar">
+          <span id="credit-meta-datetime"></span>
+          <span id="credit-meta-cashier"></span>
+        </div>
         <div id="credit-cart-items" class="credit-cart-items"></div>
         <div class="credit-total">
           <span data-i18n="totalOnNotebook">Total inscrit au carnet</span>
@@ -957,14 +1322,15 @@
   <!-- Dialog Modification Client Crédit -->
   <dialog id="edit-credit-client-dialog" class="debt-dialog client-edit-dialog custom-modal">
     <form id="edit-credit-client-form" class="confirm-box" style="text-align: start; align-items: stretch;">
-      <h3 style="margin: 0 0 10px;" data-i18n="editClientInfo">تعديل بيانات العميل</h3>
+      <h3 style="margin: 0 0 10px;" data-i18n="editClientInfo">Modifier les coordonnées du client</h3>
       <input name="id" type="hidden">
-      <label style="font-size: 12px; font-weight: 700; display: block; text-align: start;"><span data-i18n="firstName">الاسم</span><input name="firstName" required style="width: 100%; height: 38px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0 8px; margin: 4px 0 10px;"></label>
-      <label style="font-size: 12px; font-weight: 700; display: block; text-align: start;"><span data-i18n="lastName">اللقب</span><input name="lastName" required style="width: 100%; height: 38px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0 8px; margin: 4px 0 10px;"></label>
-      <label style="font-size: 12px; font-weight: 700; display: block; text-align: start;"><span data-i18n="phone">رقم الهاتف</span><input name="phone" type="tel" required style="width: 100%; height: 38px; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0 8px; margin: 4px 0 14px;"></label>
-      <div class="debt-dialog-actions" style="display: flex; gap: 8px; justify-content: flex-end;">
-        <button type="button" id="cancel-credit-client" class="close-dialog-btn" data-i18n="cancel">إلغاء</button>
-        <button class="primary" type="submit" style="padding: 8px 16px; border-radius: 8px;" data-i18n="saveClientBtn">حفظ العميل</button>
+      <label><span data-i18n="firstName">Prénom</span><input name="firstName" required></label>
+      <label><span data-i18n="lastName">Nom</span><input name="lastName" required></label>
+      <label><span data-i18n="phone">Numéro de téléphone</span><input name="phone" type="tel" dir="ltr" required></label>
+      <label><span data-i18n="creditLimitLabel">Plafond de crédit max (DA, optionnel)</span><input name="creditLimit" type="number" min="0" step="100" data-i18n-placeholder="creditLimitPlaceholder" placeholder="0 = illimité"></label>
+      <div class="debt-dialog-actions">
+        <button type="button" id="cancel-credit-client" class="close-dialog-btn" data-i18n="cancel">Annuler</button>
+        <button class="primary" type="submit" data-i18n="saveClientBtn">Enregistrer</button>
       </div>
     </form>
   </dialog>
@@ -1050,8 +1416,8 @@
                   <td class="z-col-amount z-tabular z-val-positive"><strong id="z-stat-cash">0 DA</strong></td>
                 </tr>
                 <tr>
-                  <td data-i18n="debtsGrantedToday">Dettes accordées aujourd'hui</td>
-                  <td class="z-col-amount z-tabular z-val-muted"><strong id="z-stat-debt">0 DA</strong></td>
+                  <td id="z-stat-debt-label" data-i18n="debtsGrantedToday">Dettes accordées aujourd'hui</td>
+                  <td class="z-col-amount z-tabular z-val-negative"><strong id="z-stat-debt">0 DA</strong></td>
                 </tr>
                 <tr>
                   <td data-i18n="todayRepayments">Remboursements reçus</td>
